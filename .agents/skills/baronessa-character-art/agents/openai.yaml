@@ -1,0 +1,4 @@
+interface:
+  display_name: "Персонажи Баронессы де Синяк"
+  short_description: "Рисовка и проверка персонажей по эталону Баронессы"
+  default_prompt: "Используй $baronessa-character-art для рисовки персонажа по эталону проекта."
