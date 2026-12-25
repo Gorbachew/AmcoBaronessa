@@ -9,6 +9,15 @@ var cards := GridContainer.new()
 var tabs := HBoxContainer.new()
 var heading := Label.new()
 var empty := Label.new()
+const PAGE_SIZE := 6
+var page := 0
+var makeup_slot := "tone"
+var groups := HBoxContainer.new()
+var pager := HBoxContainer.new()
+var counter := Label.new()
+var preview := PanelContainer.new()
+var picture := TextureRect.new()
+var caption := Label.new()
 
 
 func _style(fill: String, edge: String, radius: int) -> StyleBoxFlat:
@@ -69,9 +78,9 @@ func _ready() -> void:
 	add_child(center)
 	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	center.add_child(cards)
-	cards.columns = 2
+	cards.columns = 3
 	for axis in ["h_separation", "v_separation"]:
-		cards.add_theme_constant_override(axis, 24)
+		cards.add_theme_constant_override(axis, 16)
 	center.add_child(empty)
 	empty.text = "В этой категории пока нет вещей"
 	empty.add_theme_font_size_override("font_size", 26)
@@ -88,7 +97,47 @@ func _ready() -> void:
 		button.size_flags_horizontal = SIZE_EXPAND_FILL
 		button.pressed.connect(show_tab.bind(index))
 		tabs.add_child(button)
+	add_child(groups)
+	for slot in Catalog.BEAUTY:
+		var group := _button(Catalog.BEAUTY[slot], 17)
+		group.size_flags_horizontal = SIZE_EXPAND_FILL
+		group.pressed.connect(_group.bind(group))
+		groups.add_child(group)
+	groups.get_child(0).set_pressed_no_signal(true)
+	add_child(pager)
+	pager.alignment = BoxContainer.ALIGNMENT_CENTER
+	var back := _button("‹", 29)
+	var forward := _button("›", 29)
+	for arrow in [back, forward]:
+		arrow.toggle_mode = false
+		arrow.custom_minimum_size.x = 68
+	back.pressed.connect(_turn.bind(-1))
+	forward.pressed.connect(_turn.bind(1))
+	counter.custom_minimum_size.x = 105
+	counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	counter.add_theme_color_override("font_color", Color("722f48"))
+	pager.add_child(back)
+	pager.add_child(counter)
+	pager.add_child(forward)
+	add_child(preview)
+	preview.hide()
+	preview.add_theme_stylebox_override("panel", _style("fff5e7", "bd8864", 24))
+	var box := VBoxContainer.new()
+	preview.add_child(box)
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.add_theme_color_override("font_color", Color("722f48"))
+	caption.add_theme_font_size_override("font_size", 24)
+	box.add_child(caption)
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.size_flags_vertical = SIZE_EXPAND_FILL
+	box.add_child(picture)
+	var close := _button("Вернуться к карточкам", 20)
+	close.toggle_mode = false
+	close.pressed.connect(preview.hide)
+	box.add_child(close)
 	resized.connect(_layout)
+	_layout()
 	show_tab(0)
 
 
@@ -97,22 +146,66 @@ func _layout() -> void:
 	heading.position = Vector2((size.x - 310) / 2, 4)
 	tabs.position = Vector2(0, size.y + 20)
 	tabs.size = Vector2(size.x, 78)
+	groups.position = Vector2(42, 75)
+	groups.size = Vector2(size.x - 84, 44)
+	pager.position = Vector2(0, size.y - 91)
+	pager.size = Vector2(size.x, 48)
+	preview.position = Vector2(36, 68)
+	preview.size = size - Vector2(72, 110)
+
+
+func _group(selected: Button) -> void:
+	makeup_slot = Catalog.BEAUTY.keys()[selected.get_index()]
+	for button in groups.get_children():
+		button.set_pressed_no_signal(button == selected)
+	show_tab(2)
+
+
+func _turn(step: int) -> void:
+	page += step
+	_refresh()
+
+
+func _inspect(id: String) -> void:
+	picture.texture = Catalog.ITEMS[id].icon
+	caption.text = Catalog.ITEMS[id].title + "\nПока без примерки"
+	preview.show()
 
 
 func show_tab(index: int) -> void:
 	tab = index
-	heading.text = Catalog.TABS[index]
+	page = 0
+	_refresh()
+
+
+func _refresh() -> void:
+	preview.hide()
+	groups.visible = tab == 2
+	heading.text = Catalog.TABS[tab]
 	for button in tabs.get_children():
 		button.set_pressed_no_signal(button.get_index() == tab)
 	for child in cards.get_children():
 		cards.remove_child(child)
 		child.queue_free()
+	var matches := []
 	for id in Catalog.ITEMS:
 		var item: Dictionary = Catalog.ITEMS[id]
-		if item.tab != tab or (id in ["gold", "bag"] and id not in gifts):
+		if item.tab != tab or not Catalog.available(id, gifts):
 			continue
-		var card := _button(item.title, 23)
-		card.custom_minimum_size = Vector2(222, 218)
+		if tab == 2 and item.category != makeup_slot:
+			continue
+		matches.append(id)
+	var pages := maxi(1, ceili(float(matches.size()) / PAGE_SIZE))
+	page = clampi(page, 0, pages - 1)
+	pager.visible = pages > 1
+	counter.text = "%d / %d" % [page + 1, pages]
+	pager.get_child(0).disabled = page == 0
+	pager.get_child(2).disabled = page == pages - 1
+	for id in matches.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE):
+		var item: Dictionary = Catalog.ITEMS[id]
+		var card := _button(item.title, 16)
+		card.custom_minimum_size = Vector2(208, 192)
+		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		card.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.expand_icon = true
@@ -123,7 +216,11 @@ func show_tab(index: int) -> void:
 			crop.atlas = item.icon
 			crop.region = item.region
 			card.icon = crop
-		card.pressed.connect(chosen.emit.bind(id))
+		if item.get("preview", false):
+			card.toggle_mode = false
+			card.pressed.connect(_inspect.bind(id))
+		else:
+			card.pressed.connect(chosen.emit.bind(id))
 		cards.add_child(card)
 		var pin := Panel.new()
 		pin.mouse_filter = MOUSE_FILTER_IGNORE

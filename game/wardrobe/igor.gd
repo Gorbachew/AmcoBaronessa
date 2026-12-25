@@ -6,6 +6,7 @@ const BASE := preload("01-base.png")
 const ARM := preload("03b-arm.png")
 const HANDS := preload("05-hands.png")
 const LOCKS := preload("06-locks.png")
+const CLEAN_BROWS := preload("beauty/clean.png")
 var outfit := Catalog.HOME.duplicate()
 
 
@@ -25,6 +26,11 @@ func _draw() -> void:
 	# Closed shoes replace the toes. Keep every layer at its original origin.
 	var region := Rect2(0, 0, CANVAS.x, parts.feet.get("base_height", CANVAS.y))
 	draw_texture_rect_region(BASE, region, region)
+	if parts.has("brows"):
+		draw_texture(CLEAN_BROWS, Vector2(380, 104))
+	for slot in Catalog.SHADES:
+		if parts.has(slot):
+			draw_texture(parts[slot].layer, Vector2(300, 0))
 	draw_texture(parts.feet.layer, Vector2.ZERO)
 	if parts.top != parts.bottom:
 		draw_texture(parts.bottom.layer, Vector2.ZERO)

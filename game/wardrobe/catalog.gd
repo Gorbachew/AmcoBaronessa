@@ -2,10 +2,53 @@ extends RefCounted
 
 const TABS := ["Одежда", "Причёски", "Макияж", "Сумочки", "Украшения", "Обувь"]
 # Keys are stable profile IDs. A dress occupies both clothing slots.
-const ITEMS := {
-	"bag": {"title": "Сумка", "tab": 3, "slots": ["bag"], "tags": ["bag"],
+const BEAUTY := {"tone": "Тон", "brows": "Брови", "eyes": "Макияж глаз", "lips": "Помады", "special": "Грим"}
+const SHADES := {
+	"tone": ["Фарфоровая полумаска", "Тающий тон", "Театральное сердце", "Бархат и розы", "Матовая вуаль", "Веснушки", "Золотой рельеф", "С мороза", "Лёгкое сияние"],
+	"brows": ["Натуральные", "Соболиные", "Ниточки", "Ламинирование", "Стерва", "Кукольные", "Обесцвеченные", "Графичные", "Брежневские", "Без бровей"],
+	"eyes": ["Манго и лайм", "Северное сияние", "Закат на Бали", "Радужная призма", "Дымчатый бархат", "Розовая искра", "Чёрное золото", "Взгляд пантеры", "Ледяная лагуна", "Розовое шампанское", "Затмение", "Карамель", "Шипы", "Гранат", "Мандарин", "Клякса"],
+	"eyeliner": ["Кобальт", "Красная дорожка", "Изумруд", "Аметист", "Барби", "Жидкое золото", "Лунное серебро", "Классика", "Первый снег"],
+	"lips": ["Малиновый шёлк", "Чёрный лак", "Терракота", "Коралловый поцелуй", "Пыльная роза", "Абрикосовый мусс", "Вишнёвое вино", "Розовая глазурь", "Алый бархат", "Сливовый блеск", "Красная дорожка", "Звёздная пыль", "Какао с молоком", "Зацелованные губы", "Затмение", "Карамель", "Шипы", "Гранат", "Мандарин", "Клякса"],
+	"special": ["Сусальное золото", "Лунное серебро", "Самоцветы", "Звёздная пыль", "Гербарий", "Жемчужная россыпь", "Хрустальные стрелки", "Он не перезвонил", "После свидания", "Баронесса де Синяк"],
+}
+const BAG_PREVIEWS := [
+	"Розовое сердце", "Чёрная с платком", "Карамельная замша", "Слоновая кость",
+	"Плетёная с медальоном", "Фуксия", "Лазурь", "Тауп",
+	"Чёрная с замочком", "Белая мини", "Алый клатч", "Сиреневая",
+	"Фисташка", "Апельсин", "Изумруд", "Черника со сливками", "Клатч с самоцветами",
+	"Лавандовый мех", "Курочка", "Жемчужная", "Шоппер с Кридом",
+	"Апельсиновый лёд", "Серебряный атлас", "Золотая сетка",
+	"Золотой узел", "Шампань", "Бирюзовый бархат",
+	"Белые перья", "Вязаная слива", "Ромашковый луг",
+]
+const PREVIEWS := {
+	"pink-dress": "Розовое платье",
+	"black-satin-top": "Атласный топ · чёрный",
+	"black-satin-skirt": "Атласная юбка",
+	"cocoa-sweatshirt": "Свитшот «Какао»",
+	"cocoa-joggers": "Джоггеры «Какао»",
+	"ivory-dress": "Платье айвори",
+	"medical-coat": "Медицинский халат",
+	"pearl-suit-blazer": "Жакет с жемчугом",
+	"pearl-suit-trousers": "Чёрные брюки",
+	"taupe-dress": "Платье с рюшами",
+	"uniform-suit": "Военная форма",
+	"white-empire-dress": "Белое платье ампир",
+	"black-blazer-white-top": "Жакет с белым топом",
+	"black-mini": "Чёрная мини-юбка",
+	"black-velvet": "Чёрный бархат",
+	"silver-disco": "Серебро диско",
+	"emerald-dress": "Изумрудное платье",
+	"cinderella": "Туфли Золушки",
+}
+const BASIC := {
+	"clutch": {"title": "Пудровый клатч", "tab": 3, "slots": ["bag"], "tags": ["bag"],
+		"icon": preload("clutch.svg"), "layer": preload("clutch.svg")},
+	"onyx": {"title": "Колье с ониксом", "tab": 4, "slots": ["jewelry"], "tags": [],
+		"icon": preload("onyx.png"), "region": Rect2(330, 230, 255, 145), "layer": preload("onyx.png")},
+	"bag": {"title": "Сумка", "tab": 3, "slots": ["bag"], "tags": ["bag"], "gift": true,
 		"icon": preload("bag.svg"), "layer": preload("bag.svg")},
-	"gold": {"title": "Золотое украшение", "tab": 4, "slots": ["jewelry"], "tags": ["elegant"],
+	"gold": {"title": "Золотое украшение", "tab": 4, "slots": ["jewelry"], "tags": ["elegant"], "gift": true,
 		"icon": preload("gold.png"), "region": Rect2(330, 230, 255, 185), "layer": preload("gold.png")},
 	"top": {"title": "Атласный топ", "tab": 0, "slots": ["top"], "tags": ["home", "satin"],
 		"icon": preload("icons/top.png"), "layer": preload("04-top.png")},
@@ -20,10 +63,40 @@ const ITEMS := {
 		"layer": preload("oxfords.png"), "base_height": 1565},
 }
 const HOME := ["top", "shorts", "slippers"]
+static var ITEMS: Dictionary = _build_items()
+
+
+static func _build_items() -> Dictionary:
+	var items := BASIC.duplicate()
+	for id in PREVIEWS:
+		items[id] = {"title": PREVIEWS[id], "tab": 5 if id == "cinderella" else 0,
+			"icon": load("res://wardrobe/icons/%s.png" % id), "preview": true}
+	for i in BAG_PREVIEWS.size():
+		var id := "bag%02d" % (i + 1)
+		items[id] = {"title": BAG_PREVIEWS[i], "tab": 3, "preview": true,
+			"icon": load("res://wardrobe/icons/%s.png" % id)}
+	for number in range(1, 21):
+		var id := "hair%02d" % number
+		items[id] = {"title": "Причёска №%02d" % number, "tab": 1, "preview": true,
+			"icon": load("res://wardrobe/icons/%s.png" % id)}
+	for slot in SHADES:
+		for i in SHADES[slot].size():
+			var id := "%s%02d" % [slot, i + 1]
+			var path := "res://wardrobe/beauty/" + id
+			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [slot], "tags": [],
+				"category": "eyes" if slot == "eyeliner" else slot,
+				"icon": load(path + "-card.png"), "layer": load(path + ".png")}
+	return items
+
+
+static func available(id: String, gifts: Array) -> bool:
+	return not ITEMS[id].get("gift", false) or id in gifts
 
 
 static func equip(current: Array, id: String) -> Array:
-	if id in ["gold", "bag"] and id in current:
+	if ITEMS[id].get("preview", false):
+		return current.duplicate()
+	if ITEMS[id].tab in [2, 3, 4] and id in current:
 		var removed := current.duplicate()
 		removed.erase(id)
 		return removed

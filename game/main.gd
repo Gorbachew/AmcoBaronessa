@@ -15,11 +15,9 @@ var chat := preload("story/conversation.gd").new()
 
 func _ready() -> void:
 	$Error.visible = not profile.load_or_create()
-	outfit = Catalog.restore(profile.data.get("outfit"))
 	$Wardrobe.gifts = profile.data.get("gifts", [])
-	for id in ["gold", "bag"]:
-		if id not in $Wardrobe.gifts:
-			outfit.erase(id)
+	outfit = Catalog.restore(profile.data.get("outfit")).filter(
+		func(id): return Catalog.available(id, $Wardrobe.gifts))
 	$Igor.wear(outfit)
 	$Wardrobe.mark(outfit)
 	$Wardrobe.chosen.connect(_equip)
