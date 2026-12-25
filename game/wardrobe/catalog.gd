@@ -21,6 +21,15 @@ const BAG_PREVIEWS := [
 	"Золотой узел", "Шампань", "Бирюзовый бархат",
 	"Белые перья", "Вязаная слива", "Ромашковый луг",
 ]
+const SHOE_PREVIEWS := {
+	"shoes01": "Алые лодочки", "shoes02": "Бежевые с ремешком",
+	"shoes03": "Белая платформа", "shoes04": "Бежевые лодочки",
+	"shoes05": "Синие с лентами", "shoes06": "Апельсиновые босоножки",
+	"shoes07": "Коричневые туфли", "shoes08": "Балетки «Зебра»",
+	"shoes10": "Крокодилы", "shoes11": "Чёрные шпильки",
+	"shoes12": "Золотые босоножки", "shoes13": "Серебряные туфли",
+	"cinderella": "Туфли Золушки",
+}
 const PREVIEWS := {
 	"pink-dress": "Розовое платье",
 	"black-satin-top": "Атласный топ · чёрный",
@@ -39,7 +48,6 @@ const PREVIEWS := {
 	"black-velvet": "Чёрный бархат",
 	"silver-disco": "Серебро диско",
 	"emerald-dress": "Изумрудное платье",
-	"cinderella": "Туфли Золушки",
 }
 const BASIC := {
 	"clutch": {"title": "Пудровый клатч", "tab": 3, "slots": ["bag"], "tags": ["bag"],
@@ -69,7 +77,10 @@ static var ITEMS: Dictionary = _build_items()
 static func _build_items() -> Dictionary:
 	var items := BASIC.duplicate()
 	for id in PREVIEWS:
-		items[id] = {"title": PREVIEWS[id], "tab": 5 if id == "cinderella" else 0,
+		items[id] = {"title": PREVIEWS[id], "tab": 0,
+			"icon": load("res://wardrobe/icons/%s.png" % id), "preview": true}
+	for id in SHOE_PREVIEWS:
+		items[id] = {"title": SHOE_PREVIEWS[id], "tab": 5,
 			"icon": load("res://wardrobe/icons/%s.png" % id), "preview": true}
 	for i in BAG_PREVIEWS.size():
 		var id := "bag%02d" % (i + 1)
