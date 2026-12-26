@@ -3,6 +3,7 @@ extends RefCounted
 const PATH := "user://profile.json"
 const VERSION := 1
 var data := {}
+var temporary := false
 
 
 func load_or_create() -> bool:
@@ -33,6 +34,9 @@ func increment() -> bool:
 
 
 func save(next: Dictionary) -> bool:
+	if OS.is_debug_build() and temporary:
+		data = next
+		return true
 	var temp := PATH + ".tmp"
 	var file := FileAccess.open(temp, FileAccess.WRITE)
 	if file == null or not file.store_string(JSON.stringify(next)):

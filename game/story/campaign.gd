@@ -30,6 +30,14 @@ static func ending(score: int, threshold: int, points: int) -> String:
 	return "wedding" if score == 100 and points >= TARGET else "again"
 
 
+static func portrait(n: int) -> Texture2D:
+	match n:
+		1: return preload("sergey.png")
+		2: return Episodes.bag.portrait
+		9: return Episodes.mic.portrait
+		_: return load("res://story/person_%d.png" % n)
+
+
 static func story(n: int) -> Dictionary:
 	if n == 1:
 		return preload("sergey.gd").DATA
@@ -50,7 +58,7 @@ static func story(n: int) -> Dictionary:
 		"id": key(n), "person": "person_%02d" % n, "name": row.name,
 		"next": key(n + 1) if n < LAST else "", "threshold": row.threshold,
 		"background": episode.background if episode else load("res://story/%d.png" % n),
-		"portrait": episode.portrait if episode else load("res://story/person_%d.png" % n),
+		"portrait": portrait(n),
 		"gift": "", "event_gift": "bag" if n == 2 else "",
 		"criteria": [{"weight": 3, "styles": primary}, {"weight": 2, "styles": [row.styles[1]]}],
 		"hint": row.hint, "facts": {"style": row.hint}, "welcome": ScriptData.WELCOME,

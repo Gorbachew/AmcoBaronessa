@@ -39,10 +39,10 @@ func _button(title: String, font_size: int) -> Button:
 	button.add_theme_font_size_override("font_size", font_size)
 	for state in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 		var active: bool = state.contains("pressed")
-		var fill := "ffc4cb" if active else ("fff5e7" if state == "hover" else "ffe4d7")
+		var fill := "ad3158" if active else ("fff5e7" if state == "hover" else "ffe4d7")
 		var edge := "ab375b" if active else "bd8864"
 		button.add_theme_stylebox_override(state, _style(fill, edge, 14) if state != "focus" else StyleBoxEmpty.new())
-		button.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Color("722f48"))
+		button.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Color.WHITE if active else Color("722f48"))
 	return button
 
 
@@ -58,7 +58,7 @@ func _ready() -> void:
 		Color("b86976"), Color("eba69f"), Color("ffd8c6"), Color("c67b81")
 	])
 	ribbon.gradient.offsets = PackedFloat32Array([0, 0.18, 0.25, 0.39, 0.65, 0.8, 0.88, 1])
-	ribbon.fill_to = Vector2(0.083, 0.065)
+	ribbon.fill_to = Vector2(0.65, 0.48)
 	ribbon.repeat = GradientTexture2D.REPEAT
 	satin.texture = ribbon
 	var mask := _style("ffffff", "ffffff", 41)
@@ -93,8 +93,16 @@ func _ready() -> void:
 	add_child(tabs)
 	tabs.add_theme_constant_override("separation", 8)
 	for index in Catalog.TABS.size():
-		var button := _button(Catalog.TABS[index], 19)
+		var button := _button(Catalog.TABS[index], 18)
 		button.size_flags_horizontal = SIZE_EXPAND_FILL
+		button.size_flags_stretch_ratio = 1.26 if Catalog.TABS[index] == "Украшения" else 1.0
+		for state in ["normal", "hover", "pressed", "hover_pressed"]:
+			var skin := button.get_theme_stylebox(state) as StyleBoxFlat
+			skin.set_corner_radius_all(24)
+			skin.content_margin_left = 8
+			skin.content_margin_right = 8
+			skin.set_border_width_all(2)
+			skin.border_width_bottom = 5
 		button.pressed.connect(show_tab.bind(index))
 		tabs.add_child(button)
 	add_child(groups)
@@ -173,6 +181,10 @@ func _inspect(id: String) -> void:
 
 
 func show_tab(index: int) -> void:
+	if index != tab:
+		for node in [cards, empty, heading]:
+			node.modulate.a = 0.0
+			node.create_tween().tween_property(node, "modulate:a", 1.0, 0.2)
 	tab = index
 	page = 0
 	_refresh()
@@ -210,7 +222,7 @@ func _refresh() -> void:
 		card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.expand_icon = true
 		card.add_theme_constant_override("icon_max_width", 166)
-		card.icon = item.icon
+		card.icon = item.get("icon")
 		if item.has("region"):
 			var crop := AtlasTexture.new()
 			crop.atlas = item.icon
@@ -226,8 +238,12 @@ func _refresh() -> void:
 		pin.mouse_filter = MOUSE_FILTER_IGNORE
 		pin.add_theme_stylebox_override("panel", _style("fff2db", "d59879", 10))
 		pin.size = Vector2(20, 20)
-		pin.position = Vector2(101, -8)
 		card.add_child(pin)
+		pin.set_anchors_preset(PRESET_CENTER_TOP)
+		pin.offset_left = -10
+		pin.offset_right = 10
+		pin.offset_top = -8
+		pin.offset_bottom = 12
 		card.set_meta("id", id)
 	empty.visible = cards.get_child_count() == 0
 	mark(outfit)
@@ -238,4 +254,4 @@ func mark(ids: Array) -> void:
 	for card in cards.get_children():
 		var id: String = card.get_meta("id")
 		card.set_pressed_no_signal(id in ids)
-		card.text = ("✓ " if id in ids else "") + Catalog.ITEMS[id].title
+		card.tooltip_text = "Снять повторным нажатием" if id in ids else Catalog.ITEMS[id].title

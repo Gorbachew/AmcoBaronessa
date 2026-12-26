@@ -159,14 +159,13 @@ static func available(id: String, gifts: Array) -> bool:
 static func equip(current: Array, id: String) -> Array:
 	if ITEMS[id].get("preview", false):
 		return current.duplicate()
-	if ITEMS[id].tab in [2, 3, 4] and id in current:
+	if id in current:
 		var removed := current.duplicate()
 		removed.erase(id)
 		return removed
 	var result := [id]
 	var occupied: Array = ITEMS[id].slots.duplicate()
-	# Restore the missing half of the pyjamas when taking off a dress.
-	for candidate in current + HOME:
+	for candidate in current:
 		if not ITEMS.has(candidate):
 			continue
 		var slots: Array = ITEMS[candidate].slots
@@ -178,9 +177,10 @@ static func equip(current: Array, id: String) -> Array:
 
 
 static func restore(saved: Variant) -> Array:
-	var result := HOME.duplicate()
-	if saved is Array:
-		for id in saved:
-			if id is String and ITEMS.has(id):
-				result = equip(result, id)
+	if not saved is Array:
+		return HOME.duplicate()
+	var result := []
+	for id in saved:
+		if id is String and ITEMS.has(id) and id not in result:
+			result = equip(result, id)
 	return result

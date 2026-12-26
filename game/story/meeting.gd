@@ -5,46 +5,109 @@ signal learned(fact: String)
 signal finished
 signal earned(id: String)
 
+var animated := true
+var reveal: Tween
+var typing: Tween
+var movement: Tween
+var partner_target := Rect2()
 var attempt: RefCounted
 var body := VBoxContainer.new()
 var panel := PanelContainer.new()
 
 
+var shade := TextureRect.new()
+var card := PanelContainer.new()
+var list := VBoxContainer.new()
+var area: Rect2
+var mode := ""
+var trial: Control
+var paper := StyleBoxFlat.new()
+var serif := SystemFont.new()
+
+
 func _ready() -> void:
+	$Igor.hide()
+	serif.font_names = PackedStringArray(["Georgia", "Times New Roman"])
+	var fade := GradientTexture2D.new()
+	fade.gradient = Gradient.new()
+	fade.gradient.colors = PackedColorArray([Color("26091800"), Color("331023be")])
+	fade.fill_to = Vector2.DOWN
+	shade.texture = fade
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(shade)
+	paper.bg_color = Color("fff0df")
+	paper.set_corner_radius_all(34)
+	paper.set_content_margin_all(32)
+	paper.content_margin_bottom = 42
+	paper.set_border_width_all(4)
+	paper.border_color = Color("e6bc90")
+	paper.shadow_color = Color("51152d44")
+	paper.shadow_size = 24
 	add_child(panel)
-	var frame := StyleBoxFlat.new()
-	frame.bg_color = Color("fff3eff5")
-	frame.set_corner_radius_all(32)
-	frame.set_content_margin_all(24)
-	frame.border_color = Color("cd9d72")
-	frame.set_border_width_all(3)
-	panel.add_theme_stylebox_override("panel", frame)
 	panel.add_child(body)
-	body.add_theme_constant_override("separation", 14)
+	body.add_theme_constant_override("separation", 13)
+	add_child(card)
+	card.add_theme_stylebox_override("panel", paper)
+	card.add_child(list)
+	list.add_theme_constant_override("separation", 18)
+	card.rotation = 0.045
+	panel.minimum_size_changed.connect(_resize, CONNECT_DEFERRED)
+	card.minimum_size_changed.connect(_resize, CONNECT_DEFERRED)
 
 
-func arrange(area: Rect2) -> void:
-	var width := minf(600, area.size.x * 0.4)
-	panel.size.x = width
-	panel.position = area.get_center() - Vector2(width, panel.size.y) / 2
-	for actor in [$Igor, $Partner]:
-		actor.size = Vector2((area.size.x - width) / 2, area.size.y)
-		actor.position = area.position
-	$Partner.position.x = area.end.x - $Partner.size.x
+func arrange(bounds: Rect2) -> void:
+	area = bounds
+	_resize()
+
+
+func _resize() -> void:
+	var talk := mode in ["talk", "dessert"]
+	var middle := mode == "talk"
+	var h := area.size.y
+	var center := area.get_center()
+	var x := center.x if middle else area.position.x + area.size.x * 0.265
+	var dimensions := Vector2(h * 1.15, h * (1.86 if talk else 1.48))
+	var target := Rect2(Vector2(x - dimensions.x / 2, area.position.y), dimensions)
+	panel.size = Vector2(area.size.x * 0.86 if talk else 630.0, 0)
+	panel.position = Vector2(center.x - panel.size.x / 2, area.end.y - panel.size.y - 36) if talk else Vector2(area.position.x + area.size.x * 0.735, center.y) - panel.size / 2
+	shade.visible = talk
+	shade.position.y = panel.position.y - 155
+	shade.size = Vector2(size.x, size.y - shade.position.y)
+	card.size = Vector2(510, 0)
+	card.position = Vector2(center.x + area.size.x * 0.085, area.position.y + h * 0.19)
+	if mode == "bag" and is_instance_valid(trial):
+		target.size = Vector2(h, h * 1.2)
+		target.position.x = area.position.x + area.size.x * 0.38 - h / 2
+		panel.position = Vector2(area.end.x - 550, area.position.y + h * 0.08)
+		panel.size.x = 550
+		trial.position = target.position + Vector2(h * 0.64 - 90, h * 0.60 - 160)
+		trial.size = Vector2(510, 300)
+	if target != partner_target:
+		if movement:
+			movement.kill()
+		if animated and visible and partner_target.has_area():
+			movement = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			movement.tween_property(%Partner, "position", target.position, 0.32)
+			movement.tween_property(%Partner, "size", target.size, 0.32)
+		else:
+			%Partner.position = target.position
+			%Partner.size = target.size
+		partner_target = target
 
 
 func start(data: Dictionary, outfit: Array) -> void:
 	attempt = preload("attempt.gd").new(data, outfit)
 	$Background.texture = data.background
-	$Partner.texture = data.portrait
-	$Igor.wear(outfit)
+	%Partner.texture = data.portrait
+	partner_target = Rect2()
 	show()
+	_appear(self)
 	if not data.has("welcome"):
 		_question()
 		return
 	var perfect: bool = attempt.score == 50
 	_page(data.name, data.welcome if perfect else data.hint)
-	_label("Первое впечатление   %d / 50" % attempt.score, 24)
 	_button("Дальше", _question)
 	if not perfect:
 		learned.emit("style")
@@ -55,7 +118,16 @@ func _question() -> void:
 		finished.emit()
 		return
 	var question: Dictionary = attempt.story.questions[attempt.index]
-	_page(attempt.story.name, question.text)
+	var dessert := question.has("menu")
+	_page(attempt.story.name, question.text, "dessert" if dessert else "talk")
+	if dessert:
+		var heading := _label("Десерты", 48, list)
+		heading.add_theme_color_override("font_color", Color("662e4a"))
+		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		list.add_child(HSeparator.new())
+		for i in question.menu.size():
+			_button(question.menu[i], _answer.bind(i), list)
+		return
 	if question.has("challenge"):
 		_button("Начать", _play.bind(question.challenge, attempt.index))
 		return
@@ -64,11 +136,15 @@ func _question() -> void:
 
 
 func _play(kind: String, step: int) -> void:
-	_page(attempt.story.name, attempt.story.questions[step].instructions)
-	var trial := preload("challenge.gd").new()
-	trial.kind = kind
-	body.add_child(trial)
-	trial.completed.connect(_react.bind(step), CONNECT_ONE_SHOT)
+	_page("Стащи сумочку" if kind == "bag" else attempt.story.name, attempt.story.questions[step].instructions, kind)
+	var game := preload("challenge.gd").new()
+	game.kind = kind
+	trial = game
+	if kind == "bag":
+		add_child(game)
+	else:
+		body.add_child(game)
+	game.completed.connect(_react.bind(step), CONNECT_ONE_SHOT)
 
 
 func _react(won: bool, step: int) -> void:
@@ -78,81 +154,160 @@ func _react(won: bool, step: int) -> void:
 	_page(attempt.story.name, reaction.text)
 	if won and attempt.story.get("event_gift", ""):
 		earned.emit(attempt.story.event_gift)
-	_label("%+d баллов" % reaction.points, 24)
 	_button("Дальше", _question)
 
 
 func _answer(choice: int) -> void:
 	var reply: Array = attempt.answer(choice)
 	_page(attempt.story.name, reply[2])
-	_label("%+d баллов" % reply[1], 24)
 	_button("Дальше", _question)
 	learned.emit(reply[3])
 
 
-func result(best: int, gift: String, opened: bool, points: int) -> void:
+func _appear(node: Control, delay := 0.0) -> void:
+	if animated:
+		node.modulate.a = 0.0
+		node.create_tween().tween_property(node, "modulate:a", 1.0, 0.25).from(0.0).set_delay(delay)
+	else:
+		node.modulate.a = 1.0
+
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or trial != null:
+		return
+	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+		if typing and typing.is_running():
+			typing.custom_step(30.0)
+		elif reveal and reveal.is_running():
+			reveal.custom_step(5.0)
+		else:
+			return
+		get_viewport().set_input_as_handled()
+
+
+func result(gift: String, points: int) -> void:
 	var story: Dictionary = attempt.story
 	var won: bool = attempt.score >= story.threshold
+	var verdict := "Свидание удалось!" if won else "Не сложилось"
+	var comment: String = story.success if won else story.failure
 	if story.next.is_empty():
 		var campaign := preload("campaign.gd")
 		var outcome := campaign.ending(attempt.score, story.threshold, points)
 		var ending: Array = campaign.ScriptData.ENDINGS[outcome]
-		_page(ending[0], ending[1])
-		_label("Для свадьбы — 100 на №15 и %d за №1–14. Сейчас %d." % [campaign.TARGET, points], 23)
-	else:
-		_page("Свидание удалось!" if won else "Не сложилось", story.success if won else story.failure)
-	_label("Итог   %d / 100     •     Порог   %d\nЛучший результат   %d" % [attempt.score, story.threshold, best], 26)
+		verdict = ending[0]
+		comment = ending[1]
+	_page(verdict, comment, "result")
+	var heading := body.get_child(0)
+	var score := _label("0", 104)
+	score.add_theme_color_override("font_color", Color("992a4c"))
+	score.autowrap_mode = TextServer.AUTOWRAP_OFF
+	body.move_child(heading, 2)
 	if gift:
-		_label("Подарок в гардеробе — " + gift, 24)
-	if opened:
-		_label("Открыта следующая встреча", 24)
-	if not won:
-		_label("Подсказки и повтор — в телефоне", 24)
+		_single_line(_label("Подарок — " + gift, 24))
 	_button("Домой", returned.emit)
+	var home := body.get_child(-1) as Button
+	home.disabled = true
+	reveal = create_tween()
+	reveal.tween_method(func(value: float): score.text = str(roundi(value)), 0.0, float(attempt.score), 1.05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	for node in body.get_children().slice(2):
+		node.modulate.a = 0.0
+		reveal.tween_property(node, "modulate:a", 1.0, 0.21)
+	reveal.tween_callback(func(): home.disabled = false)
+	if not animated:
+		reveal.custom_step(5.0)
 
 
-func _page(title: String, text: String) -> void:
-	for child in body.get_children():
-		body.remove_child(child)
-		child.queue_free()
-	_label(title, 34)
-	body.add_child(HSeparator.new())
-	_label(text, 29)
+func _page(title: String, text: String, layout := "talk") -> void:
+	if is_instance_valid(trial) and trial.get_parent() == self:
+		remove_child(trial)
+		trial.queue_free()
+	trial = null
+	for container in [body, list]:
+		for child in container.get_children():
+			container.remove_child(child)
+			child.queue_free()
+	mode = layout
+	card.visible = mode == "dessert"
+	var talk := mode in ["talk", "dessert"]
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if talk else paper)
+	var heading := _label(title.to_upper() if talk else title, 23 if talk else 43)
+	if talk:
+		heading.add_theme_color_override("font_color", Color("ffd2a2"))
+	var line := _label(text, 38 if talk else 29)
+	if layout == "result" and not attempt.story.next.is_empty():
+		_single_line(line)
+	_appear(panel)
+	if card.visible:
+		_appear(card)
+	if animated and layout in ["talk", "dessert", "result"]:
+		typing = preload("narrative.gd").type_line(line)
+	_resize()
 	_resize.call_deferred()
 
 
-func _resize() -> void:
-	if not is_inside_tree():
-		return
-	await get_tree().process_frame
-	if not is_inside_tree():
-		return
-	await get_tree().process_frame
-	panel.size.y = panel.get_combined_minimum_size().y
-	panel.position.y = (size.y - panel.size.y) / 2
+func _single_line(label: Label) -> void:
+	label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	label.tooltip_text = label.text
+	label.mouse_filter = MOUSE_FILTER_PASS
+	var font := label.get_theme_font("font")
+	var points := label.get_theme_font_size("font_size")
+	while points > 20 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, points).x > 560:
+		points -= 1
+	label.add_theme_font_size_override("font_size", points)
 
 
-func _label(text: String, points: int) -> void:
+func _label(text: String, points: int, parent: VBoxContainer = null) -> Label:
+	if parent == null:
+		parent = body
 	var label := Label.new()
-	label.custom_minimum_size.x = 460
+	var talk := mode in ["talk", "dessert"] and parent == body
+	label.size.x = 440 if parent == list else 560
 	label.text = text
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if talk else HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size", points)
-	label.add_theme_color_override("font_color", Color("662e4a"))
-	body.add_child(label)
+	if points >= 29:
+		label.add_theme_font_override("font", serif)
+	label.add_theme_color_override("font_color", Color("fff6e9" if talk else "662e4a"))
+	if talk:
+		label.add_theme_color_override("font_shadow_color", Color("2a091bcc"))
+		label.add_theme_constant_override("shadow_offset_y", 3)
+	parent.add_child(label)
+	return label
 
 
-func _button(title: String, callback: Callable) -> void:
+func _button(title: String, callback: Callable, parent: VBoxContainer = null) -> void:
+	if parent == null:
+		parent = body
 	var button := Button.new()
+	var talk := mode == "talk"
+	var plain := talk or parent == list
+	button.size.x = 440
 	button.text = title
-	button.custom_minimum_size.y = 76
-	button.add_theme_font_size_override("font_size", 25)
-	for state in ["normal", "hover", "pressed"]:
-		var box := StyleBoxFlat.new()
-		box.bg_color = Color("a34870" if state == "normal" else "763052")
-		box.set_corner_radius_all(22)
-		button.add_theme_stylebox_override(state, box)
-	body.add_child(button)
+	if talk:
+		button.icon = preload("icons/chevron-right.svg")
+		button.add_theme_constant_override("icon_max_width", 26)
+		button.add_theme_constant_override("h_separation", 14)
+	button.alignment = HORIZONTAL_ALIGNMENT_LEFT if talk else HORIZONTAL_ALIGNMENT_CENTER
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.custom_minimum_size.y = 58 if plain else 76
+	button.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	button.add_theme_font_size_override("font_size", 34 if plain else 27)
+	button.add_theme_font_override("font", serif)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		if plain:
+			button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+			var ink := "ffe9dd" if talk else "61233b"
+			if state != "normal":
+				ink = "ffcf80" if talk else "b14f12"
+			button.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Color(ink))
+		else:
+			var box := StyleBoxFlat.new()
+			box.bg_color = Color("992a4c" if state == "normal" else "74203b")
+			box.set_corner_radius_all(38)
+			button.add_theme_stylebox_override(state, box)
+	parent.add_child(button)
+	if mode != "result":
+		_appear(button, 0.1 + 0.055 * parent.get_child_count())
 	button.pressed.connect(callback, CONNECT_ONE_SHOT)
-

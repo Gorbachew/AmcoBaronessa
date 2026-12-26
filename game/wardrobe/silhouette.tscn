@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://wardrobe/silhouette.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="Shadow"]
+shader = ExtResource("1")
+
+[node name="Silhouette" type="CanvasGroup"]
+material = SubResource("Shadow")
+fit_margin = 42.0
+clear_margin = 64.0
+use_mipmaps = true

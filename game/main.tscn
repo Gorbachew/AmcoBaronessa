@@ -27,6 +27,7 @@ texture = ExtResource("2")
 mouse_filter = 2
 
 [node name="Igor" type="Control" parent="."]
+unique_name_in_owner = true
 script = ExtResource("3")
 mouse_filter = 2
 
@@ -39,18 +40,6 @@ text = "Гардероб"
 
 [node name="Settings" type="Button" parent="."]
 text = "Настройки"
-
-[node name="Options" type="Panel" parent="."]
-visible = false
-
-[node name="Motion" type="Button" parent="Options"]
-offset_left = 22.0
-offset_top = 22.0
-offset_right = 422.0
-offset_bottom = 110.0
-toggle_mode = true
-button_pressed = true
-text = "Анимация панели  ✓"
 
 [node name="Phone" type="Button" parent="."]
 text = "Телефон"
@@ -78,16 +67,42 @@ visible = false
 text = "Ошибка профиля"
 theme_override_font_sizes/font_size = 30
 
-[node name="NewGame" type="Button" parent="Options"]
-offset_left = 22.0
-offset_top = 124.0
-offset_right = 422.0
-offset_bottom = 208.0
-theme_override_font_sizes/font_size = 30
+[node name="Modal" type="ColorRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.18, 0.04, 0.12, 0.5)
+
+[node name="Options" type="PanelContainer" parent="Modal"]
+
+[node name="Stack" type="VBoxContainer" parent="Modal/Options"]
+theme_override_constants/separation = 18
+
+[node name="Heading" type="Label" parent="Modal/Options/Stack"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(0.4, 0.13, 0.235, 1)
+
+[node name="Warning" type="Label" parent="Modal/Options/Stack"]
+unique_name_in_owner = true
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.4, 0.18, 0.29, 1)
+text = "Прогресс, подсказки и подарки\nбудут удалены. Начать заново?"
+
+[node name="NewGame" type="Button" parent="Modal/Options/Stack"]
+unique_name_in_owner = true
 text = "Новая игра"
 
-[node name="Reset" type="ConfirmationDialog" parent="."]
-title = "Новая игра"
-dialog_text = "Удалить прогресс, подсказки и подарки и начать заново?"
-ok_button_text = "Начать заново"
-cancel_button_text = "Отмена"
+[node name="MainMenu" type="Button" parent="Modal/Options/Stack"]
+unique_name_in_owner = true
+text = "В меню"
+
+[node name="Exit" type="Button" parent="Modal/Options/Stack"]
+unique_name_in_owner = true
+text = "Выйти"
+
+[node name="Back" type="Button" parent="Modal/Options/Stack"]
+unique_name_in_owner = true
+text = "×"

@@ -6,6 +6,7 @@ const GRACE := 0.45
 const TRAVEL := 320.0
 const INK := Color("652847")
 const GOLD := Color("d59950")
+var badge := StyleBoxFlat.new()
 var kind: String
 var done := false
 var elapsed := 0.0
@@ -23,6 +24,8 @@ var sampled_at := 0.0
 
 func _ready() -> void:
 	if kind == "bag":
+		badge.bg_color = Color("492033e0")
+		badge.set_corner_radius_all(26)
 		left = false
 		gaze_time = 1.15
 	custom_minimum_size.y = 300 if kind == "bag" else 520
@@ -69,7 +72,7 @@ func _look_down() -> void:
 
 
 func _bag_center() -> Vector2:
-	return Vector2(size.x - 90 if bag_x < 0 else bag_x, 160)
+	return Vector2(90 if bag_x < 0 else bag_x, 160)
 
 
 func _center() -> Vector2:
@@ -99,8 +102,8 @@ func _gui_input(event: InputEvent) -> void:
 			sampled_at = elapsed
 	elif event is InputEventMouseMotion and holding and not down:
 		if kind == "bag":
-			bag_x = clampf(event.position.x - grip, 85, size.x - 90)
-			if bag_x <= 115:
+			bag_x = clampf(event.position.x - grip, 90, size.x - 85)
+			if bag_x >= size.x - 125:
 				_finish(true)
 			return
 		var dt := elapsed - sampled_at
@@ -125,17 +128,19 @@ func _draw() -> void:
 	var c := _center()
 	var font := ThemeDB.fallback_font
 	if kind == "bag":
-		var status := "Отвернулся • Тяни!" if left else "Смотрит на сумку • Жди"
-		draw_string(font, Vector2(0, 35), status, HORIZONTAL_ALIGNMENT_CENTER, size.x, 27, Color("317557") if left else Color("b02036"))
-		draw_rect(Rect2(10, 78, 175, 164), Color("45996d"), false, 4)
-		draw_string(font, Vector2(10, 280), "К Игорю", HORIZONTAL_ALIGNMENT_CENTER, 175, 25, INK)
-		draw_line(Vector2(205, 160), Vector2(size.x - 175, 160), GOLD, 5)
-		for dy in [-14, 14]:
-			draw_line(Vector2(205, 160), Vector2(225, 160 + dy), GOLD, 5)
-		draw_arc(c - Vector2(0, 24), 36, PI, TAU, 40, GOLD, 10, true)
-		draw_rect(Rect2(c - Vector2(68, 24), Vector2(136, 84)), INK)
-		draw_line(c - Vector2(68, 0), c + Vector2(68, 0), GOLD, 3)
-		draw_circle(c, 9, GOLD)
+		var tint := Color("ffedac" if left else "fff4e5")
+		var status := "Тяни вправо →" if left else "Подожди…"
+		draw_style_box(badge, Rect2(0, 7, 235, 55))
+		draw_string(font, Vector2(0, 43), status, HORIZONTAL_ALIGNMENT_CENTER, 235, 25, tint)
+		if bag_x > 100:
+			draw_texture_rect(preload("../wardrobe/bag.svg"), Rect2(c - Vector2(72, 72), Vector2(144, 144)), false)
+		for i in 28:
+			var angle := TAU * i / 28.0 + elapsed * 0.3
+			draw_arc(c, 78 + 4 * sin(elapsed * 5), angle, angle + 0.13, 5, tint, 4, true)
+		if left:
+			draw_line(c + Vector2(88, 0), c + Vector2(162, 0), tint, 5)
+			for dy in [-14, 14]:
+				draw_line(c + Vector2(162, 0), c + Vector2(144, dy), tint, 5)
 		return
 	var title := "Смотрит влево" if left else "Смотрит вправо"
 	if down:
