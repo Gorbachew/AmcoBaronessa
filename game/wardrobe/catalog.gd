@@ -70,6 +70,16 @@ const PREVIEWS := {
 	"black-velvet": "Чёрный бархат",
 	"silver-disco": "Серебро диско",
 	"emerald-dress": "Изумрудное платье",
+	"tangerine-dress": "Платье «Мандариновое облако»",
+	"coral-tulle-skirt": "Коралловая юбка из фатина",
+	"white-tank": "Белая майка",
+	"orange-knit-top": "Оранжевый вязаный кроп-топ",
+	"terracotta-lace": "Ажурный топ «Терракота»",
+	"lolita-heart": "Платье «Зефирное сердце»",
+	"midnight-tulle": "Платье «Полночь»",
+	"striped-denim": "Чёрная джинсовка с лампасами",
+	"champagne-shirt": "Атласная рубашка «Шампань»",
+	"leopard-tee": "Леопардовая футболка",
 }
 const BASIC := {
 	"clutch": {"title": "Пудровый клатч", "tab": 3, "slots": ["bag"], "tags": ["bag"],
