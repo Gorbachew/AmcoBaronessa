@@ -129,7 +129,7 @@ func _draw_under_top(id: String, opacity: float) -> void:
 	var tint := Color(1, 1, 1, opacity)
 	var seam := 445.0 if id == "black-satin-top" else 515.0
 	if id == "sand-beach":
-		seam = 449.0
+		seam = 465.0
 	elif id == "backstage-bikini-top":
 		seam = 506.0
 	var chest := PackedVector2Array([Vector2(273, 367), Vector2(662, 367),
@@ -146,7 +146,14 @@ func _draw_under_top(id: String, opacity: float) -> void:
 		uv.clear()
 		for p in waist:
 			uv.append(Vector2(clampf(p.x, 299, 624), remap(p.y, seam, 600, 578, 600)) / CANVAS)
-		draw_colored_polygon(waist, tint, uv, BASE)
+		if id == "sand-beach":
+			# Blend the exposed midriff into the skin below the bikini.
+			var fade := Color(tint, 0.0)
+			var transition := PackedVector2Array([Vector2(291,425),Vector2(642,425),waist[1],waist[0]])
+			draw_polygon(transition, PackedColorArray([fade, fade, tint, tint]), PackedVector2Array([uv[0],uv[1],uv[1],uv[0]]), BASE)
+			draw_colored_polygon(waist, tint, uv, BASE)
+		else:
+			draw_colored_polygon(waist, tint, uv, BASE)
 
 
 func _draw_arm_cut(texture: Texture2D, points: PackedVector2Array, tint: Color) -> void:
@@ -170,6 +177,43 @@ func _draw_arm_cut(texture: Texture2D, points: PackedVector2Array, tint: Color) 
 		draw_polygon(edge, colors, coords, texture)
 
 
+# Visible forearms between each front cuff and the standard hand layer.
+const CUFF_CUTS := {
+	"peach-robe": [
+		[[78,548],[113,564],[141,574],[164,589],[181,597],[202,611],[221,620],[240,626],[265,644],[265,668],[235,698],[75,705]],
+		[[708,853],[710,836],[707,800],[700,770],[684,743],[696,719],[718,694],[746,674],[777,655],[780,853]],
+	],
+	"sand-beach": [
+		[[74,527],[109,545],[148,566],[175,581],[196,597],[212,610],[228,616],[265,645],[265,668],[235,698],[74,706]],
+		[[708,853],[710,836],[707,800],[700,770],[680,727],[667,692],[700,672],[732,647],[760,624],[778,612],[780,853]],
+	],
+	"fuchsia-gown": [
+		[[88,551],[128,554],[161,567],[182,578],[200,594],[218,608],[237,620],[265,645],[265,668],[235,698],[88,706]],
+		[[708,853],[710,836],[707,800],[700,770],[680,727],[661,670],[690,656],[727,645],[758,642],[769,642],[780,853]],
+	],
+	"striped-denim": [
+		[[190,669],[219,644],[241,615],[265,644],[265,668],[234,695],[192,692]],
+		[],
+	],
+	"champagne-shirt": [
+		[[175,665],[208,642],[239,615],[265,643],[265,669],[232,699],[177,691]],
+		[],
+	],
+	"lolita-heart": [
+		[[174,682],[198,656],[227,625],[250,601],[264,638],[265,665],[235,698],[178,704]],
+		[[708,852],[710,836],[705,799],[729,787],[751,773],[766,766],[779,854]],
+	],
+	"teal-kaftan": [
+		[[74,513],[106,531],[134,550],[161,573],[182,599],[199,623],[211,633],[226,637],[241,635],[265,646],[265,668],[235,698],[74,706]],
+		[[708,853],[710,836],[707,800],[700,770],[680,727],[679,719],[691,707],[710,682],[724,646],[737,617],[755,591],[774,578],[780,853]],
+	],
+	"leopard-tee": [
+		[],
+		[[708,853],[710,836],[707,800],[700,770],[680,727],[661,668],[650,625],[638,600],[633,580],[637,540],[642,526],[686,519],[748,501],[778,854]],
+	],
+}
+
+
 func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dictionary) -> void:
 	var tint := Color(1, 1, 1, opacity)
 	if item.has("uniform_cuffs") or item.has("blazer_cuffs"):
@@ -184,6 +228,15 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 		var free_hand := Rect2(470, 0, CANVAS.x - 470, CANVAS.y)
 		draw_texture_rect_region(texture, free_hand, free_hand, tint)
 		return
+	if item.has("cuff_id"):
+		for cut in CUFF_CUTS[item.cuff_id]:
+			if cut.is_empty():
+				continue
+			var outline := PackedVector2Array()
+			for point in cut:
+				outline.append(Vector2(point[0], point[1]))
+			_draw_arm_cut(texture, outline, tint)
+		return
 	if item.has("waist_only"):
 		draw_texture_rect_region(texture, waist_hand.region, waist_hand.region, tint)
 		return
@@ -191,6 +244,13 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 		return
 	if item.has("wrist_start"):
 		var start: float = item.wrist_start
+		if start == 630:
+			# Follow the lower ruffle before the arm crosses the flared skirt.
+			_draw_arm_cut(texture, PackedVector2Array([Vector2(707, 852), Vector2(710, 836),
+				Vector2(707, 800), Vector2(700, 770), Vector2(680, 727), Vector2(661, 668),
+				Vector2(650, 625), Vector2(642, 600), Vector2(698, 626), Vector2(771, 630),
+				Vector2(771, 853)]), tint)
+			return
 		var points := PackedVector2Array()
 		for point in [Vector2(707, 852), Vector2(710, 836), Vector2(707, 800),
 				Vector2(700, 770), Vector2(680, 727), Vector2(661, 668),
@@ -276,23 +336,24 @@ func _parts(ids: Array) -> Dictionary:
 		parts.arm = {"layer": BASE, "wrist_start": 600}
 	if parts.outerwear.is_empty():
 		for id in ids:
+			if CUFF_CUTS.has(id):
+				parts.wrist = {"layer": BASE, "cuff_id": id}
 			if id == "medical-coat":
 				parts.forearm = {"layer": BASE, "coat_elbow": true}
 				parts.wrist = {"layer": BASE, "wrist_start": 510}
-			if id in ["evening-cape", "stage-net", "fuchsia-gown",
-					"tangerine-dress"]:
+			if id in ["evening-cape", "stage-net"]:
 				parts.forearm = {"layer": FOREARM}
-			if id in ["tangerine-dress", "fuchsia-gown", "pink-dress",
-					"peach-robe", "outerwear-spa-robe", "sand-beach"]:
-				parts.wrist = {"layer": BASE, "wrist_start": 760 if id in [
-					"peach-robe", "outerwear-spa-robe", "sand-beach"] else 600}
-				if id == "pink-dress":
-					parts.wrist.wrist_start = 580
+			if id in ["pink-dress", "velvet-slit", "olive-sundress"]:
+				parts.wrist = {"layer": BASE, "wrist_start": 580}
+			elif id == "tangerine-dress":
+				parts.wrist = {"layer": BASE, "wrist_start": 630}
+			elif id in ["emerald-dress", "outerwear-spa-robe"]:
+				parts.wrist = {"layer": BASE, "wrist_start": 760 if id == "outerwear-spa-robe" else 600}
 	if "bottom" in parts.top.get("slots", []):
 		parts.bottom = {}
 	elif not parts.top.has("garment_id") and parts.arm.is_empty():
 		parts.arm = {"layer": ARM}
-	var draped: bool = parts.top.get("garment_id", "") in ["ivory-dress", "collection-mermaid", "teal-kaftan"]
+	var draped: bool = parts.top.get("garment_id", "") in ["ivory-dress", "collection-mermaid"]
 	parts.hands = {"layer": waist_hand if draped else parts.top.get("hands", HANDS)}
 	if parts.top.get("garment_id", "") == "uniform-suit":
 		parts.hands = {"layer": HANDS, "uniform_cuffs": true}

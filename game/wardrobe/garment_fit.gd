@@ -3,17 +3,23 @@ extends RefCounted
 # Neck opening in texture coordinates, left edge, right edge, rim and lowest point.
 # The rear collar belongs behind the neck. Keep the front piping visible.
 const NECKS := {
+	"black-satin-skirt": [289, 643, 644, 662, 2.2],
+	"milan-plaid-skirt": [287, 625, 660, 678, 2.3],
+	"pink-cami": [287, 649, 365, 365],
+	"denim-cami": [289, 649, 392, 392],
 	"cocoa-sweatshirt": [369, 550, 263, 310, 2.6],
 	"pink-dress": [311, 633, 319, 362, 4.1],
 	"ivory-dress": [366, 544, 248, 323, 1.0],
-	"tangerine-dress": [384, 551, 280, 310],
-	"lolita-heart": [400, 539, 264, 313],
-	"striped-denim": [416, 527, 256, 336, 1.1],
-	"champagne-shirt": [417, 527, 257, 402, 1.5],
-	"leopard-tee": [370, 553, 271, 307],
-	"teal-kaftan": [417, 517, 277, 371, 1.1],
-	"check-tweed": [408, 532, 259, 283],
-	"peach-robe": [412, 516, 259, 291],
+	"tangerine-dress": [384, 557, 320, 354, 2.7],
+	"white-tank": [330, 620, 300, 422, 9.0],
+	"terracotta-lace": [395, 537, 292, 330, 2.4],
+	"lolita-heart": [394, 539, 270, 321, 2.1],
+	"striped-denim": [411, 526, 263, 352, 1.25],
+	"champagne-shirt": [416, 529, 262, 406, 1.35],
+	"leopard-tee": [387, 552, 276, 315, 2.5],
+	"teal-kaftan": [415, 522, 282, 388, 1.15],
+	"check-tweed": [407, 533, 266, 337],
+	"peach-robe": [413, 526, 266, 363, 1.4],
 	"plaid-shirt": [414, 535, 262, 380, 1.2],
 	"ivory-pearls": [412, 525, 255, 430, 2.7],
 	"gold-halter": [392, 542, 254, 270],
@@ -64,7 +70,109 @@ const BENT_ARM := [
 	[635,635,196,756,134,774], [697,697,180,761,168,770],
 	[801,801,164,730,164,730],
 ]
+# Follow the downward slope of Igor's right shoulder without moving the bust.
+const STRAP_DROP := {
+	"white-tank": [595, 650, 6, 14],
+	"collection-heart": [575, 620, 2, 11],
+	"pink-cami": [620, 638, 6, 9],
+	"denim-cami": [605, 632, 5, 10],
+	"orange-knit-top": [603, 625, 7, 11],
+	"terracotta-lace": [550, 645, 0, 8],
+}
+
 const SHAPES := {
+	"velvet-slit": [
+		[316,278,265,680,257,638], [375,364,264,685,267,660],
+		[430,430,250,699,252,677], [560,560,293,649,285,642],
+		[700,700,227,710,227,710],
+	],
+	"olive-sundress": [
+		[320,281,267,666,279,620], [410,395,267,666,265,662],
+		[480,459,217,707,249,686], [560,546,264,654,280,648],
+		[600,592,281,637,278,643], [700,700,226,687,226,695],
+		[840,840,172,732,172,732],
+	],
+	"fuchsia-gown": [
+		[300,274,227,704,195,710], [380,354,161,767,106,762],
+		[450,417,129,802,65,802],
+		[485,447,131,795,60,800], [555,507,138,799,65,799],
+		[630,587,150,775,84,790], [730,684,200,730,180,745],
+		[960,960,180,755,180,755],
+	],
+	"sand-beach": [
+		[304,273,350,590,304,606], [375,335,245,692,173,698],
+		[480,479,185,750,100,757], [570,563,125,810,50,816],
+		[680,680,100,830,100,830], [830,830,228,722,192,733],
+		[1020,1020,228,722,228,722],
+	],
+	"peach-robe": [
+		[266,260,404,538,401,536], [310,280,285,653,225,658],
+		[405,369,207,723,140,731], [495,490,159,765,85,775],
+		[590,590,115,804,64,809], [720,720,70,830,70,830],
+	],
+	"coral-tulle-skirt": [
+		[635,598,356,598,285,638], [664,633,341,610,270,655],
+		[728,707,278,670,232,681], [812,805,218,728,196,733],
+		[960,960,110,830,110,830],
+	],
+	# Match the body at the bust, waist and hips without pulling in the abdomen.
+	"white-tank": [
+		[300,288,275,675,282,647], [360,360,281,669,278,654],
+		[405,405,267,682,263,666], [446,446,249,699,254,677],
+		[490,490,273,671,260,667], [520,520,290,653,266,659],
+		[550,550,296,640,268,655], [570,570,295,645,268,655],
+		[590,590,281,655,267,656],
+		[610,610,276,662,263,657], [640,640,258,679,254,662],
+		[670,670,242,694,241,674], [700,700,228,708,234,686],
+		[720,720,224,714,230,689], [770,770,220,720,222,704],
+	],
+	"collection-heart": [
+		[300,285,315,621,303,616], [383,383,309,628,282,644],
+		[430,430,282,658,255,677], [480,480,253,683,257,670],
+		[520,520,256,676,270,651], [580,580,277,658,276,645],
+		[640,640,268,656,257,661], [702,702,246,671,235,686],
+	],
+	"pink-cami": [
+		[290,292,277,657,283,628], [370,370,276,660,277,647],
+		[430,430,239,696,254,678], [480,480,259,674,257,667],
+		[535,535,278,654,271,650], [580,580,276,655,273,649],
+		[640,640,250,679,255,662], [690,690,231,696,237,684],
+		[748,748,220,715,225,700],
+	],
+	"denim-cami": [
+		[294,292,274,665,287,623], [390,390,265,672,273,650],
+		[440,440,241,694,254,678], [480,480,259,672,257,668],
+		[520,520,280,649,272,650], [568,568,296,630,282,641],
+		[600,600,295,628,277,644], [627,627,286,634,269,654],
+	],
+	"black-mini": [
+		[695,648,289,648,253,659], [720,678,279,656,241,677],
+		[745,708,251,681,230,689], [800,779,206,723,204,717],
+		[890,875,170,760,170,760],
+	],
+	"milan-plaid-skirt": [
+		[658,625,288,624,268,650], [690,659,278,632,249,665],
+		[720,693,254,653,233,682], [765,750,220,690,213,703],
+		[840,835,165,755,165,755],
+	],
+	"orange-knit-top": [
+		[293,287,305,638,306,620], [380,380,312,630,311,630],
+		[490,490,260,673,260,673], [608,608,294,632,281,640],
+	],
+	"tangerine-dress": [
+		[365,365,333,605,333,605], [520,520,325,610,282,646],
+		[552,552,339,596,285,638], [606,606,338,596,280,642],
+		[665,665,235,685,223,695], [755,755,132,780,132,780],
+	],
+	"silver-disco": [
+		[370,370,270,660,270,660], [465,465,270,660,270,660],
+		[515,515,282,643,274,643], [540,540,298,640,281,640], [555,555,309,636,285,642],
+		[580,580,323,620,285,644], [610,610,322,619,276,648], [620,620,317,621,272,651],
+		[650,650,294,642,263,662], [690,690,261,667,232,681],
+		[720,720,241,700,224,707], [765,765,218,720,211,720], [817,817,196,732,196,732],
+		[831,831,190,735,190,735], [893,893,190,735,190,735],
+	],
+
 	"outerwear-blazer": BENT_ARM, "outerwear-fur": BENT_ARM,
 	"outerwear-hoodie": BENT_ARM,
 	"outerwear-crochet": [
@@ -72,8 +180,10 @@ const SHAPES := {
 		[841,841,228,706,187,749], [1050,1050,192,747,190,749],
 	],
 	"teal-kaftan": [
-		[316,316,302,617,290,629], [387,387,284,661,217,708],
-		[510,510,184,758,125,772], [653,653,153,777,140,800],
+		[282,278,417,518,417,518], [310,290,356,575,254,661],
+		[350,311,308,626,194,698], [390,358,282,654,150,728],
+		[450,429,228,707,100,751],
+		[510,505,184,758,46,783], [653,653,153,777,111,800],
 		[815,815,216,710,167,795], [1012,1012,239,697,154,799],
 		[1220,1220,176,763,142,800], [1500,1500,70,869,70,869],
 	],
@@ -84,11 +194,46 @@ const SHAPES := {
 		[823,823,185,720,185,720],
 	],
 	"check-tweed": [
-		[264,264,370,561,370,561], [320,300,269,663,184,710],
-		[398,380,184,706,117,738], [491,488,100,716,52,747],
-		[607,621,115,746,123,767], [713,713,186,761,186,761],
+		[264,264,370,561,370,561], [320,296,269,663,214,674],
+		[398,380,184,706,135,731], [491,488,100,716,66,748],
+		[607,621,115,746,123,767], [670,670,186,761,186,769],
+		[735,735,186,761,186,761],
 	],
-	"striped-denim": SHIRT, "champagne-shirt": SHIRT, "collection-shirt": SHIRT,
+	"collection-shirt": SHIRT,
+	"striped-denim": [
+		[267,267,387,552,387,552], [302,286,310,620,245,672],
+		[340,309,254,679,184,701], [370,342,183,718,145,735],
+		[405,397,105,708,96,747], [475,475,80,728,80,747],
+		[610,610,150,730,150,730], [752,752,230,767,230,784],
+		[817,817,230,764,230,780],
+	],
+	"champagne-shirt": [
+		[269,269,386,553,386,553], [302,284,310,620,243,671],
+		[340,308,262,682,187,702], [370,342,217,718,146,737],
+		[405,397,135,710,109,743], [470,470,80,728,80,747],
+		[610,610,150,730,150,730], [670,670,150,730,150,730],
+		[742,742,240,770,240,770], [820,820,240,780,240,780],
+	],
+	"terracotta-lace": [
+		[292,285,395,537,395,537], [315,302,320,616,288,648],
+		[368,368,330,606,278,649], [430,430,312,622,252,673],
+		[480,480,315,618,255,669], [540,540,323,610,279,645],
+		[580,580,316,612,282,639], [638,638,300,626,262,660],
+		[706,706,284,642,234,686],
+	],
+	"leopard-tee": [
+		[275,275,380,570,380,570], [306,289,290,660,241,663],
+		[350,324,222,728,176,721], [402,389,168,782,120,788],
+		[465,463,100,841,79,840], [530,530,220,711,220,711],
+		[780,780,215,719,215,719],
+	],
+	"lolita-heart": [
+		[275,275,395,539,395,539], [320,309,211,713,191,717],
+		[405,405,135,747,129,749], [430,430,310,628,281,649], [460,460,306,630,263,666],
+		[520,520,302,635,276,653], [550,550,301,637,278,647], [570,570,291,641,278,646], [585,585,283,641,278,646],
+		[590,590,279,641,278,646], [635,635,230,705,235,705],
+		[730,730,110,800,110,800], [835,835,106,824,106,824],
+	],
 	"resort-olive": LONG_SLEEVE, "resort-stripes": LONG_SLEEVE,
 	"dinner-sky-shirt": LONG_SLEEVE, "dinner-zip-polo": LONG_SLEEVE,
 	"milan-cocoa-crop": LONG_SLEEVE, "milan-track-shirt": LONG_SLEEVE,
@@ -153,8 +298,9 @@ const SHAPES := {
 		[1460,1460,190,758,183,764],
 	],
 	"emerald-dress": [
-		[312,312,300,680,300,680], [399,399,305,686,256,679],
-		[458,458,236,687,244,684], [570,570,250,666,274,652],
+		[310,310,300,680,300,680], [390,390,305,686,292,674],
+		[410,410,266,687,277,675], [430,430,244,687,267,677],
+		[460,460,225,687,257,678], [490,490,223,684,261,667], [525,525,233,670,273,650], [570,570,250,666,274,652],
 		[810,810,210,719,199,726], [1160,1160,216,718,236,697],
 		[1240,1240,199,730,199,730],
 	],
@@ -167,7 +313,29 @@ const SHAPES := {
 
 # Tessellate once per garment. Closely spaced rows keep vertical pleats smooth
 # when the anchors move different distances at the bust, waist and hem.
+# Front hems in source coordinates. Keep the hanging shirt cuff separate.
+const FRONT_HEMS := {
+	"champagne-shirt": [[150,679],[166,666],[200,640],[231,617],[235,656],[251,662],[305,687],[370,710],[430,736],[451,757],[482,776],[483,762],[551,740],[579,713],[631,692],[649,671],[650,826],[712,817],[726,811],[752,805],[777,805],[790,810]],
+	"leopard-tee": [[220,773],[274,764],[300,753],[353,757],[420,770],[480,774],[553,769],[613,756],[638,755],[664,768],[716,773]],
+}
+
+
+static func _front_edge(points: Array, x: float) -> float:
+	for j in range(1, points.size()):
+		var a: Array = points[j - 1]
+		var b: Array = points[j]
+		if x <= b[0]:
+			return remap(x, a[0], b[0], a[1], b[1])
+	return points[-1][1]
+
+
 static var meshes := {}
+static var silver_panel: ArrayMesh
+const SILVER_SHOULDERS := [
+	[0,0],[183,0],[220,2],[247,10],[265,24],[315,27],[380,31],
+	[460,0],[550,26],[590,20],[625,14],[660,2],[690,0],
+]
+const SILVER_CARD := preload("icons/silver-disco.png")
 
 static func draw(node: CanvasItem, id: String, tex: Texture2D, tint: Color) -> bool:
 	if not NECKS.has(id) and not SHAPES.has(id):
@@ -175,6 +343,8 @@ static func draw(node: CanvasItem, id: String, tex: Texture2D, tint: Color) -> b
 	if not meshes.has(id):
 		meshes[id] = _mesh(id, tex.get_size())
 	node.draw_mesh(meshes[id], tex, Transform2D.IDENTITY, tint)
+	if id == "silver-disco":
+		node.draw_mesh(silver_panel, SILVER_CARD, Transform2D.IDENTITY, tint)
 	return true
 
 
@@ -182,6 +352,21 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 	var neck: Array = NECKS.get(id, [])
 	var rows: Array = SHAPES.get(id, [])
 	var xs := PackedFloat32Array([0, size.x])
+	var hem: Array = FRONT_HEMS.get(id, [])
+	var drop: Array = STRAP_DROP.get(id, [])
+	if id == "fuchsia-gown":
+		xs.append_array(PackedFloat32Array([348.1, 588.1]))
+	if id == "check-tweed":
+		xs.append(240.1)
+	if id == "sand-beach":
+		xs.append(312.1)
+	for point in hem:
+		if point[0] % 12 != 0 and (point[0] < neck[0] or point[0] > neck[1]):
+			xs.append(point[0])
+	if id == "lolita-heart":
+		xs.append_array(PackedFloat32Array([299.9, 636.1]))
+	if id == "silver-disco":
+		xs.append_array(PackedFloat32Array([252.1, 636.1]))
 	if not neck.is_empty():
 		for i in 41:
 			xs.append(lerpf(neck[0], neck[1], i / 40.0))
@@ -213,9 +398,90 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 					var u := absf(2.0 * (x - neck[0]) / (neck[1] - neck[0]) - 1.0)
 					var rim := lerpf(neck[3], neck[2], pow(u, neck[4] if neck.size() > 4 else 2.0))
 					v = maxf(y, rim)
+				if not hem.is_empty() and x >= hem[0][0] and x <= hem[-1][0]:
+					v = minf(v, _front_edge(hem, x))
+				var sample_x := x
+				var dest := x
+				if id == "fuchsia-gown" and y > 500 and y < 606:
+					# Keep the two sleeve textures separate from the wider bodice.
+					var weight := smoothstep(493, 518, y) * (1.0 - smoothstep(584, 606, y))
+					if x <= 348 and x > 218:
+						sample_x -= 30.0 * weight * inverse_lerp(218,348,x)
+					elif x > 348 and x < 446:
+						sample_x += 32.0 * weight * inverse_lerp(446,348,x)
+					elif x >= 510 and x <= 588:
+						sample_x -= 31.0 * weight * inverse_lerp(510,588,x)
+					elif x > 588 and x < 720:
+						sample_x += 37.0 * weight * inverse_lerp(720,588,x)
+				if id == "check-tweed" and y > 470 and y < 632:
+					# Exclude the loose lining between the bent sleeve and the body.
+					var edge := _front_edge([[470,240],[490,297],[530,308],[555,296],[570,284],[598,270],[632,240]], y)
+					if x > 240 and x < 405:
+						sample_x = remap(x,240.1,405,edge,405)
+						dest = remap(x,240.1,405,edge - 28.0 * (1.0 - smoothstep(565,616,y)),405)
+					elif x <= 240 and x > 160:
+						sample_x = remap(x,160,240,160,235)
+						dest = sample_x + 22.0 * smoothstep(160,235,x) * (1.0-smoothstep(495,545,y))
+				if id == "lolita-heart" and v > 405 and v < 590:
+					# Bring the bodice to the sleeves while retaining the center lacing.
+					var left_edge := _front_edge([[405,300],[430,324],[460,338],[520,351],[550,337],[570,315],[585,296],[590,300]], v)
+					var right_edge := _front_edge([[405,636],[430,619],[460,605],[520,590],[550,603],[570,623],[590,636]], v)
+					if x < 300 and x > 200:
+						var sleeve_end := _front_edge([[405,300],[520,299],[550,298],[570,288],[585,278],[590,300]], v)
+						sample_x = remap(x, 200, 300, 200, sleeve_end)
+					elif x > 636 and x < 710:
+						var sleeve_start := _front_edge([[405,636],[460,636],[520,638],[550,640],[570,644],[585,644],[590,636]], v)
+						sample_x = remap(x, 636, 710, sleeve_start, 710)
+					elif x >= 300 and x < 404:
+						sample_x = remap(x, 300, 404, left_edge, 404)
+					elif x > 532 and x <= 636:
+						sample_x = remap(x, 532, 636, 532, right_edge)
+				if id == "silver-disco" and y >= 465 and y <= 620:
+					# Split the sleeve from the bodice at the inside of the elbow.
+					var edge := 201.0 + (515.0 - y if y < 515 else maxf(0.0, y - 540.0) * 0.55)
+					sample_x = minf(x, edge) if x <= 252 else maxf(x, minf(282.0, y - 213.0))
+					dest = sample_x
+				if id == "silver-disco" and y >= 540 and y <= 720:
+					# Join the two fabric edges without stretching the transparent gap.
+					var seam := _silver_seam(y)
+					var join := (seam.x + seam.y) * 0.5
+					if x > 560 and x <= 636:
+						sample_x = remap(x, 560, 636, 560, seam.x)
+						dest = remap(x, 560, 636, 560, join)
+					elif x > 636 and x < 755:
+						sample_x = remap(x, 636.1, 755, seam.y, 755)
+						dest = remap(x, 636.1, 755, join, 755)
 				var idx := positions.size()
-				uv.append(Vector2(x,v) / size)
-				var pos := _map_point(x, v, ys, size.x)
+				uv.append(Vector2(sample_x,v) / size)
+				var pos := _map_point(dest, v, ys, size.x)
+				if id in ["velvet-slit", "olive-sundress", "check-tweed", "sand-beach", "peach-robe", "fuchsia-gown"]:
+					# Turn the front towards the cleavage without moving the outside seams.
+					if id in ["velvet-slit", "olive-sundress", "sand-beach"]:
+						pos.y += (4.0 if id == "olive-sundress" else 14.0) * smoothstep(527,631,x) * (1.0 - smoothstep(330,404,v))
+					var center := _map_point(470, v, ys, size.x).x
+					var front := smoothstep(232.0, 455.0, x) * (1.0 - smoothstep(494.0, 696.0, x))
+					var shift := 491.0 - center
+					pos.x += shift * front * (1.0 - smoothstep(498.0, 760.0, v))
+				if id in ["sand-beach", "peach-robe", "fuchsia-gown"] and x < 355:
+					var lift := smoothstep(340.0, 705.0, v) * (1.0 - smoothstep(746.0, 990.0, v))
+					var amount := 162.0 if id == "peach-robe" else 105.0 if id == "sand-beach" else 55.0
+					pos.y -= amount * lift * (1.0 - smoothstep(197.0, 355.0, x))
+				if id in ["velvet-slit", "olive-sundress"] and x > 520:
+					pos.x -= 19.0 * smoothstep(520,635,x) * smoothstep(468,565,v) * (1.0-smoothstep(585,660,v))
+				if id == "sand-beach" and x > 280 and x < 402:
+					# Bring the mesh tunic to the sleeve at the waist.
+					var waist := smoothstep(478,550,v) * (1.0 - smoothstep(582,635,v))
+					if x > 312:
+						sample_x += 9.0 * waist * (1.0 - smoothstep(318,402,x))
+					else:
+						sample_x -= 5.0 * waist * smoothstep(280,318,x)
+					uv[idx] = Vector2(sample_x,v) / size
+				if id in ["peach-robe","sand-beach"] and x > 590:
+					pos.y -= 38.0 * smoothstep(465,680,v) * (1.0-smoothstep(765,930,v)) * smoothstep(590,745,x)
+				if id in ["teal-kaftan", "striped-denim", "champagne-shirt", "leopard-tee"] and v < 460:
+					# Anchor the neckline while spreading fabric over the shoulders.
+					var center := 1.0 - smoothstep(40.0, 170.0, absf(x - 469.0))
+					pos.x = lerpf(pos.x, x, center * (1.0 - smoothstep(305.0, 460.0, v)))
 				if id == "ivory-dress" and v >= 380.0 and v < 680.0:
 					# Fit the bands to each arm without moving the bodice or the train.
 					var band := smoothstep(380.0, 420.0, v) * (1.0 - smoothstep(475.0, 680.0, v))
@@ -236,7 +502,44 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 						pos.x += 11.0 * taper * (1.0 - smoothstep(96.0, 200.0, x))
 					else:
 						pos.x -= 17.0 * taper * smoothstep(724.0, 830.0, x)
+				if id == "silver-disco":
+					# Keep the bent sleeve in place as the bodice widens.
+					if x <= 252:
+						pos.x = sample_x
+					if x > 680:
+						pos.y += 15.0 * smoothstep(715.0, 817.0, v) * smoothstep(680.0, 715.0, x)
+				if not drop.is_empty() and pos.x > 530 and v < 394:
+					var slope := remap(clampf(pos.x, drop[0], drop[1]), drop[0], drop[1], drop[2], drop[3])
+					pos.y += slope * (1.0 - smoothstep(305.0, 394.0, v))
+				if id == "silver-disco" and v < 450:
+					var rise := _front_edge(SILVER_SHOULDERS, x)
+					pos.y -= rise * (1.0 - smoothstep(318.0, 450.0, v))
+				if id == "emerald-dress" and v < 425:
+					var strap := smoothstep(505.0, 595.0, x) * (1.0 - smoothstep(634.0, 687.0, x))
+					pos.y -= remap(clampf(x, 595.0, 642.0), 595.0, 642.0, 18.0, 8.0) * strap * (1.0 - smoothstep(310.0, 425.0, v))
+				if id == "teal-kaftan" and x < 355:
+					# Lift the opening to the bent elbow, keeping the gold trim intact.
+					var lift := smoothstep(375.0, 545.0, v) * (1.0 - smoothstep(640.0, 870.0, v))
+					pos.y -= 65.0 * lift * (1.0 - smoothstep(215.0, 355.0, x))
+				if id == "fuchsia-gown" and (is_equal_approx(x,348.1) or is_equal_approx(x,588.1)):
+					pos = positions[-1]
+				if id == "sand-beach" and is_equal_approx(x,312.1):
+					pos = positions[-1]
+					positions.append(pos)
+					continue
 				positions.append(pos)
+				if id == "fuchsia-gown" and (is_equal_approx(x,348.1) or is_equal_approx(x,588.1)):
+					continue
+				if id == "check-tweed" and y > 470 and y < 632 and is_equal_approx(x,240.1):
+					continue
+				if id == "lolita-heart" and y > 405 and y <= 590 and (x == 300 or is_equal_approx(x, 636.1)):
+					continue
+				if id == "silver-disco":
+					# Omit detached lining beyond the cuff and skirt.
+					if y > 817 and (x <= 180 or x > 744):
+						continue
+					if y > 465 and y <= 620 and is_equal_approx(x, 252.1):
+						continue
 				# Leave the transparent gap between the cuff and the skirt unmeshed.
 				if cuff and x != 696 and y > 585 and y <= 610:
 					continue
@@ -251,7 +554,48 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	if id == "silver-disco":
+		silver_panel = _silver_bodice(arrays, size)
 	return mesh
+
+
+# The fitted sleeves cut across the bust. Recover the uninterrupted fabric
+# from the original card using the source rows in wardrobe-template/fitting/Bake.ps1.
+static func _silver_bodice(arrays: Array, size: Vector2) -> ArrayMesh:
+	var coords: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+	var colors := PackedColorArray()
+	for i in coords.size():
+		var p := coords[i] * size
+		var t := clampf((p.y - 270.0) / 147.0, 0.0, 1.0)
+		var u := clampf((p.y - 417.0) / 163.0, 0.0, 1.0)
+		var left := -4.0 - 23.0 * t + 285.0 * u
+		var right := 936.0 + 31.0 * t - 294.0 * u
+		coords[i] = Vector2(remap(p.x, left, right, 0.24 * u, 1.0 - 0.26 * u), 0.23 * t + 0.18 * u)
+		var side := minf(absf(p.x - 284.0), absf(p.x - 630.0))
+		var weight := (1.0 - smoothstep(43.0, 92.0, side)) * smoothstep(306.0, 343.0, p.y)
+		colors.append(Color(1, 1, 1, weight * (1.0 - smoothstep(452.0, 497.0, p.y))))
+	var panel := ArrayMesh.new()
+	arrays[Mesh.ARRAY_TEX_UV] = coords
+	arrays[Mesh.ARRAY_COLOR] = colors
+	panel.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return panel
+
+
+# Last opaque bodice pixel and first opaque sleeve pixel, by texture row.
+const SILVER_SEAM := [
+	[540,636,636], [550,635,638], [560,629,642], [580,615,643],
+	[600,614,647], [620,618,650], [640,630,653], [660,644,662],
+	[680,658,670], [700,671,677], [710,677,681], [720,636,636],
+]
+
+
+static func _silver_seam(y: float) -> Vector2:
+	for i in range(1, SILVER_SEAM.size()):
+		var a: Array = SILVER_SEAM[i - 1]
+		var b: Array = SILVER_SEAM[i]
+		if y <= b[0]:
+			return Vector2(a[1], a[2]).lerp(Vector2(b[1], b[2]), inverse_lerp(a[0], b[0], y))
+	return Vector2(636, 636)
 
 
 static func _map_point(x: float, y: float, rows: Array, width: float) -> Vector2:

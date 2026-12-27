@@ -341,8 +341,9 @@ func _place_phone(value: float) -> void:
 	$Chat.position.y = (1.0 - value) * size.y
 
 
-func _place_igor(zoom: float) -> void:
-	portrait_zoom = zoom
+func _place_igor(requested_zoom: float) -> void:
+	portrait_zoom = requested_zoom
+	var zoom := minf(portrait_zoom, 1.0 - progress)
 	%Igor.size = safe.size * Vector2(lerpf(0.42, 0.47, zoom), lerpf(1.0, 1.48, zoom))
 	%Igor.position = safe.position + Vector2(safe.size.x * 0.035 * (1.0 - zoom), 0)
 
@@ -398,12 +399,12 @@ func _layout() -> void:
 	$Chat.arrange(safe)
 	$Wardrobe.size = Vector2(minf(safe.size.x * 0.52, 820), safe.size.y - 216)
 	_place_phone(phone_fraction)
-	_place_igor(portrait_zoom)
 	_place_panel(progress)
 
 
 func _place_panel(value: float) -> void:
 	progress = value
+	_place_igor(portrait_zoom)
 	$Wardrobe.visible = value > 0
 	$Wardrobe.position.y = safe.position.y
 	$Wardrobe.position.x = lerpf(size.x + 16, safe.end.x - $Wardrobe.size.x, value)
