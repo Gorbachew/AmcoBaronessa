@@ -285,6 +285,19 @@ const BASIC := {
 const HOME := ["top", "shorts", "slippers"]
 const LOOK_PREVIEWS := {
 	0: {
+		"painted-folk-embroidery": "Белое платье с вышивкой",
+		"painted-khokhloma": "Хохлома",
+		"painted-leather-skinny": "Кожаные брюки",
+		"painted-indigo-wide": "Широкие джинсы",
+		"painted-cabaret": "Кружевное кабаре",
+		"painted-camellia": "Камелия",
+		"painted-garnet-ruffles": "Гранатовые воланы",
+		"painted-gingham": "Блузка в мелкую клетку",
+		"painted-graphite-fur": "Графитовая шубка",
+		"painted-noir-pleats": "Чёрная юбка плиссе",
+		"painted-porcelain": "Голубой лиф с кружевом",
+		"painted-truffle-polo": "Полосатое поло",
+		"painted-washed-wrap": "Джинсовая юбка с запахом",
 		"brunch-linen-tie": "Льняная блузка",
 		"brunch-ring-bandeau": "Бандо с кольцом",
 		"brunch-wrap": "Атласное мини",
@@ -313,6 +326,13 @@ const LOOK_PREVIEWS := {
 		"look-shearling": "Куртка-авиатор",
 	},
 	1: {
+		"painted-blue-ombre": "Синее омбре",
+		"painted-caramel": "Карамельный каскад",
+		"painted-double-braid": "Объёмные косы",
+		"painted-lilac": "Лавандовые волны",
+		"painted-mullet": "Каштановый маллет",
+		"painted-side-curls": "Локоны набок",
+		"painted-watermelon": "Арбузное каре",
 		"backstage-braids": "Брейды",
 		"brunch-waves": "Медовые волны",
 		"collection-pony": "Высокий хвост",
@@ -328,6 +348,7 @@ const LOOK_PREVIEWS := {
 		"look-waves": "Хвост набок",
 	},
 	3: {
+		"painted-teddy-bag": "Меховой клапан",
 		"backstage-checker": "Жёлтая клетка",
 		"backstage-duffel": "Красный саквояж",
 		"evening-chain": "Сумка на цепочке",
@@ -341,6 +362,11 @@ const LOOK_PREVIEWS := {
 		"look-raffia": "Шоппер с бахромой",
 	},
 	4: {
+		"painted-crystal-studs": "Хрустальные кольца",
+		"painted-earmuffs": "Меховые наушники",
+		"painted-enamel-clips": "Эмалевые заколки",
+		"painted-lagoon-mask": "Маска «Лагуна»",
+		"painted-tassels": "Золотые кисточки",
 		"backstage-clip": "Чёрная заколка",
 		"backstage-horseshoes": "Серьги-подковы",
 		"brunch-bows": "Бантики",
@@ -385,6 +411,9 @@ const LOOK_PREVIEWS := {
 		"look-triangle-pendant": "Треугольный кулон",
 	},
 	5: {
+		"painted-champagne-ribbons": "Атласные ленты",
+		"painted-chestnut-boots": "Замшевые угги",
+		"painted-ivory-pumps": "Молочные лодочки",
 		"riviera-satin-bows": "Атласные банты",
 		"look-boots": "Замшевые угги",
 	},
