@@ -285,6 +285,10 @@ const BASIC := {
 const HOME := ["top", "shorts", "slippers"]
 const LOOK_PREVIEWS := {
 	0: {
+		"look-garnet-ruffles": "Гранатовые воланы",
+		"look-gingham": "Блузка в мелкую клетку",
+		"look-porcelain": "Голубой атлас с кружевом",
+		"look-truffle-polo": "Поло «Трюфель»",
 		"look-a41d": "Кружевное бюстье",
 		"look-black-top": "Чёрный лонгслив",
 		"look-bloom": "Худи с вышивкой",
@@ -296,7 +300,6 @@ const LOOK_PREVIEWS := {
 		"look-white-tee": "Белая футболка",
 		"look-zip-knit": "Шоколадное поло",
 		"look-shorts": "Спортивные шорты",
-		"look-tights": "Чёрные колготки",
 		"look-tutu": "Пачка с цепочками",
 		"look-corset": "Корсетное мини",
 		"look-beach": "Пляжная накидка",
@@ -315,7 +318,7 @@ const LOOK_PREVIEWS := {
 	},
 	3: {
 		"look-bag": "Сумка-багет",
-		"look-bear": "Розовый мишка",
+		"look-bear": "Сумка «Розовый мишка»",
 		"look-cognac-scarf-bag": "Коньячная с платком",
 		"look-monogram-bag": "Мини-саквояж",
 		"look-orange-scarf-bag": "Апельсин с платком",
