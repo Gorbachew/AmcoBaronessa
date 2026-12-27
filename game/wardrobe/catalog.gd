@@ -119,6 +119,84 @@ const BASIC := {
 		"layer": preload("oxfords.png"), "base_height": 1565},
 }
 const HOME := ["top", "shorts", "slippers"]
+const LOOK_PREVIEWS := {
+	0: {
+		"look-a41d": "Кружевное бюстье",
+		"look-baseball-jersey": "Бейсбольная рубашка",
+		"look-black-top": "Чёрный лонгслив",
+		"look-bloom": "Худи с вышивкой",
+		"look-cable": "Свитер с косами",
+		"look-charcoal-tee": "Графитовая футболка",
+		"look-cocoa-crop": "Топ «Шоколад»",
+		"look-eagle-tee": "Орёл и бахрома",
+		"look-mint": "Мятная блузка",
+		"look-mona": "Мона Лиза",
+		"look-pink-leopard": "Розовый леопард",
+		"look-rhinestone-top": "Топ со стразами",
+		"look-rock": "Рок-худи",
+		"look-stripes": "Голубая полоска",
+		"look-track-shirt": "Рубашка с лампасами",
+		"look-white-tee": "Белая футболка",
+		"look-zip-knit": "Шоколадное поло",
+		"look-denim-shorts": "Джинсовые бермуды",
+		"look-plaid-skirt": "Юбка в клетку",
+		"look-shorts": "Спортивные шорты",
+		"look-tights": "Чёрные колготки",
+		"look-tutu": "Пачка с цепочками",
+		"look-corset": "Корсетное мини",
+		"look-beach": "Пляжная накидка",
+		"look-biker-jacket": "Косуха",
+		"look-black-hoodie": "Толстовка на молнии",
+		"look-cardigan": "Кремовый кардиган",
+		"look-leather": "Кожаная куртка",
+		"look-shearling": "Куртка-авиатор",
+		"look-spa-robe": "Махровый халат",
+	},
+	1: {
+		"look-3b84": "Влажные волны",
+		"look-chestnut-clips": "Каштан с заколками",
+		"look-curl": "Медовые локоны",
+		"look-emo": "Алые пряди",
+		"look-lob": "Каре с омбре",
+		"look-volume": "Пышное омбре",
+		"look-waves": "Хвост набок",
+	},
+	3: {
+		"look-bag": "Сумка-багет",
+		"look-bear": "Розовый мишка",
+		"look-cognac-scarf-bag": "Коньячная с платком",
+		"look-monogram-bag": "Мини-саквояж",
+		"look-orange-scarf-bag": "Апельсин с платком",
+		"look-quilted-bag": "Стёганая на цепочке",
+		"look-raffia": "Шоппер с бахромой",
+	},
+	4: {
+		"look-backward-cap": "Кепка назад",
+		"look-bandana": "Голубая бандана",
+		"look-braid": "Кольцо-коса",
+		"look-cascade": "Золотой каскад",
+		"look-clover": "Браслет с клевером",
+		"look-dog-tag": "Двойная цепь с жетоном",
+		"look-flowers": "Серьги-цветы",
+		"look-gloves": "Кожаные перчатки",
+		"look-headband": "Шёлковый ободок",
+		"look-hoops": "Дутые серьги",
+		"look-mitts": "Полосатые митенки",
+		"look-onyx": "Чёрный клевер",
+		"look-rectangle-shades": "Узкие очки",
+		"look-shield-shades": "Чёрный визор",
+		"look-silver-buckle": "Ремень с пряжкой",
+		"look-tassels": "Серьги-кисти",
+		"look-triangle-pendant": "Треугольный кулон",
+	},
+	5: {
+		"look-boots": "Замшевые угги",
+		"look-green-sneakers": "Зелёные кроссовки",
+		"look-sun-sneakers": "Кеды с солнцем",
+		"look-western-boots": "Казаки",
+	},
+}
+
 static var ITEMS: Dictionary = _build_items()
 
 
@@ -149,6 +227,10 @@ static func _build_items() -> Dictionary:
 			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [slot], "tags": [],
 				"category": "eyes" if slot == "eyeliner" else slot,
 				"icon": load(path + "-card.png"), "layer": load(path + ".png")}
+	for tab in LOOK_PREVIEWS:
+		for id in LOOK_PREVIEWS[tab]:
+			items[id] = {"title": LOOK_PREVIEWS[tab][id], "tab": tab, "preview": true,
+				"icon": load("res://wardrobe/icons/%s.png" % id)}
 	return items
 
 
