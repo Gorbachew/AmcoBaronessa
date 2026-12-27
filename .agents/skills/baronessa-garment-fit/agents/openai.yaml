@@ -1,0 +1,4 @@
+interface:
+  display_name: "Посадка одежды Баронессы"
+  short_description: "Подгонка одежды по фигуре и сглаживание краёв рук"
+  default_prompt: "Используй $baronessa-garment-fit, чтобы поправить посадку одежды по скриншоту."

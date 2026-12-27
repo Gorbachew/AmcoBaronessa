@@ -36,7 +36,9 @@ const BAG_PREVIEWS := [
 	"Золотой узел", "Шампань", "Бирюзовый бархат",
 	"Белые перья", "Вязаная слива", "Ромашковый луг",
 ]
-const SHOE_PREVIEWS := {
+const Footwear := preload("footwear.gd")
+const SHOE_HEIGHTS := {"shoes07": 1562, "shoes08": 1585, "shoes10": 1525}
+const SHOES := {
 	"shoes01": "Алые лодочки", "shoes02": "Бежевые с ремешком",
 	"shoes03": "Белая платформа", "shoes04": "Бежевые лодочки",
 	"shoes05": "Синие с лентами", "shoes06": "Апельсиновые босоножки",
@@ -51,8 +53,16 @@ const SHOE_PREVIEWS := {
 	"shoes24": "Лаймовые мюли", "shoes25": "Изумрудные слингбэки",
 	"shoes26": "Розовая платформа", "shoes27": "Банты и жемчуг",
 	"shoes28": "Леопардовые лодочки",
+	"backstage-red-platform": "Красная платформа",
+	"collection-clear-mules": "Прозрачные мюли",
+	"collection-gold-mules": "Золотые мюли",
+	"collection-loafers": "Лоферы",
+	"milan-green-sneakers": "Зелёные кеды",
+	"milan-sun-sneakers": "Кеды с солнцем",
+	"milan-western-boots": "Ковбойские сапоги",
+	"resort-boots": "Угги",
 }
-const PREVIEWS := {
+const CLOTHING := {
 	"pink-dress": "Розовое платье",
 	"black-satin-top": "Атласный топ · чёрный",
 	"black-satin-skirt": "Атласная юбка",
@@ -96,6 +106,160 @@ const PREVIEWS := {
 	"ivory-pearls": "Жакет «Жемчужная россыпь»",
 	"silver-shoulder": "Серебряный топ на одно плечо",
 	"gold-halter": "Топ «Золотая сетка»",
+	"backstage-bikini-bottom": "Плавки «Бронза»",
+	"backstage-bikini-top": "Лиф «Бронза»",
+	"backstage-black-shirt": "Чёрная рубашка",
+	"backstage-pearls": "Жемчужный корсет",
+	"backstage-romance": "Футболка Bad Trip",
+	"collection-heart": "Майка с сердцем",
+	"collection-mermaid": "Платье со шлейфом",
+	"collection-python": "Платье «Питон»",
+	"collection-red-tee": "Красная футболка с узлом",
+	"collection-shirt": "Белая рубашка",
+	"collection-shorts": "Чёрные спортивные шорты",
+	"collection-train": "Чёрное платье с воланами",
+	"collection-trousers": "Белые брюки",
+	"collection-gloves": "Высокие перчатки",
+	"dinner-floral-lace": "Кружевной топ",
+	"dinner-lace-up": "Топ на шнуровке",
+	"dinner-sky-shirt": "Голубая рубашка",
+	"dinner-zip-polo": "Поло на молнии",
+	"milan-baseball-jersey": "Бейсбольная футболка",
+	"milan-charcoal-tee": "Графитовая футболка",
+	"milan-cocoa-crop": "Шоколадный кроп-топ",
+	"milan-denim-shorts": "Джинсовые шорты",
+	"milan-eagle-tee": "Футболка с орлом",
+	"milan-pink-leopard": "Розовая блузка",
+	"milan-plaid-skirt": "Юбка в клетку",
+	"milan-rhinestone-top": "Топ со стразами",
+	"milan-track-shirt": "Спортивная куртка",
+	"outerwear-biker-jacket": "Косуха",
+	"outerwear-black-hoodie": "Чёрная толстовка",
+	"outerwear-blazer": "Чёрный пиджак",
+	"outerwear-bomber": "Бомбер",
+	"outerwear-crochet": "Ажурная накидка",
+	"outerwear-fur": "Зелёная шуба",
+	"outerwear-hoodie": "Худи",
+	"outerwear-spa-robe": "Банный халат",
+	"outerwear-strawberry": "Кардиган с клубникой",
+	"resort-bronze": "Бронзовая водолазка",
+	"resort-olive": "Оливковая рубашка",
+	"resort-stripes": "Рубашка в полоску",
+	"resort-swim": "Чёрный купальник",
+	"evening-blue": "Синее бархатное платье",
+	"evening-cape": "Чёрная мантия",
+	"evening-jacket": "Жакет с золотыми пуговицами",
+	"evening-skirt": "Чёрная юбка из фатина",
+	"stage-blouse": "Блузка с белым воротником",
+	"stage-mint": "Мятное платье",
+	"stage-net": "Зелёная накидка",
+	"stage-raspberry": "Малиновое мини",
+	"stage-bib": "Кружевная манишка",
+}
+const FITTED_SLOTS := {
+	"pink-dress": ["top", "bottom"],
+	"black-blazer-white-top": ["top"],
+	"black-mini": ["bottom"],
+	"black-velvet": ["top", "bottom"],
+	"silver-disco": ["top", "bottom"],
+	"emerald-dress": ["top", "bottom"],
+	"tangerine-dress": ["top", "bottom"],
+	"coral-tulle-skirt": ["bottom"],
+	"white-tank": ["top"],
+	"orange-knit-top": ["top"],
+	"terracotta-lace": ["top"],
+	"lolita-heart": ["top", "bottom"],
+	"striped-denim": ["top"],
+	"champagne-shirt": ["top"],
+	"leopard-tee": ["top"],
+	"teal-kaftan": ["top", "bottom"],
+	"velvet-slit": ["top", "bottom"],
+	"check-tweed": ["outerwear"],
+	"olive-sundress": ["top", "bottom"],
+	"fuchsia-gown": ["top", "bottom"],
+	"sand-beach": ["top", "bottom"],
+	"peach-robe": ["top", "bottom"],
+	"beige-knot": ["top"],
+	"denim-pleats": ["bottom"],
+	"sand-bows": ["top"],
+	"denim-cami": ["top"],
+	"cross-sleeves": ["top"],
+	"pink-cami": ["top"],
+	"plaid-shirt": ["top"],
+	"ivory-pearls": ["top"],
+	"silver-shoulder": ["top"],
+	"gold-halter": ["top"],
+	"backstage-bikini-bottom": ["bottom"],
+	"backstage-bikini-top": ["top"],
+	"backstage-black-shirt": ["top"],
+	"backstage-pearls": ["top"],
+	"backstage-romance": ["top"],
+	"collection-heart": ["top"],
+	"collection-mermaid": ["top", "bottom"],
+	"collection-python": ["top", "bottom"],
+	"collection-red-tee": ["top"],
+	"collection-shirt": ["top"],
+	"collection-shorts": ["bottom"],
+	"collection-train": ["top", "bottom"],
+	"collection-trousers": ["bottom"],
+	"collection-gloves": ["gloves"],
+	"dinner-floral-lace": ["top"],
+	"dinner-lace-up": ["top"],
+	"dinner-sky-shirt": ["top"],
+	"dinner-zip-polo": ["top"],
+	"milan-baseball-jersey": ["top"],
+	"milan-charcoal-tee": ["top"],
+	"milan-cocoa-crop": ["top"],
+	"milan-denim-shorts": ["bottom"],
+	"milan-eagle-tee": ["top"],
+	"milan-pink-leopard": ["top"],
+	"milan-plaid-skirt": ["bottom"],
+	"milan-rhinestone-top": ["top"],
+	"milan-track-shirt": ["top"],
+	"outerwear-biker-jacket": ["outerwear"],
+	"outerwear-black-hoodie": ["outerwear"],
+	"outerwear-blazer": ["outerwear"],
+	"outerwear-bomber": ["outerwear"],
+	"outerwear-crochet": ["outerwear"],
+	"outerwear-fur": ["outerwear"],
+	"outerwear-hoodie": ["outerwear"],
+	"outerwear-spa-robe": ["top", "bottom"],
+	"outerwear-strawberry": ["outerwear"],
+	"resort-bronze": ["top"],
+	"resort-olive": ["top"],
+	"resort-stripes": ["top"],
+	"resort-swim": ["top", "bottom"],
+	"black-satin-top": ["top"],
+	"black-satin-skirt": ["bottom"],
+	"cocoa-sweatshirt": ["top"],
+	"cocoa-joggers": ["bottom"],
+	"ivory-dress": ["top", "bottom"],
+	"medical-coat": ["top", "bottom"],
+	"pearl-suit-blazer": ["top"],
+	"pearl-suit-trousers": ["bottom"],
+	"taupe-dress": ["top", "bottom"],
+	"uniform-suit": ["top", "bottom"],
+	"white-empire-dress": ["top", "bottom"],
+	"evening-blue": ["top", "bottom"],
+	"evening-cape": ["top", "bottom"],
+	"evening-jacket": ["top"],
+	"evening-skirt": ["bottom"],
+	"stage-blouse": ["top"],
+	"stage-mint": ["top", "bottom"],
+	"stage-net": ["top"],
+	"stage-raspberry": ["top", "bottom"],
+	"stage-bib": ["top"],
+}
+const LAYER_CROPS := {
+	"evening-blue": Rect2(194, 285, 532, 974),
+	"evening-cape": Rect2(0, 350, 919, 1283),
+	"evening-jacket": Rect2(43, 258, 783, 598),
+	"evening-skirt": Rect2(78, 644, 754, 553),
+	"stage-bib": Rect2(346, 257, 212, 205),
+	"stage-blouse": Rect2(30, 252, 762, 614),
+	"stage-mint": Rect2(164, 350, 593, 910),
+	"stage-net": Rect2(18, 241, 888, 794),
+	"stage-raspberry": Rect2(10, 282, 790, 828),
 }
 const BASIC := {
 	"clutch": {"title": "Пудровый клатч", "tab": 3, "slots": ["bag"], "tags": ["bag"],
@@ -124,12 +288,33 @@ static var ITEMS: Dictionary = _build_items()
 
 static func _build_items() -> Dictionary:
 	var items := BASIC.duplicate()
-	for id in PREVIEWS:
-		items[id] = {"title": PREVIEWS[id], "tab": 0,
-			"icon": load("res://wardrobe/icons/%s.png" % id), "preview": true}
-	for id in SHOE_PREVIEWS:
-		items[id] = {"title": SHOE_PREVIEWS[id], "tab": 5,
-			"icon": load("res://wardrobe/icons/%s.png" % id), "preview": true}
+	for id in CLOTHING:
+		var item := {"title": CLOTHING[id], "tab": 0}
+		item.slots = FITTED_SLOTS[id]
+		item.tags = []
+		item.layer_path = "res://wardrobe/clothing/%s.png" % id
+		if id in ["taupe-dress", "white-empire-dress"]:
+			item.hands = load("res://wardrobe/clothing/%s-hands.png" % id)
+		if LAYER_CROPS.has(id):
+			item.icon = load(item.layer_path)
+			item.region = LAYER_CROPS[id]
+		else:
+			item.icon = load("res://wardrobe/icons/%s.png" % id)
+		items[id] = item
+	for id in SHOES:
+		var shoe := {"title": SHOES[id], "tab": 5,
+			"icon": load("res://wardrobe/icons/%s.png" % id)}
+		shoe.slots = ["feet"]
+		shoe.tags = ["classic"] if id == "shoes07" else []
+		shoe.layer = shoe.icon
+		if id.begins_with("shoes") and id.right(2).to_int() <= 13:
+			shoe.layer = load("res://wardrobe/shoes/%s.png" % id.right(2))
+		if SHOE_HEIGHTS.has(id):
+			shoe.base_height = SHOE_HEIGHTS[id]
+		else:
+			shoe.footwear = id
+			shoe.base_height = Footwear.cut(id)
+		items[id] = shoe
 	for i in JEWELRY_PREVIEWS.size():
 		var id := "jewel%02d" % (i + 1)
 		items[id] = {"title": JEWELRY_PREVIEWS[i], "tab": 4, "preview": true,
