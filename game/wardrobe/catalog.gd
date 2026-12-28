@@ -576,9 +576,16 @@ static func _build_items() -> Dictionary:
 			# The original tone05 assets still serve as the base for freckles and frost.
 			if id == "tone05":
 				path = "res://wardrobe/beauty/portrait/" + id
+			var icon: Texture2D
+			if id == "tone06":
+				icon = preload("freckles.gd").texture(true)
+			elif id == "tone08":
+				icon = preload("face_tone.gd").frost_card()
+			else:
+				icon = load(path + "-card.png")
 			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [makeup_slot], "tags": [],
 				"category": makeup_slot,
-				"icon": preload("face_tone.gd").frost_card() if id == "tone08" else load(path + "-card.png"),
+				"icon": icon,
 				"layer": load(path + ".png")}
 	for tab in LOOK_ACCESSORIES:
 		for id in LOOK_ACCESSORIES[tab]:

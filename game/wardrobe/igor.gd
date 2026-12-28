@@ -811,7 +811,10 @@ func _parts(ids: Array) -> Dictionary:
 	if parts.has("tone"):
 		parts.tone = parts.tone.duplicate()
 		var tone_id: String = parts.tone.layer.resource_path.get_file().get_basename()
-		if tone_id in ["tone04", "tone05"]:
+		if tone_id == "tone06":
+			parts.tone.face_paint = true
+			parts.tone.layer = preload("freckles.gd").texture(false)
+		elif tone_id in ["tone04", "tone05"]:
 			parts.tone.face_paint = true
 		elif tone_id in ["tone01", "tone02", "tone03"]:
 			parts.tone.face_paint = true
