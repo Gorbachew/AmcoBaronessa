@@ -11,7 +11,7 @@ static var cache := {}
 const VEILS := {
 	"tone04": Color(0.71,0.31,0.17,0.18), "tone05": Color(0.89,0.61,0.46,0.24),
 	"tone07": Color(0.70,0.31,0.12,0.26),
-	"tone08": Color(0.95,0.22,0.43,0.18), "tone09": Color(1.0,0.82,0.70,0.13),
+	"tone09": Color(1.0,0.82,0.70,0.13),
 }
 
 
@@ -167,6 +167,30 @@ static func _openings() -> Image:
 	return holes
 
 
+# Apply the same frost blush to the matte portrait and its wardrobe card.
+static func _frost_color(p: Vector2) -> Color:
+	var left := p.x < 152
+	var cheek := Vector2(110, 168) if left else Vector2(194, 164)
+	var offset := p - cheek
+	offset.y += offset.x * (-0.20 if left else 0.20)
+	var blush := 1.0 - smoothstep(0.0, 1.0, (offset / Vector2(30, 20)).length())
+	var hollow := offset - Vector2(-7 if left else 7, 17)
+	var contour := 1.0 - smoothstep(0.0, 1.0, (hollow / Vector2(19, 16)).length())
+	var nose := 1.0 - smoothstep(0.0, 1.0, ((p - Vector2(152, 174)) / Vector2(16, 13)).length())
+	var chin := 1.0 - smoothstep(0.0, 1.0, ((p - Vector2(157, 240)) / Vector2(25, 17)).length())
+	var warmth := 0.30 * blush + 0.36 * nose + 0.26 * chin
+	return Color(0.48, 0.26, 0.21, 0.12 * contour).blend(Color(0.96, 0.34, 0.45, warmth))
+
+
+static func frost_card() -> Texture2D:
+	var card := preload("beauty/tone05-card.png").get_image()
+	for y in range(95, card.get_height()):
+		for x in range(200):
+			var p := (Vector2(x, y) - Vector2(100, 90)) / 1.34 + Vector2(152, 140)
+			card.set_pixel(x, y, card.get_pixel(x, y).blend(_frost_color(p)))
+	return ImageTexture.create_from_image(card)
+
+
 static func layer(id: String, source: Texture2D, base: Texture2D, clean: Texture2D, bare: bool) -> Texture2D:
 	var key := id + ("_bare" if bare else "")
 	if cache.has(key):
@@ -179,7 +203,8 @@ static func layer(id: String, source: Texture2D, base: Texture2D, clean: Texture
 		return cache[key]
 	if openings == null:
 		openings = _openings()
-	var paint: Image = source.get_image().duplicate()
+	var frost := id == "tone08"
+	var paint: Image = preload("beauty/tone05.png").get_image() if frost else source.get_image().duplicate()
 	var skin := base.get_image().get_region(Rect2i(300, 0, 320, 360))
 	var patch := brows_only(clean).get_image()
 	if bare:
@@ -213,9 +238,12 @@ static func layer(id: String, source: Texture2D, base: Texture2D, clean: Texture
 				white.a *= fill * (1.0 - smoothstep(0.55,0.99,c.a))
 				c = c.blend(white)
 			elif fill > 0.0:
-				var veil: Color = VEILS[id]
+				var veil: Color = VEILS["tone05" if frost else id]
 				veil.a *= fill * smoothstep(0.3,0.85,face.r)
 				c = veil.blend(c)
+			if frost:
+				c.a *= 0.55
+				c = c.blend(_frost_color(Vector2(x, y)))
 			# Preserve the original brow hairs, not the skin around them.
 			if not bare and y >= 110 and y <= 130 and x >= 88 and x <= 212:
 				var hair := patch.get_pixel(x-80, y-104)
