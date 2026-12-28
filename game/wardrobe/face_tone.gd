@@ -20,6 +20,17 @@ static var openings: Image
 # The 4x portrait starts at (365, 55) on the wardrobe canvas.
 const HALF := "M352 29 C490 26 607 115 640 262 C663 367 643 504 599 614 C565 699 461 805 352 808 Z"
 const HEART := "M342 303 C251 91 97 55 60 290 C29 503 185 790 348 808 C492 803 662 552 641 300 C614 42 430 84 342 303 Z"
+const MELTING := """
+M62 438
+C97 438 87 560 104 560 C123 560 98 472 128 472
+C164 472 132 632 163 632 C190 632 156 506 189 506
+C209 506 194 548 211 548 C231 548 211 474 247 474
+C278 474 273 520 352 520 C429 520 426 470 456 470
+C489 470 468 546 488 546 C507 546 489 502 511 502
+C543 502 513 623 541 623 C571 623 540 469 573 469
+C599 469 580 555 599 555 C616 555 603 435 639 435
+C622 614 489 808 352 808 C212 808 77 620 62 438 Z
+"""
 const FEATURES := """
 <path fill="black" d="M151 354 Q209 302 281 362 Q204 382 151 354 Z
 M409 355 C437 325 468 299 532 331 Q500 366 409 355 Z
@@ -62,7 +73,8 @@ static func porcelain(id: String, base: Texture2D, detail: Texture2D, bare: bool
 	var heart := id == "tone03"
 	var mask := Image.new()
 	var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="840">'
-	svg += '<path fill="white" d="%s"/>' % (HEART if heart else HALF)
+	var outline := MELTING if id == "tone02" else (HEART if heart else HALF)
+	svg += '<path fill="white" d="%s"/>' % outline
 	if mask.load_svg_from_string(svg + FEATURES + "</svg>") != OK:
 		return null
 	var face := base.get_image().get_region(Rect2i(365,55,180,210))

@@ -440,9 +440,6 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 	if item.get("face_paint", false):
 		draw_texture_rect(texture, Rect2(365, 55, 180, 210), false, tint)
 		return
-	if item.get("face_paint", false):
-		draw_texture_rect(texture, Rect2(365, 55, 180, 210), false, tint)
-		return
 	if item.get("category") == "eyes" and texture.resource_path.get_file().begins_with("eyes"):
 		if _shadow_mesh == null:
 			_shadow_mesh = _build_shadow_mesh()
@@ -614,13 +611,13 @@ func _parts(ids: Array) -> Dictionary:
 	if parts.has("tone"):
 		parts.tone = parts.tone.duplicate()
 		var tone_id: String = parts.tone.layer.resource_path.get_file().get_basename()
-		if tone_id in ["tone01", "tone03"]:
+		if tone_id in ["tone01", "tone02", "tone03"]:
 			parts.tone.face_paint = true
 			parts.tone.layer = FaceTone.porcelain(tone_id, BASE, FACE_DETAIL, parts.has("brows"))
 		else:
 			parts.tone.layer = FaceTone.layer(tone_id, parts.tone.layer, BASE, CLEAN_BROWS, parts.has("brows"))
 	parts.clean_brows = {"layer": FaceTone.brows_only(CLEAN_BROWS)} if parts.has("brows") else {}
-	if parts.has("brows") and parts.get("tone", {}).get("face_paint", false):
+	if parts.has("brows") and parts.get("tone", {}).get("face_paint", false) and "tone02" not in ids:
 		parts.clean_brows = {"layer": FaceTone.portrait_brows(FACE_DETAIL), "face_paint": true}
 	for slot in Catalog.SHADES:
 		if not parts.has(slot):
