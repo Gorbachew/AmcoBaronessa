@@ -1,0 +1,49 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+5: Vector2(15.566983, -0.8051888),
+13: Vector2(33.81793, 1.3419813),
+14: Vector2(28.19793, -1.2253107),
+15: Vector2(3.1040845, 0),
+23: Vector2(9.662265, 4.5627365),
+65: Vector2(0, -1.6420606),
+74: Vector2(-5.7472124, -0.8210303),
+83: Vector2(12.3154545, 9.031334),
+88: Vector2(-6.5682425, 4.1051517),
+97: Vector2(-8.210302, 0.82103026),
+106: Vector2(-28.7184, 4.0259438)
+},
+"id": "dinner-zip-polo",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(18, 223, 794, 651),
+"scale": Vector2(1, 1),
+"source": "c9a94c577db9ac9296678e3272b16174f7e79c5205eb2037d7319424010c53de",
+"version": 1,
+"wrists": [{
+"after": PackedVector2Array(400, 555, 400, 733, 172, 733),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(218.6665, 693.24243, 220.47116, 673.8538, 226.61038, 659.8788, 253.53679, 631.02594, 295, 597),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}, {
+"after": PackedVector2Array(810, 1030, 650, 1030),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(694.0043, 845.883, 715.9524, 836.75757, 748, 833, 785, 833),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}]
+}

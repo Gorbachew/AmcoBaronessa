@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+7: Vector2(-24.136875, 13.843208),
+16: Vector2(-6.034219, 4.9693565),
+25: Vector2(-5.679265, -10.648622)
+},
+"id": "medical-coat",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(52, 239, 740, 919),
+"scale": Vector2(1, 1),
+"source": "968a047f935b05817e85dc69fa9ba204b04a90be7b2a189511fc99b44e556748",
+"version": 1
+}

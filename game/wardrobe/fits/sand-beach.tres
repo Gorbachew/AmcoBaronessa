@@ -1,0 +1,47 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{
+"after": PackedVector2Array(265, 668, 235, 698, 74, 706),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(102.885, 562.2702, 122.35282, 572.0115, 151.2798, 584.1357, 171.93222, 594.7553, 191.58218, 604.7164, 209.64616, 617.67883, 223.236, 622.4282, 241.2335, 617.221),
+"mode": 5,
+"offset": Vector2(-4, -8.567273),
+&"softness": 5.0
+}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836, 707, 800, 700, 770, 680, 727),
+"hand": 0,
+"line": PackedVector2Array(680.7699, 726.54144, 687.63043, 698.13947, 701.19275, 673.37286, 722.0199, 652.7513, 748.18384, 635.42694),
+"mode": 5,
+"offset": Vector2(15, 29.573885),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 16,
+"delta": {
+7: Vector2(9.335523, 16.235691),
+24: Vector2(4.870707, 1.0147307),
+27: Vector2(9.857962, 11.735668),
+86: Vector2(10.709091, -8.567273),
+87: Vector2(5.711515, -11.42303),
+104: Vector2(4.9975758, -19.990303),
+105: Vector2(4.2836366, -22.84606),
+106: Vector2(6.425454, -14.278788),
+122: Vector2(2.1418183, -29.985455),
+123: Vector2(12.850908, -27.129698)
+},
+"id": "sand-beach",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-11, 7),
+"rect": Rect2(0, 220, 873, 1386),
+"scale": Vector2(1, 1),
+"source": "5d8c0aa90dbc0d84434af464bde454bc91d0d5319ad0723298b813f4d8ccf960",
+"version": 1
+}

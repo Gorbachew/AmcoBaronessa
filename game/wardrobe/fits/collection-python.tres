@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(723.0343, 775.6349, 808.70703, 775.6349, 808.70703, 861.3076, 723.0343, 861.3076)],
+"delta": {},
+"id": "collection-python",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-10, -20),
+"rect": Rect2(150, 266, 607, 800),
+"scale": Vector2(1, 1),
+"source": "187620fd71b023d192bfb1e21c44cd5c5d92cc8e4f5209f1e5160f156209035a",
+"version": 1
+}

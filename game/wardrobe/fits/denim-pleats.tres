@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(272.27448, 612.323, 655.9108, 608.9073, 670.56036, 659.8664, 645.5904, 671.2078, 597.9238, 679.0273, 546.9769, 685.03, 473.78024, 688.1321, 415.3015, 685.0255, 337.6015, 676.823, 272.26688, 664.36346)],
+"delta": {},
+"id": "denim-pleats",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(3, 23),
+"rect": Rect2(13, 636, 881, 408),
+"scale": Vector2(1, 1),
+"source": "f9f68689d01c11a1839575bf065e7258620e298596e22de3dcaee30d96b24099",
+"version": 1
+}

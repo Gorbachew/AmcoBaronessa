@@ -28,7 +28,39 @@ static var restarting := false
 
 
 
+var fit_button: Button
+var fit_editor: Control
+
+func _fit_available() -> bool:
+	return opened and $Wardrobe.visible and $Toggle.visible and not $Modal.visible and not $Chat.visible and not is_instance_valid(fit_editor)
+
+func _edit_fit():
+	if not fit_button or not _fit_available() or fit_button.disabled:
+		return
+	fit_editor=preload("wardrobe/fit_editor.gd").new()
+	fit_editor.outfit=outfit.duplicate()
+	get_viewport().gui_release_focus()
+	$Wardrobe.process_mode=Node.PROCESS_MODE_DISABLED
+	fit_editor.tree_exited.connect(func():
+		$Wardrobe.process_mode=Node.PROCESS_MODE_INHERIT
+		%Igor.queue_redraw())
+	add_child(fit_editor)
+
+func _fit_visibility():
+	fit_button.visible=_fit_available()
+	fit_button.disabled=not outfit.any(func(id): return Catalog.ITEMS[id].tab==0)
+	fit_button.text="Наденьте одежду" if fit_button.disabled else "Посадка"
+
 func _ready() -> void:
+	if preload("wardrobe/fit_data.gd").enabled():
+		fit_button=Button.new()
+		fit_button.add_theme_font_size_override("font_size",24)
+		fit_button.size=Vector2(230,64)
+		fit_button.position=Vector2(32,136)
+		fit_button.hide()
+		add_child(fit_button)
+		fit_button.pressed.connect(_edit_fit)
+		get_tree().process_frame.connect(_fit_visibility)
 	var ui_font := SystemFont.new()
 	ui_font.font_names = PackedStringArray(["Segoe UI Variable", "Segoe UI", "Roboto", "Noto Sans"])
 	theme = Theme.new()
@@ -484,6 +516,12 @@ func _back() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(fit_editor):
+		return
+	if fit_button and _fit_available() and event is InputEventKey and event.pressed and event.keycode==KEY_F7:
+		get_viewport().set_input_as_handled()
+		_edit_fit()
+		return
 	if $Modal.visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()

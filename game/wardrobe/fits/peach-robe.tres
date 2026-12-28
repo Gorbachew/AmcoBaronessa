@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{
+"after": PackedVector2Array(265, 668, 235, 698, 75, 705),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(87.39387, 589.60144, 123.19906, 612.0429, 138.85283, 607.2811, 162.92642, 599.73584, 181, 602.6363, 202, 611, 216.16887, 619.1948, 238.65802, 622.24243, 252.92216, 617.4288),
+"mode": 5,
+"offset": Vector2(-1.3419813, 5.367925)
+}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836, 707, 800, 700, 770),
+"hand": 0,
+"line": PackedVector2Array(700.9761, 779.11273, 703.4077, 727.025, 716.4567, 707.2722, 746.30865, 680.1731, 782.86444, 671.6674),
+"mode": 5,
+"offset": Vector2(0, 0)
+}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+2: Vector2(-2.8573802, 33.472168),
+3: Vector2(-4.0819716, 24.49183),
+4: Vector2(-17.020153, 40.489662),
+5: Vector2(34.19627, 42.11178),
+6: Vector2(7.8533335, 67.110306),
+12: Vector2(-1.8883696, 5.6651087),
+13: Vector2(23.60462, 15.1069565),
+14: Vector2(16.995327, 3.7767391),
+16: Vector2(-7.139394, 19.990303)
+},
+"id": "peach-robe",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, -13),
+"rect": Rect2(0, 220, 869, 1438),
+"scale": Vector2(1, 1),
+"source": "6f677611b620a8aa5f664edb5b9d238f4d074c3c9b1d28e9755b3fe7338912d6",
+"version": 1
+}

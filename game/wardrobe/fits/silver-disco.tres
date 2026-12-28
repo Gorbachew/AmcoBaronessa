@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.09999999999999432,
+"arms": [{
+"after": PackedVector2Array(260, 630, 276, 651, 221, 704, 176, 691),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(181.17311, 667.4632, 201.29434, 651.6363, 222.14717, 629.7835, 241.34198, 613.1255),
+"mode": 5,
+"offset": Vector2(0, 0)
+}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836),
+"hand": 0,
+"line": PackedVector2Array(702.97833, 806.61035, 720.4934, 802.68396, 763.4849, 808.48914),
+"mode": 5,
+"offset": Vector2(9.393869, 26.839626),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 16,
+"delta": {
+303: Vector2(-20.939095, -2.3790245),
+304: Vector2(-2.9368958, 8.862217)
+},
+"id": "silver-disco",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(0, 257, 857, 817),
+"scale": Vector2(1, 1),
+"source": "ea0f13559d6f8ee922610aec09ea380fd979e61d33334d41fd91d1b30f272942",
+"version": 1,
+"wrists": [{}, {
+"after": PackedVector2Array(810, 1030, 650, 1030),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(683, 833, 722.39386, 828.7057, 748, 833, 770.5066, 838.6363),
+"mode": 5,
+"offset": Vector2(4.5627365, -2.9523587),
+"wrist": true
+}]
+}
