@@ -463,14 +463,15 @@ static func _build_items() -> Dictionary:
 		items[id] = {"title": "Причёска №%02d" % number, "tab": 1, "preview": true,
 			"icon": load("res://wardrobe/icons/%s.png" % id)}
 	for slot in SHADES:
+		var makeup_slot: String = "eyes" if slot == "eyeliner" else slot
 		for i in SHADES[slot].size():
 			# Сохраняем номера остальных предметов в сохранениях.
 			if SHADES[slot][i] == "":
 				continue
 			var id := "%s%02d" % [slot, i + 1]
 			var path := "res://wardrobe/beauty/" + id
-			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [slot], "tags": [],
-				"category": "eyes" if slot == "eyeliner" else slot,
+			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [makeup_slot], "tags": [],
+				"category": makeup_slot,
 				"icon": load(path + "-card.png"), "layer": load(path + ".png")}
 	for tab in LOOK_PREVIEWS:
 		for id in LOOK_PREVIEWS[tab]:
