@@ -391,6 +391,7 @@ const LOOK_PREVIEWS := {
 		"look-backward-cap": "Кепка назад",
 		"pilotka": "Пилотка",
 		"nurse-cap": "Медицинская шапочка",
+		"stethoscope": "Стетоскоп",
 		"look-bandana": "Голубая бандана",
 		"look-braid": "Кольцо-коса",
 		"look-cascade": "Золотой каскад",
