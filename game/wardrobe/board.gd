@@ -1,6 +1,8 @@
 extends Panel
 
 signal chosen(id: String)
+signal reset_requested(category: int)
+signal makeup_focus(active: bool)
 const Catalog := preload("catalog.gd")
 var gifts: Array = []
 var tab := 0
@@ -21,6 +23,9 @@ var last_motion_ms := 0
 var drag_speed := 0.0
 var makeup_slot := "tone"
 var groups := HBoxContainer.new()
+var reset_button := _button("", 18)
+const RESET_LABELS := ["Без одежды", "Без причёски"]
+const CLEAR_MAKEUP := "clear_makeup"
 var preview := PanelContainer.new()
 var picture := TextureRect.new()
 var caption := Label.new()
@@ -143,6 +148,10 @@ func _ready() -> void:
 		group.pressed.connect(_group.bind(group))
 		groups.add_child(group)
 	groups.get_child(0).set_pressed_no_signal(true)
+	reset_button.toggle_mode = false
+	reset_button.custom_minimum_size.x = 180
+	reset_button.pressed.connect(func(): reset_requested.emit(tab))
+	add_child(reset_button)
 	add_child(preview)
 	preview.hide()
 	preview.add_theme_stylebox_override("panel", _style("fff5e7", "bd8864", 24))
@@ -256,7 +265,8 @@ func _layout() -> void:
 	groups.size = Vector2(size.x - 84, 44)
 	var top := 128 if tab == 2 else 70
 	scroll.position = Vector2(36, top)
-	scroll.size = Vector2(size.x - 72, size.y - top - 40)
+	reset_button.position = Vector2((size.x - 180) / 2, size.y - 66)
+	scroll.size = Vector2(size.x - 72, size.y - top - (72 if tab < RESET_LABELS.size() else 40))
 	for card in cards.get_children():
 		card.custom_minimum_size.x = _card_width()
 	preview.position = Vector2(36, 68)
@@ -278,6 +288,8 @@ func _inspect(id: String) -> void:
 
 func show_tab(index: int) -> void:
 	_stop_scroll()
+	if (index == 2) != (tab == 2):
+		makeup_focus.emit(index == 2)
 	if index != tab:
 		for node in [cards, empty, heading]:
 			node.modulate.a = 0.0
@@ -298,6 +310,8 @@ func _refresh() -> void:
 		cards.remove_child(child)
 		child.queue_free()
 	var matches := []
+	if tab == 2:
+		matches.append(CLEAR_MAKEUP)
 	for id in Catalog.ITEMS:
 		var item: Dictionary = Catalog.ITEMS[id]
 		if item.tab != tab or not Catalog.available(id, gifts):
@@ -305,15 +319,18 @@ func _refresh() -> void:
 		if tab == 2 and item.category != makeup_slot:
 			continue
 		matches.append(id)
+	reset_button.visible = tab < RESET_LABELS.size()
+	if reset_button.visible:
+		reset_button.text = RESET_LABELS[tab]
 	for id in matches:
-		var item: Dictionary = Catalog.ITEMS[id]
+		var item: Dictionary = {"title": "Без макияжа"} if id == CLEAR_MAKEUP else Catalog.ITEMS[id]
 		var card := _button("", 16)
 		card.custom_minimum_size = Vector2(_card_width(), 192)
 		var icon := TextureRect.new()
 		icon.mouse_filter = MOUSE_FILTER_IGNORE
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture = _thumbnail(id, item)
+		icon.texture = preload("clear-makeup.svg") if id == CLEAR_MAKEUP else _thumbnail(id, item)
 		card.add_child(icon)
 		icon.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 14)
 		icon.offset_bottom = -48
@@ -333,7 +350,10 @@ func _refresh() -> void:
 		title.offset_right = -6
 		title.offset_top = -47
 		title.offset_bottom = -5
-		if item.get("preview", false):
+		if id == CLEAR_MAKEUP:
+			card.toggle_mode = false
+			card.pressed.connect(reset_requested.emit.bind(2))
+		elif item.get("preview", false):
 			card.toggle_mode = false
 			card.pressed.connect(_inspect.bind(id))
 		else:
@@ -372,6 +392,9 @@ func mark(ids: Array) -> void:
 	outfit = ids
 	for card in cards.get_children():
 		var id: String = card.get_meta("id")
+		if id == CLEAR_MAKEUP:
+			card.tooltip_text = "Снять весь макияж"
+			continue
 		card.set_pressed_no_signal(id in ids)
 		var title := card.get_node("Title") as Label
 		title.add_theme_color_override("font_color", Color.WHITE if id in ids else Color("722f48"))

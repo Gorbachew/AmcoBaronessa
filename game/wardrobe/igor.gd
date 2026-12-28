@@ -3,7 +3,7 @@ extends Control
 const GarmentFit := preload("garment_fit.gd")
 const Catalog := preload("catalog.gd")
 const CANVAS := Vector2(939, 1675)
-const BASE := preload("01-base.png")
+const BASE := preload("01-base-no-lashes.png")
 const SLEEK_BASE := preload("igor-sleek.png")
 const ARM := preload("03b-arm.png")
 const FOREARM := preload("clothing/forearm.png")
@@ -18,7 +18,10 @@ const FITS := {
 const HANDS := preload("05-hands.png")
 const BAG_HANDS := preload("bag-hands.png")
 static var bag_body: ImageTexture
+const FaceTone := preload("face_tone.gd")
+const FACE_DETAIL := preload("beauty/portrait/face.png")
 const CLEAN_BROWS := preload("beauty/clean.png")
+const GARNET := preload("beauty/eyes14.png")
 var outfit := Catalog.HOME.duplicate()
 
 
@@ -201,6 +204,9 @@ func _draw() -> void:
 		and parts.hands.layer != waist_hand and active_arms[1].get("hand", 0) != 2
 	var body := _bag_body() if grip else BASE
 	draw_texture_rect_region(body, region, region)
+	var detail := smoothstep(0.85, 1.25, factor)
+	if detail > 0.0:
+		draw_texture_rect(FACE_DETAIL, Rect2(365, 55, 180, 210), false, Color(1, 1, 1, detail))
 	# Continue the skin above the bandeau down to the garment neckline.
 	# Keep the original underwear when the top slot is empty.
 	var old_top: String = old.top.get("garment_id", "")
@@ -213,7 +219,9 @@ func _draw() -> void:
 		var legs := Rect2(0, height, CANVAS.x, absf(new_height - old_height))
 		var opacity := blend if new_height > old_height else 1.0 - blend
 		draw_texture_rect_region(BASE, legs, legs, Color(1, 1, 1, opacity))
-	for slot in ["clean_brows"] + Catalog.SHADES.keys() + ["feet", "bottom", "arm", "top", "outerwear", "belt", "bag", "forearm", "wrist", "gloves", "hands",
+	var makeup := Catalog.SHADES.keys()
+	makeup.erase("brows")
+	for slot in ["clean_brows"] + makeup + ["brows", "feet", "bottom", "arm", "top", "outerwear", "belt", "bag", "forearm", "wrist", "gloves", "hands",
 			"handwear", "bracelet", "ring", "jewelry", "hair", "earrings", "eyewear", "headwear", "clips"]:
 		var offset := layer_offset(slot)
 		if slot in ["arm","wrist","forearm"] and not masks_visible:
@@ -556,6 +564,45 @@ func _brow_patch(source: Texture2D) -> Texture2D:
 	brow_masks[source] = ImageTexture.create_from_image(pixels)
 	return brow_masks[source]
 
+var _shadow_mesh: ArrayMesh
+const EyeLooks := preload("eye_looks.gd")
+var _eye_looks := {}
+
+
+func _build_shadow_mesh() -> ArrayMesh:
+	# Columns in the 4× portrait crop: x, lower lid, lift toward the waterline.
+	var guides := [
+		[0, 254, 0], [218, 254, 0], [230, 261, 3], [250, 270, 5],
+		[275, 275, 6], [300, 275, 6], [325, 269, 4], [342, 262, 0],
+		[468, 254, 0], [485, 260, 4], [505, 264, 6], [530, 262, 6],
+		[555, 254, 5], [580, 240, 3], [591, 232, 0], [800, 232, 0],
+	]
+	var vertices := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	for guide in guides:
+		var lid: float = guide[1]
+		var lift: float = guide[2]
+		var start := vertices.size()
+		# Keep the upper lid fixed and soften the shift below the lash line.
+		for y in [0.0, lid - 10.0, lid, lid + 4.0, lid + 32.0, 480.0]:
+			var source := Vector2(guide[0], y)
+			var shift := lift if y == lid or y == lid + 4.0 else 0.0
+			vertices.append((source - Vector2(0, shift)) / 4.0)
+			uvs.append(source / Vector2(800, 480))
+		if start > 0:
+			for i in range(start, start + 5):
+				indices.append_array(PackedInt32Array([i - 6, i, i + 1, i - 6, i + 1, i - 5]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	return mesh
+
+
 func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dictionary) -> void:
 	var tint := Color(1, 1, 1, opacity)
 	if texture == CLEAN_BROWS or item.get("fit_id", "") == "brows01":
@@ -563,6 +610,33 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 		return
 	if item.get("garment_id", "") == "backstage-bikini-bottom":
 		_draw_bronze_hips(offset, tint)
+	if item.get("face_paint", false):
+		draw_texture_rect(texture, Rect2(365, 55, 180, 210), false, tint)
+		return
+	if item.get("category") == "eyes" and texture.resource_path.get_file().begins_with("eyes"):
+		if _shadow_mesh == null:
+			_shadow_mesh = _build_shadow_mesh()
+		var look := texture.resource_path.get_file().get_basename()
+		if not _eye_looks.has(look):
+			if look in EyeLooks.COLORS:
+				_eye_looks[look] = EyeLooks.create(look)
+			elif look in ["eyes13", "eyes14", "eyes16", "eyes17"]:
+				# Use the existing decorated artwork in the portrait coordinate system.
+				var image := texture.get_image()
+				if image.is_compressed():
+					image.decompress()
+				var crop := image.get_region(Rect2i(50, 80, 200, 120))
+				if texture == GARNET:
+					crop.fill_rect(Rect2i(0, 0, 31, 120), Color.TRANSPARENT)
+					crop.fill_rect(Rect2i(174, 0, 26, 120), Color.TRANSPARENT)
+					crop.fill_rect(Rect2i(0, 0, 200, 30), Color.TRANSPARENT)
+					crop.fill_rect(Rect2i(0, 95, 200, 25), Color.TRANSPARENT)
+				_eye_looks[look] = ImageTexture.create_from_image(crop)
+			else:
+				var portrait: Texture2D = load("res://wardrobe/beauty/portrait/" + look + ".png")
+				_eye_looks[look] = EyeLooks.mandarin(portrait) if look == "eyes15" else portrait
+		draw_mesh(_shadow_mesh, _eye_looks[look], Transform2D(0.0, offset + Vector2(50, 80)), tint)
+		return
 	if item.has("uniform_cuffs") or item.has("blazer_cuffs"):
 		# Follow the cuff at the waist, then draw the free hand over the skirt.
 		var waist := PackedVector2Array([Vector2(190, 704), Vector2(210, 678),
@@ -730,7 +804,19 @@ func _parts(ids: Array) -> Dictionary:
 		if FITS.has(id):
 			parts.feet = item.duplicate()
 			parts.feet.fit = FITS[id]
-	parts.clean_brows = {"layer": CLEAN_BROWS} if parts.has("brows") else {}
+	if "brows01" in ids:
+		parts.brows = {"layer": FaceTone.natural_brows(FACE_DETAIL), "face_paint": true}
+	elif "brows10" in ids:
+		parts.erase("brows")
+	if parts.has("tone"):
+		parts.tone = parts.tone.duplicate()
+		var tone_id: String = parts.tone.layer.resource_path.get_file().get_basename()
+		if tone_id in ["tone01", "tone02", "tone03"]:
+			parts.tone.face_paint = true
+			parts.tone.layer = FaceTone.porcelain(tone_id, BASE, FACE_DETAIL, true)
+		else:
+			parts.tone.layer = FaceTone.layer(tone_id, parts.tone.layer, BASE, CLEAN_BROWS, true)
+	parts.clean_brows = {"layer": FaceTone.portrait_brows(FACE_DETAIL), "face_paint": true}
 	for slot in Catalog.SHADES:
 		if not parts.has(slot):
 			parts[slot] = {}
