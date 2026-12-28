@@ -252,6 +252,7 @@ const FITTED_SLOTS := {
 	"stage-bib": ["top"],
 }
 const LAYER_CROPS := {
+	"teal-kaftan": Rect2(12, 250, 914, 1345),
 	"evening-blue": Rect2(194, 285, 532, 974),
 	"evening-cape": Rect2(0, 350, 919, 1283),
 	"evening-jacket": Rect2(43, 258, 783, 598),

@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(696.5417, 818.734, 724.583, 812.34485, 763.273, 807.73047, 803.073, 804.1592, 756.17395, 872.6871)],
+"delta": {
+4: Vector2(-35.696968, -5.711515),
+13: Vector2(-22.71706, 21.652197),
+14: Vector2(-1.5882741, 21.353462),
+60: Vector2(18.77707, -1.4082803),
+61: Vector2(-11.330217, -1.8883696),
+65: Vector2(-14.506818, -8.025048),
+69: Vector2(23.471336, -4.2248406),
+74: Vector2(-10.185637, -0.9259671),
+87: Vector2(14.984214, 17.481583),
+96: Vector2(16.327887, 8.518897)
+},
+"id": "plaid-shirt",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(11, 211, 822, 668),
+"scale": Vector2(1, 1),
+"source": "84231bf4a38f89b88bb29b5168d599ef0d32e820f37cf5bbd1b7aa2fd8c8737c",
+"version": 1
+}

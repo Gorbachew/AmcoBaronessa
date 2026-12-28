@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+98: Vector2(-23.350475, -3.7575476),
+107: Vector2(-34.623116, 6.173114)
+},
+"id": "denim-cami",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(229, 270, 466, 392),
+"scale": Vector2(1, 1),
+"source": "190e3c4ce19dab4acecf6cdbc4755389f0c607abc566e078b368f442f0326596",
+"version": 1
+}

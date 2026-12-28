@@ -1,0 +1,160 @@
+extends RefCounted
+
+const Data = preload("fit_data.gd")
+
+# Sample a continuous displacement field in already fitted canvas coordinates.
+static func displacement(d: Dictionary,p: Vector2) -> Vector2:
+	var cell: Vector2 = ((p-d.rect.position)/Data.step(d)).clamp(Vector2.ZERO,Vector2(d.cols,d.cols*1.5))
+	var w: int = d.cols+1
+	var i := mini(int(cell.x),w-2)
+	var j := mini(int(cell.y),int(d.cols*1.5)-1)
+	var k := j*w+i
+	var a: Vector2 = d.delta.get(k,Vector2.ZERO)
+	var b: Vector2 = d.delta.get(k+w,Vector2.ZERO)
+	return a.lerp(d.delta.get(k+1,Vector2.ZERO),cell.x-i).lerp(b.lerp(d.delta.get(k+w+1,Vector2.ZERO),cell.x-i),cell.y-j)
+
+static func build(d: Dictionary,base: ArrayMesh) -> ArrayMesh:
+	if base and d.delta.is_empty():
+		return base
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	var points := PackedVector2Array()
+	if base:
+		arrays=base.surface_get_arrays(0)
+		var src: PackedVector2Array = arrays[Mesh.ARRAY_VERTEX]
+		for p in src:
+			points.append(p+displacement(d,p))
+		var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+		for i in range(0,idx.size(),3):
+			var a := idx[i]
+			var b := idx[i+1]
+			var c := idx[i+2]
+			if (src[b]-src[a]).cross(src[c]-src[a])*(points[b]-points[a]).cross(points[c]-points[a])<0:
+				return null
+	else:
+		var uv := PackedVector2Array()
+		var idx := PackedInt32Array()
+		var w: int = d.cols+1
+		for i in w*int(d.cols*1.5+1):
+			var p := Data.vertex(d,i)
+			points.append(p)
+			uv.append((p-d.delta.get(i,Vector2.ZERO))/d.canvas)
+			if i>=w and i%w:
+				idx.append_array(PackedInt32Array([i-w-1,i-w,i,i-w-1,i,i-1]))
+		arrays[Mesh.ARRAY_TEX_UV]=uv
+		arrays[Mesh.ARRAY_INDEX]=idx
+	arrays[Mesh.ARRAY_VERTEX]=points
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+# Split a convex patch along the three edges of a cut triangle.
+# Keep the outside pieces. Only the inside continues to the next edge.
+static func subtract_triangle(poly: PackedVector2Array,tri: PackedVector2Array,result: Array):
+	for i in 3:
+		var inside := PackedVector2Array()
+		var outside := PackedVector2Array()
+		var edge := tri[i]-tri[i-1]
+		var prev := poly[-1]
+		var a := edge.cross(prev-tri[i-1])
+		for p in poly:
+			var b := edge.cross(p-tri[i-1])
+			if a*b<0:
+				var hit := prev.lerp(p,a/(a-b))
+				inside.append(hit)
+				outside.append(hit)
+			if b>=0:
+				inside.append(p)
+			if b<=0:
+				outside.append(p)
+			prev=p
+			a=b
+		if outside.size()>=3:
+			result.append(outside)
+		if inside.size()<3:
+			return
+		poly=inside
+
+static func cut_mesh(mesh: ArrayMesh,cuts: Array) -> ArrayMesh:
+	var triangles := []
+	var bounds: Array[Rect2]=[]
+	for poly in cuts:
+		var ids := Geometry2D.triangulate_polygon(poly)
+		for i in range(0,ids.size(),3):
+			var tri := PackedVector2Array([poly[ids[i]],poly[ids[i+1]],poly[ids[i+2]]])
+			if (tri[1]-tri[0]).cross(tri[2]-tri[0])<0:
+				tri.reverse()
+			triangles.append(tri)
+			bounds.append(Rect2(tri[0],Vector2.ZERO).expand(tri[1]).expand(tri[2]))
+	var arrays := mesh.surface_get_arrays(0)
+	var pts: PackedVector2Array=arrays[Mesh.ARRAY_VERTEX]
+	var uv: PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
+	var colors := PackedColorArray()
+	if arrays[Mesh.ARRAY_COLOR]!=null:
+		colors=arrays[Mesh.ARRAY_COLOR]
+	var src: PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+	var idx := PackedInt32Array()
+	for i in range(0,src.size(),3):
+		var a := src[i]
+		var b := src[i+1]
+		var c := src[i+2]
+		var rect := Rect2(pts[a],Vector2.ZERO).expand(pts[b]).expand(pts[c])
+		var patches := [PackedVector2Array([pts[a],pts[b],pts[c]])]
+		var touched := false
+		for j in triangles.size():
+			if bounds[j].intersects(rect):
+				touched=true
+				var next := []
+				for patch in patches:
+					subtract_triangle(patch,triangles[j],next)
+				patches=next
+		if not touched:
+			idx.append_array(src.slice(i,i+3))
+			continue
+		# Interpolate the original texture and opacity at every new vertex.
+		var basis := Transform2D(pts[b]-pts[a],pts[c]-pts[a],pts[a])
+		if is_zero_approx(basis.determinant()):
+			continue
+		var inverse := basis.affine_inverse()
+		for patch: PackedVector2Array in patches:
+			var first := pts.size()
+			for p in patch:
+				var w := inverse*p
+				pts.append(p)
+				uv.append(uv[a]*(1-w.x-w.y)+uv[b]*w.x+uv[c]*w.y)
+				if not colors.is_empty():
+					colors.append(colors[a]*(1-w.x-w.y)+colors[b]*w.x+colors[c]*w.y)
+			for k in range(2,patch.size()):
+				idx.append_array(PackedInt32Array([first,first+k-1,first+k]))
+	var result := ArrayMesh.new()
+	if not idx.is_empty():
+		arrays[Mesh.ARRAY_VERTEX]=pts
+		arrays[Mesh.ARRAY_TEX_UV]=uv
+		arrays[Mesh.ARRAY_INDEX]=idx
+		if not colors.is_empty():
+			arrays[Mesh.ARRAY_COLOR]=colors
+		result.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return result
+
+var last := {}
+
+func prepare(key: String,d: Dictionary,base: ArrayMesh) -> ArrayMesh:
+	var entry: Dictionary = last.get(key,{})
+	if entry.get("cuts")!=d.get("cuts",[]) or entry.get("delta")!=d.delta or entry.get("cols")!=d.cols or entry.get("rect")!=d.rect:
+		var mesh := build(d,base)
+		if not mesh:
+			return null
+		var cuts: Array=d.get("cuts",[])
+		if not cuts.is_empty():
+			mesh=cut_mesh(mesh,cuts)
+		entry={"cuts":cuts.duplicate(true),"delta":d.delta.duplicate(),"cols":d.cols,"rect":d.rect,"mesh":mesh}
+		last[key]=entry
+	return entry.mesh
+
+func draw(node: CanvasItem,id: String,tex: Texture2D,tint: Color,d: Dictionary,base: ArrayMesh,extra:=false) -> bool:
+	var mesh := prepare(id+("#" if extra else ""),d,base)
+	if not mesh:
+		return false
+	if mesh.get_surface_count():
+		node.draw_mesh(mesh,tex,Data.transform(d),tint)
+	return true

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+23: Vector2(5.7147603, 21.226254),
+24: Vector2(6.939352, 24.083633),
+32: Vector2(-3.6737747, -2.8573802),
+33: Vector2(5.3065634, 0),
+60: Vector2(30.575397, 19.655613),
+66: Vector2(-21.468006, 0),
+68: Vector2(23.887877, 20.63044),
+69: Vector2(42.334427, 2.1838872),
+75: Vector2(-16.513851, -3.3027704),
+77: Vector2(9.772313, 6.5148754),
+78: Vector2(56.462257, 5.429063),
+87: Vector2(30.402752, 1.0858126)
+},
+"id": "collection-mermaid",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-34, -17),
+"rect": Rect2(0, 289, 939, 1378),
+"scale": Vector2(1, 1),
+"source": "3a8a940b8a4dcebdf88da495bffc2f8ce9850b4865a55e535218fde94dedeb55",
+"version": 1
+}

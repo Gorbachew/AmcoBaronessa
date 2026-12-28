@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+43: Vector2(-22.872028, -3.7342088),
+52: Vector2(-14.236671, 3.0340447),
+97: Vector2(-12.245915, 2.8573802)
+},
+"id": "silver-shoulder",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(11, 259, 819, 530),
+"scale": Vector2(1, 1),
+"source": "985016ced560f99175aedc2f59c87eba0cc35336c14363be9eb76b69fc68227d",
+"version": 1
+}

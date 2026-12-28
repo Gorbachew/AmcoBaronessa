@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+52: Vector2(-5.7147603, -0.8163944),
+88: Vector2(-9.388535, 2.3471336),
+89: Vector2(-22.063057, 0.46942675),
+97: Vector2(-25.349045, 4.2248406),
+98: Vector2(-17.36879, 4.2248406),
+107: Vector2(-32.85987, 12.674522)
+},
+"id": "dinner-floral-lace",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(210, 265, 498, 464),
+"scale": Vector2(1, 1),
+"source": "6b4ab71f9d37f25668d31ff010d8d79ae4fbf183bb45c5fc39638c521ea31c92",
+"version": 1
+}

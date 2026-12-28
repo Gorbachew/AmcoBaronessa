@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "backstage-bikini-bottom",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(86, 649, 740, 317),
+"scale": Vector2(1, 1),
+"source": "429d98c6a3698833841bddf40b2ed80e5a28d7e9ff087295f768c2fe7579625c",
+"version": 1
+}

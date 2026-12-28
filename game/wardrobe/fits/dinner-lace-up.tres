@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+79: Vector2(-5.3984075, 1.6195222),
+88: Vector2(-15.655381, 3.2390444),
+89: Vector2(-27.531878, 1.6195222),
+98: Vector2(-21.59363, 12.956178)
+},
+"id": "dinner-lace-up",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(219, 264, 496, 502),
+"scale": Vector2(1, 1),
+"source": "d2d9e28fb4c37208e57442b384fb01c7e5d79468fefae1ce281d2769b7fe59df",
+"version": 1
+}

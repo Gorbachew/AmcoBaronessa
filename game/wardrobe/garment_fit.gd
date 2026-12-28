@@ -12,12 +12,11 @@ const NECKS := {
 	"ivory-dress": [366, 544, 248, 323, 1.0],
 	"tangerine-dress": [384, 557, 320, 354, 2.7],
 	"white-tank": [330, 620, 300, 422, 9.0],
-	"terracotta-lace": [395, 537, 292, 330, 2.4],
+	"terracotta-lace": [383, 549, 303, 330, 2.4],
 	"lolita-heart": [394, 539, 270, 321, 2.1],
-	"striped-denim": [411, 526, 263, 352, 1.25],
+	"striped-denim": [398, 526, 276, 352, 1.25],
 	"champagne-shirt": [416, 529, 262, 406, 1.35],
 	"leopard-tee": [387, 552, 276, 315, 2.5],
-	"teal-kaftan": [415, 522, 282, 388, 1.15],
 	"check-tweed": [407, 533, 266, 337],
 	"peach-robe": [413, 526, 266, 363, 1.4],
 	"plaid-shirt": [414, 535, 262, 380, 1.2],
@@ -72,15 +71,15 @@ const BENT_ARM := [
 ]
 # Follow the downward slope of Igor's right shoulder without moving the bust.
 const STRAP_DROP := {
-	"white-tank": [595, 650, 6, 14],
 	"collection-heart": [575, 620, 2, 11],
 	"pink-cami": [620, 638, 6, 9],
 	"denim-cami": [605, 632, 5, 10],
-	"orange-knit-top": [603, 625, 7, 11],
 	"terracotta-lace": [550, 645, 0, 8],
 }
 
 const SHAPES := {
+	"uniform-suit": [[300,300,270,660,270,660], [450,450,270,660,270,660]],
+	"white-empire-dress": [[485,485,270,660,270,660], [590,590,270,660,270,660]],
 	"velvet-slit": [
 		[316,278,265,680,257,638], [375,364,264,685,267,660],
 		[430,430,250,699,252,677], [560,560,293,649,285,642],
@@ -146,9 +145,9 @@ const SHAPES := {
 		[600,600,295,628,277,644], [627,627,286,634,269,654],
 	],
 	"black-mini": [
-		[695,648,289,648,253,659], [720,678,279,656,241,677],
-		[745,708,251,681,230,689], [800,779,206,723,204,717],
-		[890,875,170,760,170,760],
+		[695,677,289,648,244,669], [720,707,279,656,231,685],
+		[745,737,251,681,220,697], [800,808,206,723,198,722],
+		[890,904,170,760,170,760],
 	],
 	"milan-plaid-skirt": [
 		[658,625,288,624,268,650], [690,659,278,632,249,665],
@@ -178,14 +177,6 @@ const SHAPES := {
 	"outerwear-crochet": [
 		[490,490,165,784,165,784], [697,697,222,704,186,749],
 		[841,841,228,706,187,749], [1050,1050,192,747,190,749],
-	],
-	"teal-kaftan": [
-		[282,278,417,518,417,518], [310,290,356,575,254,661],
-		[350,311,308,626,194,698], [390,358,282,654,150,728],
-		[450,429,228,707,100,751],
-		[510,505,184,758,46,783], [653,653,153,777,111,800],
-		[815,815,216,710,167,795], [1012,1012,239,697,154,799],
-		[1220,1220,176,763,142,800], [1500,1500,70,869,70,869],
 	],
 	"outerwear-spa-robe": [
 		[275,275,372,565,372,565], [320,302,245,670,186,713],
@@ -230,8 +221,8 @@ const SHAPES := {
 	"lolita-heart": [
 		[275,275,395,539,395,539], [320,309,211,713,191,717],
 		[405,405,135,747,129,749], [430,430,310,628,281,649], [460,460,306,630,263,666],
-		[520,520,302,635,276,653], [550,550,301,637,278,647], [570,570,291,641,278,646], [585,585,283,641,278,646],
-		[590,590,279,641,278,646], [635,635,230,705,235,705],
+		[520,520,302,635,276,653], [525,525,302,635,276,652], [529,529,302,636,277,651], [535,535,302,636,277,650], [550,550,301,637,278,647], [570,570,291,641,278,646], [585,585,283,641,278,646],
+		[590,590,279,641,270,646], [635,635,230,705,235,705],
 		[730,730,110,800,110,800], [835,835,106,824,106,824],
 	],
 	"resort-olive": LONG_SLEEVE, "resort-stripes": LONG_SLEEVE,
@@ -333,22 +324,33 @@ static var meshes := {}
 static var silver_panel: ArrayMesh
 const SILVER_SHOULDERS := [
 	[0,0],[183,0],[220,2],[247,10],[265,24],[315,27],[380,31],
-	[460,0],[550,26],[590,20],[625,14],[660,2],[690,0],
+	[460,0],[550,33],[590,27],[625,20],[660,9],[690,0],
 ]
 const SILVER_CARD := preload("icons/silver-disco.png")
 
-static func draw(node: CanvasItem, id: String, tex: Texture2D, tint: Color) -> bool:
+static func original(id: String, tex: Texture2D, dense := false) -> ArrayMesh:
 	if not NECKS.has(id) and not SHAPES.has(id):
-		return false
+		return null
+	# Neck-only meshes have just two rows. Add samples for local fabric edits.
+	if dense and not SHAPES.has(id):
+		if not meshes.has(id+"#"):
+			meshes[id+"#"]=_mesh(id,tex.get_size(),true)
+		return meshes[id+"#"]
 	if not meshes.has(id):
 		meshes[id] = _mesh(id, tex.get_size())
+	return meshes[id]
+
+
+static func draw(node: CanvasItem, id: String, tex: Texture2D, tint: Color) -> bool:
+	if not original(id,tex):
+		return false
 	node.draw_mesh(meshes[id], tex, Transform2D.IDENTITY, tint)
 	if id == "silver-disco":
 		node.draw_mesh(silver_panel, SILVER_CARD, Transform2D.IDENTITY, tint)
 	return true
 
 
-static func _mesh(id: String, size: Vector2) -> ArrayMesh:
+static func _mesh(id: String, size: Vector2, dense := false) -> ArrayMesh:
 	var neck: Array = NECKS.get(id, [])
 	var rows: Array = SHAPES.get(id, [])
 	var xs := PackedFloat32Array([0, size.x])
@@ -364,7 +366,7 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 		if point[0] % 12 != 0 and (point[0] < neck[0] or point[0] > neck[1]):
 			xs.append(point[0])
 	if id == "lolita-heart":
-		xs.append_array(PackedFloat32Array([299.9, 636.1]))
+		xs.append_array(PackedFloat32Array([299.9, 636.1, 696.1]))
 	if id == "silver-disco":
 		xs.append_array(PackedFloat32Array([252.1, 636.1]))
 	if not neck.is_empty():
@@ -372,7 +374,7 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 			xs.append(lerpf(neck[0], neck[1], i / 40.0))
 		xs.append(neck[0] - 0.1)
 		xs.append(neck[1] + 0.1)
-	if not rows.is_empty():
+	if dense or not rows.is_empty():
 		for x in range(12, int(size.x), 12):
 			if neck.is_empty() or x < neck[0] or x > neck[1]:
 				xs.append(x)
@@ -383,8 +385,9 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 	var previous := [0, 0, 270, 660, 270, 660]
 	var ys := rows + [[size.y, size.y, 270, 660, 270, 660]]
 	for row in ys:
-		var steps := 1 if rows.is_empty() else ceili((row[0] - previous[0]) / 14.0)
-		for j in range(0 if positions.is_empty() else 1, steps + 1):
+		var steps := 1 if rows.is_empty() and not dense else ceili((row[0] - previous[0]) / 14.0)
+		var split: bool = id == "striped-denim" and previous[0] == 405
+		for j in range(0 if positions.is_empty() or split else 1, steps + 1):
 			var y := lerpf(previous[0], row[0], float(j) / steps)
 			for i in xs.size():
 				var x := xs[i]
@@ -398,6 +401,8 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 					var u := absf(2.0 * (x - neck[0]) / (neck[1] - neck[0]) - 1.0)
 					var rim := lerpf(neck[3], neck[2], pow(u, neck[4] if neck.size() > 4 else 2.0))
 					v = maxf(y, rim)
+				if id == "terracotta-lace" and v < 315:
+					v = maxf(v, 307.0 - 0.14 * maxf(0, absf(x - 466) - 83))
 				if not hem.is_empty() and x >= hem[0][0] and x <= hem[-1][0]:
 					v = minf(v, _front_edge(hem, x))
 				var sample_x := x
@@ -422,12 +427,15 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 					elif x <= 240 and x > 160:
 						sample_x = remap(x,160,240,160,235)
 						dest = sample_x + 22.0 * smoothstep(160,235,x) * (1.0-smoothstep(495,545,y))
-				if id == "lolita-heart" and v > 405 and v < 590:
+				if id == "lolita-heart" and v > 590 and v < 650:
+					dest -= 36.0 * (1.0 - smoothstep(590,650,v)) * smoothstep(180,300,x) * (1.0 - smoothstep(300,390,x))
+				if id == "lolita-heart" and v > 405 and v <= 590:
 					# Bring the bodice to the sleeves while retaining the center lacing.
 					var left_edge := _front_edge([[405,300],[430,324],[460,338],[520,351],[550,337],[570,315],[585,296],[590,300]], v)
 					var right_edge := _front_edge([[405,636],[430,619],[460,605],[520,590],[550,603],[570,623],[590,636]], v)
+					dest -= 36.0 * smoothstep(505,590,v) * smoothstep(180,300,x) * (1.0 - smoothstep(300,390,x))
 					if x < 300 and x > 200:
-						var sleeve_end := _front_edge([[405,300],[520,299],[550,298],[570,288],[585,278],[590,300]], v)
+						var sleeve_end := _front_edge([[405,300],[520,299],[550,281],[570,260],[585,255],[590,255]], v)
 						sample_x = remap(x, 200, 300, 200, sleeve_end)
 					elif x > 636 and x < 710:
 						var sleeve_start := _front_edge([[405,636],[460,636],[520,638],[550,640],[570,644],[585,644],[590,636]], v)
@@ -453,7 +461,24 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 						dest = remap(x, 636.1, 755, join, 755)
 				var idx := positions.size()
 				uv.append(Vector2(sample_x,v) / size)
+				if id == "striped-denim" and x < 360 and v > 340 and v < 450:
+					# Join the three stripes across the overlapping sleeve artwork.
+					var weight := 1.0 - smoothstep(320, 360, x)
+					var seam := remap(v, 340, 405, 340, 361)
+					var stripe := remap(v, 340, 405, 255, 103)
+					var sx := remap(v, 340, 405, 255, 228) + (x - stripe) * remap(v, 340, 405, 1, 0.37)
+					if row[0] > 405:
+						seam = remap(v, 405, 450, 415, 450)
+						sx = x
+					uv[idx] = Vector2(x, v).lerp(Vector2(sx, seam), weight) / size
+				if id == "lolita-heart" and x > 648 and x < 768 and v > 650 and v < 760:
+					# Skip the missing fabric between the skirt and cuff.
+					var fold := remap(x,648,696,648,681) if x <= 696 else remap(x,696,768,724,768)
+					var join := _front_edge([[650,696],[675,683],[695,680],[710,684],[735,692],[760,696]], v)
+					dest += (join - 696) * (1.0 - absf(x - 696) / 48.0) if x < 744 else 0.0
+					uv[idx].x = lerpf(x, fold, smoothstep(650,686,v) * (1.0 - smoothstep(732,760,v))) / size.x
 				var pos := _map_point(dest, v, ys, size.x)
+				pos = _fit_edges(id, x, v, pos)
 				if id in ["velvet-slit", "olive-sundress", "check-tweed", "sand-beach", "peach-robe", "fuchsia-gown"]:
 					# Turn the front towards the cleavage without moving the outside seams.
 					if id in ["velvet-slit", "olive-sundress", "sand-beach"]:
@@ -478,10 +503,40 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 					uv[idx] = Vector2(sample_x,v) / size
 				if id in ["peach-robe","sand-beach"] and x > 590:
 					pos.y -= 38.0 * smoothstep(465,680,v) * (1.0-smoothstep(765,930,v)) * smoothstep(590,745,x)
-				if id in ["teal-kaftan", "striped-denim", "champagne-shirt", "leopard-tee"] and v < 460:
+				if id in ["striped-denim", "champagne-shirt", "leopard-tee"] and v < 460:
 					# Anchor the neckline while spreading fabric over the shoulders.
 					var center := 1.0 - smoothstep(40.0, 170.0, absf(x - 469.0))
 					pos.x = lerpf(pos.x, x, center * (1.0 - smoothstep(305.0, 460.0, v)))
+				if id in ["terracotta-lace", "lolita-heart", "striped-denim", "champagne-shirt", "leopard-tee"]:
+					# Keep the front on the bust line independently of sleeve width.
+					var front := smoothstep(260, 440, x) * (1.0 - smoothstep(510, 680, x))
+					var turn := smoothstep(265, 420, v) * (1.0 - smoothstep(490, 740, v))
+					var axis := 474.0 + 19.0 * turn
+					var middle := _map_point(469, v, ys, size.x).x
+					if id in ["striped-denim", "champagne-shirt", "leopard-tee"]:
+						middle = lerpf(469, middle, smoothstep(305, 460, v))
+					var placket := 9.0 if id in ["striped-denim", "champagne-shirt"] else 0.0
+					pos.x += (axis - middle - placket * smoothstep(305, 395, v)) * front * (1.0 - smoothstep(680, 800, v))
+				if id == "terracotta-lace" and v < 375:
+					# Lower the two raised tips into the shoulder slope.
+					var rim := 1.0 - smoothstep(67, 117, absf(x - 466))
+					pos.y += 9.0 * rim * (1.0 - smoothstep(293, 338, v))
+				if id == "striped-denim":
+					if v < 345:
+						pos.y += 8.0 * (1.0 - smoothstep(0, 68, absf(x - 411))) * (1.0 - smoothstep(265, 345, v))
+					elif v > 490:
+						var body := smoothstep(190, 258, x) * (1.0 - smoothstep(628, 669, x))
+						pos.y += (55.0 - 0.00055 * (x - 480) * (x - 480)) * body * smoothstep(490, 663, v)
+				if id == "leopard-tee":
+					pos.x -= 0.37 * maxf(0.0, x - 664.0) * smoothstep(285, 340, v)
+				if id == "lolita-heart" and x > 755:
+					var cuff_edge := smoothstep(623, 678, v) * (1.0 - smoothstep(740, 775, v))
+					pos.x -= 0.70 * (x - 755) * cuff_edge
+				if id in ["striped-denim", "champagne-shirt"] and x > 620:
+					var peak := 368.0 if id == "striped-denim" else 365.0
+					pos.x -= _front_edge([[320,0],[350,8],[peak,27],[380,0],[410,0]], v) * smoothstep(615, 700, x)
+				if id == "lolita-heart":
+					pos.x -= _front_edge([[480,0],[500,0],[520,19],[525,25],[529,23],[535,0],[560,0]], v) * smoothstep(680, 755, x)
 				if id == "ivory-dress" and v >= 380.0 and v < 680.0:
 					# Fit the bands to each arm without moving the bodice or the train.
 					var band := smoothstep(380.0, 420.0, v) * (1.0 - smoothstep(475.0, 680.0, v))
@@ -517,10 +572,6 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 				if id == "emerald-dress" and v < 425:
 					var strap := smoothstep(505.0, 595.0, x) * (1.0 - smoothstep(634.0, 687.0, x))
 					pos.y -= remap(clampf(x, 595.0, 642.0), 595.0, 642.0, 18.0, 8.0) * strap * (1.0 - smoothstep(310.0, 425.0, v))
-				if id == "teal-kaftan" and x < 355:
-					# Lift the opening to the bent elbow, keeping the gold trim intact.
-					var lift := smoothstep(375.0, 545.0, v) * (1.0 - smoothstep(640.0, 870.0, v))
-					pos.y -= 65.0 * lift * (1.0 - smoothstep(215.0, 355.0, x))
 				if id == "fuchsia-gown" and (is_equal_approx(x,348.1) or is_equal_approx(x,588.1)):
 					pos = positions[-1]
 				if id == "sand-beach" and is_equal_approx(x,312.1):
@@ -531,6 +582,9 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 				if id == "fuchsia-gown" and (is_equal_approx(x,348.1) or is_equal_approx(x,588.1)):
 					continue
 				if id == "check-tweed" and y > 470 and y < 632 and is_equal_approx(x,240.1):
+					continue
+				if id == "lolita-heart" and is_equal_approx(x,696.1):
+					positions[idx] = positions[idx-1]
 					continue
 				if id == "lolita-heart" and y > 405 and y <= 590 and (x == 300 or is_equal_approx(x, 636.1)):
 					continue
@@ -543,7 +597,7 @@ static func _mesh(id: String, size: Vector2) -> ArrayMesh:
 				# Leave the transparent gap between the cuff and the skirt unmeshed.
 				if cuff and x != 696 and y > 585 and y <= 610:
 					continue
-				if idx >= xs.size() and i > 0:
+				if idx >= xs.size() and i > 0 and not (split and j == 0):
 					var above := idx - xs.size()
 					indices.append_array(PackedInt32Array([above-1, above, idx, above-1, idx, idx-1]))
 		previous = row
@@ -596,6 +650,52 @@ static func _silver_seam(y: float) -> Vector2:
 		if y <= b[0]:
 			return Vector2(a[1], a[2]).lerp(Vector2(b[1], b[2]), inverse_lerp(a[0], b[0], y))
 	return Vector2(636, 636)
+
+
+static func _fit_edges(id: String, x: float, y: float, pos: Vector2) -> Vector2:
+	match id:
+		"uniform-suit":
+			# Round the outer shoulder into the sleeve.
+			pos.x += 12.0 * smoothstep(622,690,x) * (1.0 - smoothstep(353,480,y))
+			pos.y += 8.0 * smoothstep(555,653,x) * (1.0 - smoothstep(297,360,y))
+		"black-velvet":
+			var shoulder := 1.0 - smoothstep(310,390,x)
+			pos.x -= 36.0 * shoulder * (1.0 - smoothstep(400,510,y))
+			pos.y -= 24.0 * shoulder * (1.0 - smoothstep(328,431,y))
+			var lining := (1.0 - smoothstep(210,272,x)) + smoothstep(666,722,x)
+			pos.y -= 53.0 * lining * smoothstep(390,494,y) * (1.0 - smoothstep(500,610,y))
+			pos.x -= 24.0 * smoothstep(670,795,x) * (1.0 - smoothstep(425,510,y))
+		"white-empire-dress":
+			# Carry the ruffle across the bent arm, pinning the bodice.
+			var cuff := smoothstep(65,165,x) * (1.0 - smoothstep(196,266,x)) * smoothstep(456,567,y)
+			pos.x += 40.0 * cuff
+			pos.y -= (14.0 + 13.0 * smoothstep(164,207,x)) * cuff
+		"silver-disco":
+			var cuff := smoothstep(535,635,y) * (1.0 - smoothstep(218,266,x)) * (1.0 - smoothstep(676,741,y))
+			pos.x += 10.0 * cuff
+			pos.y += 8.0 * cuff
+		"tangerine-dress":
+			var neckline := (1.0 - smoothstep(76,146,absf(x-470))) * (1.0 - smoothstep(355,515,y))
+			pos.y += (26.0 + 34.0 * (1.0 - smoothstep(0,93,absf(x-470)))) * neckline
+			pos.x += 17.0 * neckline
+		"white-tank", "orange-knit-top":
+			var knit := id == "orange-knit-top"
+			var strap := 1.0 - smoothstep(304,389,y)
+			var slope := remap(clampf(x,595,650),595,650,3,10)
+			pos.y += (-1.0 if x < 470 else slope) * strap
+			var side := smoothstep(77,166,absf(x-470))
+			var armhole := smoothstep(340,433,y) * (1.0 - smoothstep(460,521,y))
+			pos.x += (1.0 - smoothstep(45,157,absf(x-470))) * (18.0 if knit else 10.0) * smoothstep(305,420,y) * (1.0 - smoothstep(473,595,y))
+			if knit and x < 470:
+				pos.x += 9.0 * side * armhole
+				pos.y -= 24.0 * side * armhole
+			elif knit and x > 545 and y > 360 and y < 600:
+				# Follow the far underarm crease, then round the bust back to the ribs.
+				var inset := _front_edge([[360,0],[390,-9],[410,-11],[420,-5],
+					[430,2],[440,8],[450,13],[457,16],[465,12],[480,6],
+					[500,5],[520,10],[540,17],[560,18],[580,11],[600,0]], y)
+				pos.x -= inset * smoothstep(545,640,x)
+	return pos
 
 
 static func _map_point(x: float, y: float, rows: Array, width: float) -> Vector2:
