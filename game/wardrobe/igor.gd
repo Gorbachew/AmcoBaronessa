@@ -34,6 +34,8 @@ const FITS := {
 }
 const HANDS := preload("05-hands.png")
 const LOCKS := preload("06-locks.png")
+const FaceTone := preload("face_tone.gd")
+const FACE_DETAIL := preload("beauty/portrait/face.png")
 const CLEAN_BROWS := preload("beauty/clean.png")
 const GARNET := preload("beauty/eyes14.png")
 var outfit := Catalog.HOME.duplicate()
@@ -153,6 +155,9 @@ func _draw() -> void:
 	for x in [269, 665]:
 		draw_texture_rect(floor_shadow, Rect2(x - 125, floor_y - 32, 250, 64), false)
 	draw_texture_rect_region(BASE, region, region)
+	var detail := smoothstep(0.85, 1.25, factor)
+	if detail > 0.0:
+		draw_texture_rect(FACE_DETAIL, Rect2(365, 55, 180, 210), false, Color(1, 1, 1, detail))
 	# Continue the skin above the bandeau down to the garment neckline.
 	# Keep the original underwear when the top slot is empty.
 	var old_top: String = old.top.get("garment_id", "")
@@ -435,6 +440,9 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 	if item.get("face_paint", false):
 		draw_texture_rect(texture, Rect2(365, 55, 180, 210), false, tint)
 		return
+	if item.get("face_paint", false):
+		draw_texture_rect(texture, Rect2(365, 55, 180, 210), false, tint)
+		return
 	if item.get("category") == "eyes" and texture.resource_path.get_file().begins_with("eyes"):
 		if _shadow_mesh == null:
 			_shadow_mesh = _build_shadow_mesh()
@@ -601,7 +609,19 @@ func _parts(ids: Array) -> Dictionary:
 		if FITS.has(id):
 			parts.feet = item.duplicate()
 			parts.feet.fit = FITS[id]
-	parts.clean_brows = {"layer": CLEAN_BROWS} if parts.has("brows") else {}
+	if "brows01" in ids:
+		parts.erase("brows")
+	if parts.has("tone"):
+		parts.tone = parts.tone.duplicate()
+		var tone_id: String = parts.tone.layer.resource_path.get_file().get_basename()
+		if tone_id in ["tone01", "tone03"]:
+			parts.tone.face_paint = true
+			parts.tone.layer = FaceTone.porcelain(tone_id, BASE, FACE_DETAIL, parts.has("brows"))
+		else:
+			parts.tone.layer = FaceTone.layer(tone_id, parts.tone.layer, BASE, CLEAN_BROWS, parts.has("brows"))
+	parts.clean_brows = {"layer": FaceTone.brows_only(CLEAN_BROWS)} if parts.has("brows") else {}
+	if parts.has("brows") and parts.get("tone", {}).get("face_paint", false):
+		parts.clean_brows = {"layer": FaceTone.portrait_brows(FACE_DETAIL), "face_paint": true}
 	for slot in Catalog.SHADES:
 		if not parts.has(slot):
 			parts[slot] = {}
