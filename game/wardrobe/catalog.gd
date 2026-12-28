@@ -389,6 +389,8 @@ const LOOK_PREVIEWS := {
 		"stage-clips": "Заколки с камнями",
 		"stage-earrings": "Длинные серьги",
 		"look-backward-cap": "Кепка назад",
+		"pilotka": "Пилотка",
+		"nurse-cap": "Медицинская шапочка",
 		"look-bandana": "Голубая бандана",
 		"look-braid": "Кольцо-коса",
 		"look-cascade": "Золотой каскад",
