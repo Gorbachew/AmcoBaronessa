@@ -1,0 +1,1352 @@
+{
+  ".agents/skills/baronessa-character-art/agents/openai.yaml": {
+    "mtime": 1797425098.4694476,
+    "seen": 1798121423.1758113,
+    "ast_hash": "01ca5d340dbd808dac25557f5998d7a9",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/Ward.cs": {
+    "mtime": 1797425100.212938,
+    "seen": 1798121423.1758113,
+    "ast_hash": "c7963ce80df77605d6e25f3328f4cea1",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/Dress.cs": {
+    "mtime": 1797425100.224938,
+    "seen": 1798121423.1758113,
+    "ast_hash": "86fbe38aa29a43d4d230346fc05ec86b",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/Split.cs": {
+    "mtime": 1797425100.328779,
+    "seen": 1798121423.1758113,
+    "ast_hash": "47356e24f6305356603d0c98dae1f0e0",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/Build.cs": {
+    "mtime": 1797425100.3807745,
+    "seen": 1798121423.1758113,
+    "ast_hash": "cb13c9ded87a80eebe4a4a3f769379b6",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/Chin.cs": {
+    "mtime": 1797425100.381778,
+    "seen": 1798121423.1758113,
+    "ast_hash": "a7526278a353832ab27068bd116fc347",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/Final.cs": {
+    "mtime": 1797425100.381778,
+    "seen": 1798121423.1758113,
+    "ast_hash": "ed0f6222f5d172e798d6a164de312ba7",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/Neck.cs": {
+    "mtime": 1797425100.4237783,
+    "seen": 1798121423.1758113,
+    "ast_hash": "c51fe5b274568f8ed7217147edc798ee",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/Shoulders.cs": {
+    "mtime": 1797425100.4237783,
+    "seen": 1798121423.1758113,
+    "ast_hash": "680b9a9a43117afdeaff2dbb53af20b9",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/Pink.cs": {
+    "mtime": 1797425100.632522,
+    "seen": 1798121423.1758113,
+    "ast_hash": "1ea2e73c81026535167cb3917c07294d",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/Pink.cs": {
+    "mtime": 1797425100.7154908,
+    "seen": 1798121423.1758113,
+    "ast_hash": "961049e59e51868839d1c7959033af1a",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/Verify.ps1": {
+    "mtime": 1797425100.7154908,
+    "seen": 1798121423.1758113,
+    "ast_hash": "1f1557c0224f371bbad9694dec2515a7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/baronessa-character-art/SKILL.md": {
+    "mtime": 1797425098.4689398,
+    "seen": 1798121423.1758113,
+    "ast_hash": "49d7033c336ee37fb7f656eddd818161",
+    "semantic_hash": ""
+  },
+  ".agents/skills/baronessa-location-art/SKILL.md": {
+    "mtime": 1797425098.4694476,
+    "seen": 1798121423.1758113,
+    "ast_hash": "198ca2c25d054b3c408b62b54e543ce0",
+    "semantic_hash": ""
+  },
+  ".agents/skills/context-stop/SKILL.md": {
+    "mtime": 1797425098.470455,
+    "seen": 1798121423.1758113,
+    "ast_hash": "4a800de33e2fa6b0632a500e3ee660fd",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797425098.470455,
+    "seen": 1798121423.1758113,
+    "ast_hash": "c72979e5f577b6462403f8e1fba29332",
+    "semantic_hash": ""
+  },
+  "PLAN.md": {
+    "mtime": 1797425531.385325,
+    "seen": 1798121423.1758113,
+    "ast_hash": "6cec3411aecf5a9eece538a26c22f2bc",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797425098.4714558,
+    "seen": 1798121423.1758113,
+    "ast_hash": "761146dafaab4cc0bee0aed30b6538d3",
+    "semantic_hash": ""
+  },
+  "dates.md": {
+    "mtime": 1797425099.1873012,
+    "seen": 1798121423.1758113,
+    "ast_hash": "98ecd5eea46f245381c2233ce726688c",
+    "semantic_hash": ""
+  },
+  "godot-handoff/approved/AGENTS.md": {
+    "mtime": 1797425099.2378159,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9ed3e08fde318f44d29bcc172f2bc8a3",
+    "semantic_hash": ""
+  },
+  "godot-handoff/approved/dates.md": {
+    "mtime": 1797425099.252822,
+    "seen": 1798121423.1758113,
+    "ast_hash": "7e5bd397ceaac6fec005d28f97f990ea",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1798113789.7133722,
+    "seen": 1798121423.1758113,
+    "ast_hash": "f5f056e0e30a2439a7123809ceccd7a1",
+    "semantic_hash": ""
+  },
+  "approved/0.png": {
+    "mtime": 1797425098.499022,
+    "seen": 1798121423.1758113,
+    "ast_hash": "ba6265e3f535c0f7e6f58529fb27f982",
+    "semantic_hash": ""
+  },
+  "approved/1.png": {
+    "mtime": 1797425098.5170107,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d509e8c612bac2925ca0fd8ddab3f6e0",
+    "semantic_hash": ""
+  },
+  "approved/10.png": {
+    "mtime": 1797425098.5380292,
+    "seen": 1798121423.1758113,
+    "ast_hash": "996319fe4b1bba87d1ca0723f3d697c6",
+    "semantic_hash": ""
+  },
+  "approved/11.png": {
+    "mtime": 1797425098.5565426,
+    "seen": 1798121423.1758113,
+    "ast_hash": "6ffeb3768dfec5c2caf6e9ff7607f8d5",
+    "semantic_hash": ""
+  },
+  "approved/12.png": {
+    "mtime": 1797425098.5750558,
+    "seen": 1798121423.1758113,
+    "ast_hash": "483f5ec1b728375fa9c4e3e7bdcf8278",
+    "semantic_hash": ""
+  },
+  "approved/13.png": {
+    "mtime": 1797425098.596054,
+    "seen": 1798121423.1758113,
+    "ast_hash": "beb9249d0f780d27263f0f7b68687208",
+    "semantic_hash": ""
+  },
+  "approved/14.png": {
+    "mtime": 1797425098.615057,
+    "seen": 1798121423.1758113,
+    "ast_hash": "e2f8b72a0e37baa23f436c3c07dcfaae",
+    "semantic_hash": ""
+  },
+  "approved/15.png": {
+    "mtime": 1797425098.6350553,
+    "seen": 1798121423.1758113,
+    "ast_hash": "bb97550cfee13fc51d5d34e28e895198",
+    "semantic_hash": ""
+  },
+  "approved/2.png": {
+    "mtime": 1797425098.653056,
+    "seen": 1798121423.1758113,
+    "ast_hash": "079470c149496218daddc19a7d847da9",
+    "semantic_hash": ""
+  },
+  "approved/3.png": {
+    "mtime": 1797425098.6714404,
+    "seen": 1798121423.1758113,
+    "ast_hash": "34a9d071539081411b68a5900e70e33d",
+    "semantic_hash": ""
+  },
+  "approved/4.png": {
+    "mtime": 1797425098.6894858,
+    "seen": 1798121423.1758113,
+    "ast_hash": "71c63e493294ec1e8bb53e5f842ded62",
+    "semantic_hash": ""
+  },
+  "approved/5.png": {
+    "mtime": 1797425098.707487,
+    "seen": 1798121423.1758113,
+    "ast_hash": "78a37f8d923e5abedc6e49a421b81091",
+    "semantic_hash": ""
+  },
+  "approved/6.png": {
+    "mtime": 1797425098.7254868,
+    "seen": 1798121423.1758113,
+    "ast_hash": "576c08059afe55eb94a1934f31aad445",
+    "semantic_hash": ""
+  },
+  "approved/7.png": {
+    "mtime": 1797425098.744486,
+    "seen": 1798121423.1758113,
+    "ast_hash": "f78327dc22fbd594b49ca149f474263a",
+    "semantic_hash": ""
+  },
+  "approved/8.png": {
+    "mtime": 1797425098.76249,
+    "seen": 1798121423.1758113,
+    "ast_hash": "79d70577e7f44220780a84d14ce06e78",
+    "semantic_hash": ""
+  },
+  "approved/9.png": {
+    "mtime": 1797425098.78359,
+    "seen": 1798121423.1758113,
+    "ast_hash": "c28ab1c4573ab56283224f6b8050761a",
+    "semantic_hash": ""
+  },
+  "approved/\u0410\u043b\u0435\u043a\u0441\u0435\u0439 \u0416\u0438\u0434\u043a\u043e\u0432\u0441\u043a\u0438\u0439.png": {
+    "mtime": 1797425098.792588,
+    "seen": 1798121423.1758113,
+    "ast_hash": "929e3cec9485bd458bb384769106f458",
+    "semantic_hash": ""
+  },
+  "approved/\u0413\u0430\u0440\u0438\u043a \u0425\u0430\u0440\u043b\u0430\u043c\u043e\u0432 \u0438 \u0422\u0438\u043c\u0443\u0440 \u0411\u0430\u0442\u0440\u0443\u0434\u0438\u043d\u043e\u0432.png": {
+    "mtime": 1797425098.8082545,
+    "seen": 1798121423.1758113,
+    "ast_hash": "8356963600ef5d618d7fdd17d5ccc35e",
+    "semantic_hash": ""
+  },
+  "approved/\u0413\u043b\u0430\u0434 \u0412\u0430\u043b\u0430\u043a\u0430\u0441.png": {
+    "mtime": 1797425098.8174963,
+    "seen": 1798121423.1758113,
+    "ast_hash": "478d6b59f751b2a45ece88037b04765b",
+    "semantic_hash": ""
+  },
+  "approved/\u0413\u0440\u0430\u0431\u0438\u0442\u0435\u043b\u044c \u0441\u0443\u043c\u043e\u0447\u0435\u043a.png": {
+    "mtime": 1797425098.8234973,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9e8873bb89fb0c2d5ebac820234daf0b",
+    "semantic_hash": ""
+  },
+  "approved/\u0415\u0433\u043e\u0440 \u041a\u0440\u0438\u0434.png": {
+    "mtime": 1797425098.8344445,
+    "seen": 1798121423.1758113,
+    "ast_hash": "6401b1d8b17999646c97107a73c51a09",
+    "semantic_hash": ""
+  },
+  "approved/\u0418\u0432\u0430\u043d \u0417\u043e\u043b\u043e.png": {
+    "mtime": 1797425098.8447452,
+    "seen": 1798121423.1758113,
+    "ast_hash": "809d37cd5a554b82acfbc2c3be29aa61",
+    "semantic_hash": ""
+  },
+  "approved/\u0418\u0433\u043e\u0440\u044c \u0412\u0438\u0445\u0430\u0440\u044c\u043a\u043e\u0432.png": {
+    "mtime": 1797425098.8505309,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d986127a1d50768d08059280511d7108",
+    "semantic_hash": ""
+  },
+  "approved/\u0418\u0433\u043e\u0440\u044c \u0432\u0441\u0435 \u0432\u043c\u0435\u0441\u0442\u0435.png": {
+    "mtime": 1797425098.861103,
+    "seen": 1798121423.1758113,
+    "ast_hash": "b37dda3ed43cd4d4f4b814bc7a796cc5",
+    "semantic_hash": ""
+  },
+  "approved/\u0418\u0433\u043e\u0440\u044c \u0433\u043e\u043b\u043e\u0432\u0430.png": {
+    "mtime": 1797425098.8621025,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0d2c0ade78d4d18545fdfe42fd41cab5",
+    "semantic_hash": ""
+  },
+  "approved/\u0418\u0433\u043e\u0440\u044c \u0442\u0435\u043b\u043e.png": {
+    "mtime": 1797425098.8721037,
+    "seen": 1798121423.1758113,
+    "ast_hash": "7a1c5b22221c794a67798e59c9f38b36",
+    "semantic_hash": ""
+  },
+  "approved/\u0418\u043b\u044c\u044f \u041c\u0435\u0434\u0438\u0441\u0441\u043e\u043d.png": {
+    "mtime": 1797425098.8826401,
+    "seen": 1798121423.1758113,
+    "ast_hash": "a7ef3749d6b24f1af14608f0db67017a",
+    "semantic_hash": ""
+  },
+  "approved/\u041a\u043e\u0441\u043c\u0435\u0442\u043e\u043b\u043e\u0433.png": {
+    "mtime": 1797425098.8896468,
+    "seen": 1798121423.1758113,
+    "ast_hash": "fe66e17887032a71559a9c2a93ed48a1",
+    "semantic_hash": ""
+  },
+  "approved/\u041f\u043b\u0430\u0442\u044c\u0435 \u0434\u0438\u0432\u044b.png": {
+    "mtime": 1797425098.9047325,
+    "seen": 1798121423.1758113,
+    "ast_hash": "35c34170c5ad5a5ff63467a662a718f1",
+    "semantic_hash": ""
+  },
+  "approved/\u041f\u0440\u043e\u0440\u043e\u043a \u0421\u0430\u043d\u0431\u043e\u0439.png": {
+    "mtime": 1797425098.9177353,
+    "seen": 1798121423.1758113,
+    "ast_hash": "a37e67b3ceb18df905f69ad62907ac89",
+    "semantic_hash": ""
+  },
+  "approved/\u0420\u043e\u0437\u043e\u0432\u043e\u0435 \u043f\u043b\u0430\u0442\u044c\u0435.png": {
+    "mtime": 1798111078.5770624,
+    "seen": 1798121423.1758113,
+    "ast_hash": "5993cb84e091f3c98310af448682f097",
+    "semantic_hash": ""
+  },
+  "approved/\u0421\u0435\u0440\u0433\u0435\u0439 \u0410\u043f\u043f\u043e\u043b\u043e\u043d\u043e\u0432.png": {
+    "mtime": 1797425098.9267337,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9cf2cf0ec67ac1cc76e04e9d2862026b",
+    "semantic_hash": ""
+  },
+  "approved/\u0421\u043b\u0430\u0432\u0430 \u041a\u041f\u0441\u0441.png": {
+    "mtime": 1797425098.9387321,
+    "seen": 1798121423.1758113,
+    "ast_hash": "031b84e117be1a14cbec4725203e129e",
+    "semantic_hash": ""
+  },
+  "approved/\u0421\u0442\u0430\u0441 \u0411\u0430\u0440\u0435\u0446\u043a\u0438\u0439.png": {
+    "mtime": 1797425098.9537385,
+    "seen": 1798121423.1758113,
+    "ast_hash": "49a18eb12401d786df98776bd847545d",
+    "semantic_hash": ""
+  },
+  "approved/\u0428\u0430\u043c\u0430\u043d.png": {
+    "mtime": 1797425098.9637353,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d4e9b87bd4b16e64c96a58ffad599edd",
+    "semantic_hash": ""
+  },
+  "approved/\u042e\u0440\u0430 \u0425\u043e\u0432\u0430\u043d\u0441\u043a\u0438\u0439.png": {
+    "mtime": 1797425098.9704995,
+    "seen": 1798121423.1758113,
+    "ast_hash": "3aa67ab9bcaed84263c54770ae529688",
+    "semantic_hash": ""
+  },
+  "approved/\u0430\u0442\u043b\u0430\u0441\u043d\u044b\u0435 \u0448\u043e\u0440\u0442\u044b.png": {
+    "mtime": 1797425098.9845035,
+    "seen": 1798121423.1758113,
+    "ast_hash": "e7eeae6d94fa1e3c625e740184375f23",
+    "semantic_hash": ""
+  },
+  "approved/\u0430\u0442\u043b\u0430\u0441\u043d\u044b\u0439 \u0442\u043e\u043f.png": {
+    "mtime": 1797425098.9965057,
+    "seen": 1798121423.1758113,
+    "ast_hash": "eb14d46be97de53383c44340ce7d2712",
+    "semantic_hash": ""
+  },
+  "approved/\u0442\u0443\u0444\u043b\u0438 \u0417\u043e\u043b\u0443\u0448\u043a\u0438.png": {
+    "mtime": 1797425099.0050197,
+    "seen": 1798121423.1758113,
+    "ast_hash": "e4dde9365d8bb3bccb0ba4c77bbb237a",
+    "semantic_hash": ""
+  },
+  "cosmetologist-v9.png": {
+    "mtime": 1797425099.1793015,
+    "seen": 1798121423.1758113,
+    "ast_hash": "fe66e17887032a71559a9c2a93ed48a1",
+    "semantic_hash": ""
+  },
+  "igor-room.png": {
+    "mtime": 1797425099.5053062,
+    "seen": 1798121423.1758113,
+    "ast_hash": "ba6265e3f535c0f7e6f58529fb27f982",
+    "semantic_hash": ""
+  },
+  "igor-serious.png": {
+    "mtime": 1797425099.5158217,
+    "seen": 1798121423.1758113,
+    "ast_hash": "22f5802ddaa72968dd6a26b8a709d3d3",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/01-base.png": {
+    "mtime": 1797425100.1879473,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d25a0d7d38fc27e862c864a4fb6ff164",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/02-slippers.png": {
+    "mtime": 1797425100.1889389,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d1296b879ff87655976fcc265a1f5ec7",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/03-shorts.png": {
+    "mtime": 1797425100.1919472,
+    "seen": 1798121423.1758113,
+    "ast_hash": "5290ec3cf8f36064e9176bc21dbb2143",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/03b-arm.png": {
+    "mtime": 1797425100.1929376,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d01a36f1e29a84b2a62db0e2415b4217",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/04-top.png": {
+    "mtime": 1797425100.194938,
+    "seen": 1798121423.1758113,
+    "ast_hash": "e21146e0b45b6091d11930c39d99e36c",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/05-hands.png": {
+    "mtime": 1797425100.1959474,
+    "seen": 1798121423.1758113,
+    "ast_hash": "50771f7970f11b1e0b08da72448f4388",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/06-locks.png": {
+    "mtime": 1797425100.1969376,
+    "seen": 1798121423.1758113,
+    "ast_hash": "03b41e5417c2cbeac94ef2b45ffcc748",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/07-guide.png": {
+    "mtime": 1797425100.1979375,
+    "seen": 1798121423.1758113,
+    "ast_hash": "172068648f0125232afa35fdaa35d5d5",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/accessories/gold.png": {
+    "mtime": 1798111079.9756877,
+    "seen": 1798121423.1758113,
+    "ast_hash": "efabc44795febbccef6d438db2f34df4",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/accessories/nurse-cap.png": {
+    "mtime": 1798111079.976731,
+    "seen": 1798121423.1758113,
+    "ast_hash": "6632616d0702ae8b3e7603a1c348f978",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/accessories/onyx.png": {
+    "mtime": 1798111079.9772499,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0743dfbfcfb69cd51251fc82a6c95938",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/accessories/pilotka.png": {
+    "mtime": 1798111079.977779,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9ee42d549dfd23c1eb404e2f39aa76e6",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/accessories/stethoscope.png": {
+    "mtime": 1798111079.9788187,
+    "seen": 1798121423.1758113,
+    "ast_hash": "c4fbfc294b7d6462b6223e1e551bd2a2",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/assembled.png": {
+    "mtime": 1797425100.2239473,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0ffcb6e3d783975ad33c91020c7dddf6",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/black-satin/skirt.png": {
+    "mtime": 1798111079.995914,
+    "seen": 1798121423.1758113,
+    "ast_hash": "3501e95390938830309402e6b2aea4a9",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/black-satin/top.png": {
+    "mtime": 1798111079.9979317,
+    "seen": 1798121423.1758113,
+    "ast_hash": "011cf798927c936f23e7397635cd91a5",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/check.png": {
+    "mtime": 1797425100.226935,
+    "seen": 1798121423.1758113,
+    "ast_hash": "dcbf92e7869abff3fc2139ec3b448bd3",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/detail.png": {
+    "mtime": 1797425100.231938,
+    "seen": 1798121423.1758113,
+    "ast_hash": "32f30338a27efc9e7cd9f344005ce3d8",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/dress.png": {
+    "mtime": 1797425100.2409344,
+    "seen": 1798121423.1758113,
+    "ast_hash": "b7e94de5d3a760c246a5adea81eba26f",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/hands.png": {
+    "mtime": 1797425100.2419355,
+    "seen": 1798121423.1758113,
+    "ast_hash": "2a3c81968edbe4abac38b5f1e68f8c46",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/igor.png": {
+    "mtime": 1797425100.2579393,
+    "seen": 1798121423.1758113,
+    "ast_hash": "a74061cba9a2e1a2e8652fb96f07131f",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/preview.png": {
+    "mtime": 1797425100.2609515,
+    "seen": 1798121423.1758113,
+    "ast_hash": "4d51040a5a40d6efb1d9bbe06552c4bc",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/test.png": {
+    "mtime": 1797425100.2639513,
+    "seen": 1798121423.1758113,
+    "ast_hash": "220081f5172b05950799afe81c7f1624",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/verify-detail.png": {
+    "mtime": 1797425100.271457,
+    "seen": 1798121423.1758113,
+    "ast_hash": "a6faa99fdce9cbf6a11ed83119628e3b",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/blue-tulle/verify.png": {
+    "mtime": 1797425100.2820425,
+    "seen": 1798121423.1758113,
+    "ast_hash": "7c46bad304fb59746f47f20e9882819e",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/check.png": {
+    "mtime": 1797425100.2890399,
+    "seen": 1798121423.1758113,
+    "ast_hash": "f64b3a48e1a96c45644f0623fee2ab5d",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/cocoa/joggers.png": {
+    "mtime": 1798111080.0751653,
+    "seen": 1798121423.1758113,
+    "ast_hash": "13f2907a17f58dcff828ebd489c98db8",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/cocoa/sweatshirt.png": {
+    "mtime": 1798111080.0791793,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d2d0a314b93a529f034e1fa08a41e8bf",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/detail.png": {
+    "mtime": 1797425100.2930422,
+    "seen": 1798121423.1758113,
+    "ast_hash": "f3a5dad714e7f85f815653fda1b00a40",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/draft.png": {
+    "mtime": 1797425100.303052,
+    "seen": 1798121423.1758113,
+    "ast_hash": "51337a3c50634d3dd474c5472bd869cc",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/face.png": {
+    "mtime": 1797425100.3050406,
+    "seen": 1798121423.1758113,
+    "ast_hash": "b2a916098351573c7392644590ae2442",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/02-slippers.png": {
+    "mtime": 1797425100.3060417,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d1296b879ff87655976fcc265a1f5ec7",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/03-shorts.png": {
+    "mtime": 1797425100.3080518,
+    "seen": 1798121423.1758113,
+    "ast_hash": "5290ec3cf8f36064e9176bc21dbb2143",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/03b-arm.png": {
+    "mtime": 1797425100.3090425,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d01a36f1e29a84b2a62db0e2415b4217",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/04-top.png": {
+    "mtime": 1797425100.3100417,
+    "seen": 1798121423.1758113,
+    "ast_hash": "e21146e0b45b6091d11930c39d99e36c",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/05-hands.png": {
+    "mtime": 1797425100.311041,
+    "seen": 1798121423.1758113,
+    "ast_hash": "50771f7970f11b1e0b08da72448f4388",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/06-locks.png": {
+    "mtime": 1797425100.313052,
+    "seen": 1798121423.1758113,
+    "ast_hash": "03b41e5417c2cbeac94ef2b45ffcc748",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/07-guide.png": {
+    "mtime": 1797425100.313052,
+    "seen": 1798121423.1758113,
+    "ast_hash": "172068648f0125232afa35fdaa35d5d5",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/base-shoulders.png": {
+    "mtime": 1797425100.3307748,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0782b0b79c9bef3a5c5250c7d6ba6eb3",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/base.png": {
+    "mtime": 1797425100.340774,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0b4f37a012e0f266e9c98bf2354ef1e6",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/body.png": {
+    "mtime": 1797425100.350777,
+    "seen": 1798121423.1758113,
+    "ast_hash": "050b7531b2a438a119765101b516b2be",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/compare.png": {
+    "mtime": 1797425100.3557742,
+    "seen": 1798121423.1758113,
+    "ast_hash": "656a2d940e4b002eec37aba77d9c13ee",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/dressed.png": {
+    "mtime": 1797425100.3677766,
+    "seen": 1798121423.1758113,
+    "ast_hash": "b4ae4a0da44f0910c1581efb65314876",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/full.png": {
+    "mtime": 1797425100.369778,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9cc4df48413fcf113c0f5664fd6447ec",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/hair.png": {
+    "mtime": 1797425100.3707764,
+    "seen": 1798121423.1758113,
+    "ast_hash": "7247cdc44481a89a10dc59376a7d8925",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/head.png": {
+    "mtime": 1797425100.3717785,
+    "seen": 1798121423.1758113,
+    "ast_hash": "63d82137311aedf1e98dd725e903c064",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/original.png": {
+    "mtime": 1797425100.3727746,
+    "seen": 1798121423.1758113,
+    "ast_hash": "ad9b5543d53a56ff7bfbfbdf9c9df3e0",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/reference.png": {
+    "mtime": 1797425100.3737745,
+    "seen": 1798121423.1758113,
+    "ast_hash": "ae3764c59a7aaeaeeec0d1dfdce21d70",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/02-slippers.png": {
+    "mtime": 1797425100.3747756,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d1296b879ff87655976fcc265a1f5ec7",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/03-shorts.png": {
+    "mtime": 1797425100.3777761,
+    "seen": 1798121423.1758113,
+    "ast_hash": "5290ec3cf8f36064e9176bc21dbb2143",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/03b-arm.png": {
+    "mtime": 1797425100.3777761,
+    "seen": 1798121423.1758113,
+    "ast_hash": "097aac96c5ad9a0fedacb0441b1b7c44",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/04-top.png": {
+    "mtime": 1797425100.3797863,
+    "seen": 1798121423.1758113,
+    "ast_hash": "e21146e0b45b6091d11930c39d99e36c",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/05-hands.png": {
+    "mtime": 1797425100.3807745,
+    "seen": 1798121423.1758113,
+    "ast_hash": "50771f7970f11b1e0b08da72448f4388",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/base-detail.png": {
+    "mtime": 1797425100.4247756,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0bd87ed1c51311a04c92ac51dffc4c83",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/base-shoulders.png": {
+    "mtime": 1797425100.4257762,
+    "seen": 1798121423.1758113,
+    "ast_hash": "5317ad715a7092ee6db0634eafda24e9",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/base-smooth.png": {
+    "mtime": 1797425100.4367747,
+    "seen": 1798121423.1758113,
+    "ast_hash": "4508d9c5882610812e85ac2ac29c3a5e",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/base.png": {
+    "mtime": 1797425100.446776,
+    "seen": 1798121423.1758113,
+    "ast_hash": "1d43091bdd0d91f966c99ab512271761",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/body-chin.png": {
+    "mtime": 1797425100.456776,
+    "seen": 1798121423.1758113,
+    "ast_hash": "574c50bca46d6302135848619ff2272a",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/body-shoulders.png": {
+    "mtime": 1797425100.457775,
+    "seen": 1798121423.1758113,
+    "ast_hash": "8683434167ae2618ce5780e137b664ee",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/body-smooth.png": {
+    "mtime": 1797425100.4677749,
+    "seen": 1798121423.1758113,
+    "ast_hash": "e330e400e5bc123e342d3a5d9ec6aa3e",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/body.png": {
+    "mtime": 1797425100.4777768,
+    "seen": 1798121423.1758113,
+    "ast_hash": "cc2861d0453af1602e9d1e84b323ea6d",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/check-body.png": {
+    "mtime": 1797425100.4787745,
+    "seen": 1798121423.1758113,
+    "ast_hash": "78b0b94e7a7291f04218aeb06da6bcfb",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/check-face.png": {
+    "mtime": 1797425100.4837766,
+    "seen": 1798121423.1758113,
+    "ast_hash": "52e80b3d9448a5cc60b161c03ac9d38d",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/check-full.png": {
+    "mtime": 1797425100.4867742,
+    "seen": 1798121423.1758113,
+    "ast_hash": "3a2c42e7ff353153b1b596ff572fa472",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/check-igor.png": {
+    "mtime": 1797425100.4887745,
+    "seen": 1798121423.1758113,
+    "ast_hash": "285c5a04d73f44e224ac2700eee92f37",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/check-neck.png": {
+    "mtime": 1797425100.4897764,
+    "seen": 1798121423.1758113,
+    "ast_hash": "43c919a0d48ff55113aa408c4258b73d",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/chin-preview.png": {
+    "mtime": 1797425100.4937866,
+    "seen": 1798121423.1758113,
+    "ast_hash": "99b14fa019b443a9930a655f0bcfb4e7",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/chin-ref.png": {
+    "mtime": 1797425100.4947777,
+    "seen": 1798121423.1758113,
+    "ast_hash": "16ed5bdc87776b116e8d547d9bdd837a",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/dressed-smooth.png": {
+    "mtime": 1797425100.505777,
+    "seen": 1798121423.1758113,
+    "ast_hash": "e517aeb13fa84e5e50263d26218b8fa1",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/dressed.png": {
+    "mtime": 1797425100.5167744,
+    "seen": 1798121423.1758113,
+    "ast_hash": "b48ab207929443adb146b13dc44116ce",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/final/body.png": {
+    "mtime": 1797425100.5257864,
+    "seen": 1798121423.1758113,
+    "ast_hash": "7a1c5b22221c794a67798e59c9f38b36",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/final/head.png": {
+    "mtime": 1797425100.5277786,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0d2c0ade78d4d18545fdfe42fd41cab5",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/final/igor.png": {
+    "mtime": 1797425100.5367756,
+    "seen": 1798121423.1758113,
+    "ast_hash": "b37dda3ed43cd4d4f4b814bc7a796cc5",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/full.png": {
+    "mtime": 1797425100.5387785,
+    "seen": 1798121423.1758113,
+    "ast_hash": "3d3fdb3ccfc939a83409e206be516e68",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/head-chin-plain.png": {
+    "mtime": 1797425100.539776,
+    "seen": 1798121423.1758113,
+    "ast_hash": "00d53d0561fb17729abf502416296733",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/head-chin.png": {
+    "mtime": 1797425100.540788,
+    "seen": 1798121423.1758113,
+    "ast_hash": "d020d197f13ee7c80296f8d94fa17bc2",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/head-detail.png": {
+    "mtime": 1797425100.5427754,
+    "seen": 1798121423.1758113,
+    "ast_hash": "69909b36d80af878025842ed9b8472a5",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/head-sleek-preview.png": {
+    "mtime": 1797425100.5427754,
+    "seen": 1798121423.1758113,
+    "ast_hash": "13ea610ae4d8e31a954e70dd49a85860",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/head-sleek.png": {
+    "mtime": 1797425100.5447865,
+    "seen": 1798121423.1758113,
+    "ast_hash": "59d6eddf6bde7200d63684a88621f262",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/head.png": {
+    "mtime": 1797425100.5457754,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0e0f5eca405c17cb873dc80e42622483",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/igor-chin.png": {
+    "mtime": 1797425100.5557747,
+    "seen": 1798121423.1758113,
+    "ast_hash": "737e67de729ffc1b12ddfcd232dd8ecb",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/igor-underwear.png": {
+    "mtime": 1797425100.5667758,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9b58118d73864b5f7dadc518a0970b7c",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/ponytail-detail.png": {
+    "mtime": 1797425100.5667758,
+    "seen": 1798121423.1758113,
+    "ast_hash": "b8169ebda7c8d20fd3631a326faa5feb",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/ponytail.png": {
+    "mtime": 1797425100.5677776,
+    "seen": 1798121423.1758113,
+    "ast_hash": "4fee1517f2c02ff5b3086716a95ceec2",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/preview.png": {
+    "mtime": 1797425100.571775,
+    "seen": 1798121423.1758113,
+    "ast_hash": "89dcd2c9f303ba55f07140f4667bf7fd",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/shoulder-check.png": {
+    "mtime": 1797425100.5727742,
+    "seen": 1798121423.1758113,
+    "ast_hash": "964a6f4d82823777f69bcb6c7d547aa3",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/sleek/underwear-preview.png": {
+    "mtime": 1797425100.5747738,
+    "seen": 1798121423.1758113,
+    "ast_hash": "fdf94ab55af4a00977f067f92b804f49",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/fixed-head/zoom.png": {
+    "mtime": 1797425100.5767748,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9656cbdf3f741892fa65e1a6c2395fd7",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/01.png": {
+    "mtime": 1798111080.403342,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0f41aa92c02393bf5300c145184840e8",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/02.png": {
+    "mtime": 1798111080.4053483,
+    "seen": 1798121423.1758113,
+    "ast_hash": "7b804e108fecc25622ef6a494d069a48",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/03.png": {
+    "mtime": 1798111080.4073558,
+    "seen": 1798121423.1758113,
+    "ast_hash": "32a5377940f422e83cb7f16848073a8e",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/04.png": {
+    "mtime": 1798111080.4113898,
+    "seen": 1798121423.1758113,
+    "ast_hash": "c6c2120d38d28f21881a3010f436ef45",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/05.png": {
+    "mtime": 1798111080.413407,
+    "seen": 1798121423.1758113,
+    "ast_hash": "fae91014ac37a1eee55e65ca8277c835",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/06.png": {
+    "mtime": 1798111080.4170706,
+    "seen": 1798121423.1758113,
+    "ast_hash": "85fcf67ef43e15bea81d230813d68a98",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/07.png": {
+    "mtime": 1798111080.4211311,
+    "seen": 1798121423.1758113,
+    "ast_hash": "6ae56cc8b1ade0be8b622a02d15c9d29",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/08.png": {
+    "mtime": 1798111080.4231484,
+    "seen": 1798121423.1758113,
+    "ast_hash": "77fd9b004644a9cffb50c46cc18834b8",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/09.png": {
+    "mtime": 1798111080.427173,
+    "seen": 1798121423.1758113,
+    "ast_hash": "a0051a463532032f6775ed3c42c3bb79",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/10.png": {
+    "mtime": 1798111080.4291792,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9478bca9a7b0f5ae4d7ec0337c8acf39",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/11.png": {
+    "mtime": 1798111080.4311857,
+    "seen": 1798121423.1758113,
+    "ast_hash": "43ce03a000a33fc18a91061ab8e05342",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/12.png": {
+    "mtime": 1798111080.4355476,
+    "seen": 1798121423.1758113,
+    "ast_hash": "355881dc04d002c770d6e94b6f1e30b6",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/13.png": {
+    "mtime": 1798111080.4375536,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0bf34abcf793f44c120b21424397d828",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/14.png": {
+    "mtime": 1798111080.4435856,
+    "seen": 1798121423.1758113,
+    "ast_hash": "058945f74b72f99c5c0ce19ef3406ca5",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/15.png": {
+    "mtime": 1798111080.445603,
+    "seen": 1798121423.1758113,
+    "ast_hash": "6a1903b8d89451fe4253d71452e2f0de",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/16.png": {
+    "mtime": 1798111080.4499536,
+    "seen": 1798121423.1758113,
+    "ast_hash": "877066b0546f1f87bae655350eb4f8ba",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/17.png": {
+    "mtime": 1798111080.453981,
+    "seen": 1798121423.1758113,
+    "ast_hash": "2743518a846beb2f7a252c95a9518aeb",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/18.png": {
+    "mtime": 1798111080.455988,
+    "seen": 1798121423.1758113,
+    "ast_hash": "5674089f0686adcc640b1d64deb28c5f",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/19.png": {
+    "mtime": 1798111080.4600134,
+    "seen": 1798121423.1758113,
+    "ast_hash": "a4810c941842fece902a3add4d9c4d1e",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/hair/20.png": {
+    "mtime": 1798111080.4640381,
+    "seen": 1798121423.1758113,
+    "ast_hash": "7a80fd9327605ed003816991c83c583a",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/icon-check.png": {
+    "mtime": 1797425100.5777774,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9675ba5996d9bdc4a9f5be59632dd1ed",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/icons/dress.png": {
+    "mtime": 1797425100.5885231,
+    "seen": 1798121423.1758113,
+    "ast_hash": "0ab4ae3b9b9eba88f7c591b538fb104c",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/icons/pink-jacquard.png": {
+    "mtime": 1797425100.5955215,
+    "seen": 1798121423.1758113,
+    "ast_hash": "ebf6f0e32d8210385206974724b2711d",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/icons/pink-top-slippers.png": {
+    "mtime": 1797425100.6055326,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9d95b37136dd9d1e5b1833a72183d70e",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/icons/pumps.png": {
+    "mtime": 1797425100.6115327,
+    "seen": 1798121423.1758113,
+    "ast_hash": "57ce1f4e36270a991856cd61b04ec62e",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/icons/shorts.png": {
+    "mtime": 1797425100.6185207,
+    "seen": 1798121423.1758113,
+    "ast_hash": "9e6530ee432a0e689a8031326bc17126",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/icons/slippers.png": {
+    "mtime": 1797425100.6245244,
+    "seen": 1798121423.1758113,
+    "ast_hash": "f7788075ee847fe2acf2b1e7a440fb00",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/icons/top.png": {
+    "mtime": 1797425100.6315205,
+    "seen": 1798121423.1758113,
+    "ast_hash": "81772d0c7713949a189fa626a07fe42c",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/ivory/dress.png": {
+    "mtime": 1798111080.535571,
+    "seen": 1798121423.1758113,
+    "ast_hash": "db64b60ab38fa0327151efc9f8be98b7",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/medical/coat.png": {
+    "mtime": 1798111080.5435977,
+    "seen": 1798121423.1758113,
+    "ast_hash": "93dc3df56f521284be81062360b220e6",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pearl-suit/blazer.png": {
+    "mtime": 1798111080.548618,
+    "seen": 1798121423.1758113,
+    "ast_hash": "25593ce088b53c53ebb88511e6f8d124",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pearl-suit/trousers.png": {
+    "mtime": 1798111080.554384,
+    "seen": 1798121423.1758113,
+    "ast_hash": "2a814948c7315a627ef3d9195a2c5605",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/detail.png": {
+    "mtime": 1797425100.635523,
+    "seen": 1798121423.1758113,
+    "ast_hash": "ef4bac4a77de8021c87f3c9b2f4b9ab2",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/feet.png": {
+    "mtime": 1797425100.636524,
+    "seen": 1798121423.1758113,
+    "ast_hash": "4afc23240101d31db8c0b21c6ab35812",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/fit.png": {
+    "mtime": 1797425100.6472783,
+    "seen": 1798121423.1758113,
+    "ast_hash": "5ca4907ff6a1d89dcd537b52d220700a",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/hair.png": {
+    "mtime": 1797425100.658435,
+    "seen": 1798121423.1758113,
+    "ast_hash": "94e6693a636c1672c1edd06ce60846dd",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/igor.png": {
+    "mtime": 1797425100.670431,
+    "seen": 1798121423.176814,
+    "ast_hash": "6a563e94b313c2a2a3f5ee737c59255f",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/parts.png": {
+    "mtime": 1797425100.6744413,
+    "seen": 1798121423.176814,
+    "ast_hash": "048966358d8adf3df27662adf6ac2137",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/preview.png": {
+    "mtime": 1797425100.6774292,
+    "seen": 1798121423.176814,
+    "ast_hash": "30ff5bd6ca32ab4b952659c6eadecbff",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/shorts.png": {
+    "mtime": 1797425100.6884904,
+    "seen": 1798121423.176814,
+    "ast_hash": "d7509d533b299427d61b79533f309179",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/slippers.png": {
+    "mtime": 1797425100.7004902,
+    "seen": 1798121423.176814,
+    "ast_hash": "4763da745492fe43a14b0428abad04f9",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/top-check.png": {
+    "mtime": 1797425100.7034893,
+    "seen": 1798121423.176814,
+    "ast_hash": "3ae79b81286f2b4c02214666667e2b10",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/top.png": {
+    "mtime": 1797425100.714489,
+    "seen": 1798121423.176814,
+    "ast_hash": "26e97960185c0373dbe53f4abd7dc0f1",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/underarm.png": {
+    "mtime": 1797425100.714489,
+    "seen": 1798121423.176814,
+    "ast_hash": "5c3ace59a75e9f04a08b8dcbc1b42273",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/check.png": {
+    "mtime": 1797425100.7214892,
+    "seen": 1798121423.176814,
+    "ast_hash": "b82ce1f4294ec2a89066d7527cf66a37",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/detail.png": {
+    "mtime": 1797425100.724498,
+    "seen": 1798121423.176814,
+    "ast_hash": "f2bcb970972d7202548bc1c25b65e18a",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/hair.png": {
+    "mtime": 1797425100.7265005,
+    "seen": 1798121423.176814,
+    "ast_hash": "b1dce5b58cbe9a9b957736b93efe9877",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/igor.png": {
+    "mtime": 1797425100.7374895,
+    "seen": 1798121423.176814,
+    "ast_hash": "6152bd2ba2c9dfe8d24123f6765bd4e3",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/parts.png": {
+    "mtime": 1797425100.7424884,
+    "seen": 1798121423.176814,
+    "ast_hash": "f87cc68f21b0a6d91e2e9a3c6bb8330d",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/preview.png": {
+    "mtime": 1797425100.7445004,
+    "seen": 1798121423.176814,
+    "ast_hash": "b60473010fad7279d18ed2a1d51ed79f",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/shorts.png": {
+    "mtime": 1797425100.74749,
+    "seen": 1798121423.176814,
+    "ast_hash": "a092825c1d6b2280cfd2c93ff4c653ec",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/slippers.png": {
+    "mtime": 1797425100.7485006,
+    "seen": 1798121423.176814,
+    "ast_hash": "aafb252c407b0d8b45f389ec644ee6fd",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/top-check.png": {
+    "mtime": 1797425100.750491,
+    "seen": 1798121423.176814,
+    "ast_hash": "e21c6a45e32bc5c8f81b9273bc1012cc",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/pink-pajamas/v2/top.png": {
+    "mtime": 1797425100.7524893,
+    "seen": 1798121423.176814,
+    "ast_hash": "ff2a13e9c4a81eabcc898edc9d3c800c",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/01.png": {
+    "mtime": 1798111080.6836147,
+    "seen": 1798121423.176814,
+    "ast_hash": "0dd4a661b08937a5bbd44b793abb76b1",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/02.png": {
+    "mtime": 1798111080.6836147,
+    "seen": 1798121423.176814,
+    "ast_hash": "97ca690f9810a52bc0ea1b78dac36ce6",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/03.png": {
+    "mtime": 1798111080.6856213,
+    "seen": 1798121423.176814,
+    "ast_hash": "24583e8fa96b43314843953563ecf20a",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/04.png": {
+    "mtime": 1798111080.6876283,
+    "seen": 1798121423.176814,
+    "ast_hash": "9b3ea2ed9ae41d26eee1b105c4a6645b",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/05.png": {
+    "mtime": 1798111080.6876283,
+    "seen": 1798121423.176814,
+    "ast_hash": "17f50ddfd0f0327f76c44c2e0c1eff45",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/06.png": {
+    "mtime": 1798111080.6896353,
+    "seen": 1798121423.176814,
+    "ast_hash": "817278a58afc695a3380b77dd8a30b10",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/07.png": {
+    "mtime": 1798111080.6916442,
+    "seen": 1798121423.176814,
+    "ast_hash": "7b10d0271caa4fd030bfa7b1a721b6a1",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/08.png": {
+    "mtime": 1798111080.6916442,
+    "seen": 1798121423.176814,
+    "ast_hash": "8264ef0a9c0e2e28dcb095b9789b49af",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/09.png": {
+    "mtime": 1798111080.6936498,
+    "seen": 1798121423.176814,
+    "ast_hash": "c6f9586ef69a2fe5b2bbf73767595ab6",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/10.png": {
+    "mtime": 1798111080.6956563,
+    "seen": 1798121423.176814,
+    "ast_hash": "135931cbe312903f2729b8a0b1f215ae",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/11.png": {
+    "mtime": 1798111080.6956563,
+    "seen": 1798121423.176814,
+    "ast_hash": "897d7d449f2a5f9cfcbddfe9e9b7e909",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/12.png": {
+    "mtime": 1798111080.6986823,
+    "seen": 1798121423.176814,
+    "ast_hash": "8485fe78ad792ad7e374c4429e29508e",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/shoes/13.png": {
+    "mtime": 1798111080.700195,
+    "seen": 1798121423.176814,
+    "ast_hash": "d3e5974e35475866da71202489766bae",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/taupe/dress.png": {
+    "mtime": 1798111080.706225,
+    "seen": 1798121423.176814,
+    "ast_hash": "518af94ef90562b0d9540ef44fedfac7",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/taupe/hands.png": {
+    "mtime": 1798111080.7082324,
+    "seen": 1798121423.176814,
+    "ast_hash": "96701d8c2613730d33f19277b7cfd3ca",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/uniform/suit.png": {
+    "mtime": 1798111080.7167678,
+    "seen": 1798121423.176814,
+    "ast_hash": "e6fcae2df6b13aa5d145d48a2dc10e3c",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/white-empire/dress.png": {
+    "mtime": 1798111080.7248254,
+    "seen": 1798121423.176814,
+    "ast_hash": "cd6e544ad94ed370daf1af82f3e1175a",
+    "semantic_hash": ""
+  },
+  "wardrobe-template/white-empire/hands.png": {
+    "mtime": 1798111080.726832,
+    "seen": 1798121423.176814,
+    "ast_hash": "43f477a2059ce0caa0b94ed69adb9587",
+    "semantic_hash": ""
+  },
+  "wardrobe-ui-shoes.png": {
+    "mtime": 1797425100.7714884,
+    "seen": 1798121423.176814,
+    "ast_hash": "d964a771af746c3dcd024022b497277d",
+    "semantic_hash": ""
+  }
+}
