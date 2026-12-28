@@ -11,6 +11,9 @@ var slide: Tween
 var phone_slide: Tween
 var phone_fraction := 0.0
 var portrait_zoom := 1.0
+var makeup_focus := 0.0
+var makeup_tween: Tween
+var portrait_material := ShaderMaterial.new()
 var close_settings := Button.new()
 var debug_toggle: CheckButton
 var saved_profile: Dictionary
@@ -46,6 +49,8 @@ func _ready() -> void:
 		options.move_child(debug_toggle, %NewGame.get_index())
 		debug_toggle.toggled.connect(_debug_characters)
 	$Wardrobe.chosen.connect(_equip)
+	portrait_material.shader = preload("wardrobe/portrait.gdshader")
+	$Wardrobe.makeup_focus.connect(_focus_makeup)
 	_setup_controls()
 
 
@@ -341,11 +346,30 @@ func _place_phone(value: float) -> void:
 	$Chat.position.y = (1.0 - value) * size.y
 
 
+func _focus_makeup(active: bool) -> void:
+	if makeup_tween:
+		makeup_tween.kill()
+	makeup_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	makeup_tween.tween_method(func(value: float):
+		makeup_focus = value
+		_place_igor(portrait_zoom)
+	, makeup_focus, 1.0 if active else 0.0, 0.32)
+
+
 func _place_igor(requested_zoom: float) -> void:
 	portrait_zoom = requested_zoom
 	var zoom := minf(portrait_zoom, 1.0 - progress)
 	%Igor.size = safe.size * Vector2(lerpf(0.42, 0.47, zoom), lerpf(1.0, 1.48, zoom))
 	%Igor.position = safe.position + Vector2(safe.size.x * 0.035 * (1.0 - zoom), 0)
+	var focus := makeup_focus * progress
+	%Igor.material = portrait_material if focus > 0.5 else null
+	if focus > 0.0:
+		# Keep the head centered in the left pane as the full sprite grows.
+		var height := minf(safe.size.y * 4.2, safe.size.x * 2.5)
+		var portrait := Vector2(%Igor.CANVAS.x / %Igor.CANVAS.y, 1.0) * height
+		var origin := safe.position + Vector2(safe.size.x * 0.245 - portrait.x * 0.5, 0)
+		%Igor.size = %Igor.size.lerp(portrait, focus)
+		%Igor.position = %Igor.position.lerp(origin, focus)
 
 
 func _room_transition() -> void:

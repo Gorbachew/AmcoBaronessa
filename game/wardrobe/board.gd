@@ -1,6 +1,7 @@
 extends Panel
 
 signal chosen(id: String)
+signal makeup_focus(active: bool)
 const Catalog := preload("catalog.gd")
 var gifts: Array = []
 var tab := 0
@@ -181,6 +182,8 @@ func _inspect(id: String) -> void:
 
 
 func show_tab(index: int) -> void:
+	if (index == 2) != (tab == 2):
+		makeup_focus.emit(index == 2)
 	if index != tab:
 		for node in [cards, empty, heading]:
 			node.modulate.a = 0.0

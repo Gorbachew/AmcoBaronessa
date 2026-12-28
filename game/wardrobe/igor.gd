@@ -3,7 +3,7 @@ extends Control
 const GarmentFit := preload("garment_fit.gd")
 const Catalog := preload("catalog.gd")
 const CANVAS := Vector2(939, 1675)
-const BASE := preload("01-base.png")
+const BASE := preload("01-base-no-lashes.png")
 const ARM := preload("03b-arm.png")
 const FOREARM := preload("clothing/forearm.png")
 # Source coordinates on the left shoe. Each pair has its own mirror axis.
@@ -35,6 +35,8 @@ const FITS := {
 const HANDS := preload("05-hands.png")
 const LOCKS := preload("06-locks.png")
 const CLEAN_BROWS := preload("beauty/clean.png")
+const BLACK_GOLD := preload("beauty/eyes07.png")
+const GARNET := preload("beauty/eyes14.png")
 var outfit := Catalog.HOME.duplicate()
 
 
@@ -216,6 +218,18 @@ const CUFF_CUTS := {
 
 func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dictionary) -> void:
 	var tint := Color(1, 1, 1, opacity)
+	if texture == GARNET:
+		# Leave out the stray stones beyond the temples without shifting the eyes.
+		var stones := Rect2(81, 110, 143, 65)
+		draw_texture_rect_region(texture, Rect2(offset + stones.position, stones.size), stones, tint)
+		return
+	if texture == BLACK_GOLD:
+		# Fade the lower shadow into the skin just above the embedded gem.
+		for region in [Rect2(0, 0, 184, 360), Rect2(184, 0, 10, 145), Rect2(194, 0, 126, 360)]:
+			draw_texture_rect_region(texture, Rect2(offset + region.position, region.size), region, tint, false, false)
+		var edge := Rect2(184, 145, 10, 1)
+		draw_texture_rect_region(texture, Rect2(offset + edge.position, edge.size), edge, Color(1, 1, 1, opacity * 0.65), false, false)
+		return
 	if item.has("uniform_cuffs") or item.has("blazer_cuffs"):
 		# Follow the cuff at the waist, then draw the free hand over the skirt.
 		var waist := PackedVector2Array([Vector2(190, 704), Vector2(210, 678),
