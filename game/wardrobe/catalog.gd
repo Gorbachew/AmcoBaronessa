@@ -573,6 +573,9 @@ static func _build_items() -> Dictionary:
 				continue
 			var id := "%s%02d" % [slot, i + 1]
 			var path := "res://wardrobe/beauty/" + id
+			# The original tone05 assets still serve as the base for freckles and frost.
+			if id == "tone05":
+				path = "res://wardrobe/beauty/portrait/" + id
 			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [makeup_slot], "tags": [],
 				"category": makeup_slot,
 				"icon": preload("face_tone.gd").frost_card() if id == "tone08" else load(path + "-card.png"),
