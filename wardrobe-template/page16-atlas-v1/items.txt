@@ -1,0 +1,6 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|stage-blouse|Блузка с белым воротником|["top"]|wardrobe-template\page16-atlas-v1\icon-stage-blouse.png|game\wardrobe\clothing\stage-blouse.png|GarmentFit
+2|stage-mint|Мятное платье|["top", "bottom"]|wardrobe-template\page16-atlas-v1\icon-stage-mint.png|game\wardrobe\clothing\stage-mint.png|GarmentFit
+3|stage-net|Зелёная накидка|["top"]|wardrobe-template\page16-atlas-v1\icon-stage-net.png|game\wardrobe\clothing\stage-net.png|GarmentFit
+4|stage-raspberry|Малиновое мини|["top", "bottom"]|wardrobe-template\page16-atlas-v1\icon-stage-raspberry.png|game\wardrobe\clothing\stage-raspberry.png|PNG
+5|stage-bib|Кружевная манишка|["top"]|wardrobe-template\page16-atlas-v1\icon-stage-bib.png|game\wardrobe\clothing\stage-bib.png|PNG

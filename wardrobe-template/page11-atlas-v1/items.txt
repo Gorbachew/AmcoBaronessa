@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|dinner-floral-lace|Кружевной топ|["top"]|game\wardrobe\icons\dinner-floral-lace.png|game\wardrobe\clothing\dinner-floral-lace.png|PNG
+2|dinner-lace-up|Топ на шнуровке|["top"]|game\wardrobe\icons\dinner-lace-up.png|game\wardrobe\clothing\dinner-lace-up.png|PNG
+3|dinner-sky-shirt|Голубая рубашка|["top"]|game\wardrobe\icons\dinner-sky-shirt.png|game\wardrobe\clothing\dinner-sky-shirt.png|GarmentFit
+4|dinner-zip-polo|Поло на молнии|["top"]|game\wardrobe\icons\dinner-zip-polo.png|game\wardrobe\clothing\dinner-zip-polo.png|GarmentFit
+5|milan-baseball-jersey|Бейсбольная футболка|["top"]|game\wardrobe\icons\milan-baseball-jersey.png|game\wardrobe\clothing\milan-baseball-jersey.png|GarmentFit
+6|milan-charcoal-tee|Графитовая футболка|["top"]|game\wardrobe\icons\milan-charcoal-tee.png|game\wardrobe\clothing\milan-charcoal-tee.png|GarmentFit

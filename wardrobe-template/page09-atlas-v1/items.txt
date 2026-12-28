@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|backstage-black-shirt|Чёрная рубашка|["top"]|game\wardrobe\icons\backstage-black-shirt.png|game\wardrobe\clothing\backstage-black-shirt.png|GarmentFit
+2|backstage-pearls|Жемчужный корсет|["top"]|game\wardrobe\icons\backstage-pearls.png|game\wardrobe\clothing\backstage-pearls.png|PNG
+3|backstage-romance|Футболка Bad Trip|["top"]|game\wardrobe\icons\backstage-romance.png|game\wardrobe\clothing\backstage-romance.png|GarmentFit
+4|collection-heart|Майка с сердцем|["top"]|game\wardrobe\icons\collection-heart.png|game\wardrobe\clothing\collection-heart.png|GarmentFit
+5|collection-mermaid|Платье со шлейфом|["top", "bottom"]|game\wardrobe\icons\collection-mermaid.png|game\wardrobe\clothing\collection-mermaid.png|GarmentFit
+6|collection-python|Платье «Питон»|["top", "bottom"]|game\wardrobe\icons\collection-python.png|game\wardrobe\clothing\collection-python.png|PNG

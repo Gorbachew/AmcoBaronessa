@@ -48,8 +48,8 @@ func _edit_fit():
 
 func _fit_visibility():
 	fit_button.visible=_fit_available()
-	fit_button.disabled=not outfit.any(func(id): return Catalog.ITEMS[id].tab==0)
-	fit_button.text="Наденьте одежду" if fit_button.disabled else "Посадка"
+	fit_button.disabled=outfit.is_empty()
+	fit_button.text="Выберите вещь" if fit_button.disabled else "Посадка"
 
 func _ready() -> void:
 	if preload("wardrobe/fit_data.gd").enabled():

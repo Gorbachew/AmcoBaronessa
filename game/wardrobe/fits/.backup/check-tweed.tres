@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+15: Vector2(-9.93307, 2.4832675),
+24: Vector2(-32.247578, 4.490169),
+25: Vector2(-19.61206, -1.2617846),
+34: Vector2(-1.6420606, 7.3892727),
+35: Vector2(-24.770777, 4.9541554),
+44: Vector2(-22.31701, 12.380727)
+},
+"id": "check-tweed",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(16, 246, 811, 1345),
+"scale": Vector2(1, 1),
+"source": "5290f924f9cadd7018dad5bcf50bf41c3bba5de60bc68f7fae7b09d2ed307b77",
+"version": 1
+}

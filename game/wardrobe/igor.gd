@@ -4,6 +4,7 @@ const GarmentFit := preload("garment_fit.gd")
 const Catalog := preload("catalog.gd")
 const CANVAS := Vector2(939, 1675)
 const BASE := preload("01-base.png")
+const SLEEK_BASE := preload("igor-sleek.png")
 const ARM := preload("03b-arm.png")
 const FOREARM := preload("clothing/forearm.png")
 # Source coordinates on the left shoe. Each pair has its own mirror axis.
@@ -12,28 +13,11 @@ const FITS := {
 		"axis": 931, "width": 1.09, "shift": Vector2(-2, 7),
 		"edge": [180,1539, 253,1539, 264,1533, 276,1530, 288,1531, 300,1535,
 			307,1540, 314,1540, 318,1535, 323,1532, 330,1543, 350,1543, 350,1675, 180,1675]
-	},
-	"shoes07": {
-		"axis": 932, "width": 1.13, "shift": Vector2(-5, 10),
-		"edge": [185,1540, 252,1540, 265,1536, 276,1537, 298,1545, 305,1546,
-			311,1543, 316,1536, 319,1524, 321,1526, 330,1541, 350,1541, 350,1675, 185,1675]
-	},
-	"shoes08": {
-		"axis": 933, "width": 1.12, "shift": Vector2(-3, 8),
-		"edge": [180,1578, 244,1578, 233,1605, 232,1614, 239,1620,
-			253,1624, 270,1624, 286,1620, 294,1613, 300,1592, 309,1574,
-			312,1561, 312,1554, 313,1549, 316,1552, 322,1563, 330,1572, 350,1572, 350,1675, 180,1675],
-		"strap": [219,1574, 241,1578, 262,1585, 284,1587, 309,1585,
-			322,1582, 322,1600, 292,1597, 271,1597, 249,1594, 219,1593]
-	},
-	"shoes10": {
-		"axis": 929, "width": 1.12, "shift": Vector2(-5, 13),
-		"edge": [125,1487, 260,1487, 278,1491, 291,1492, 311,1498,
-			319,1498, 325,1489, 328,1493, 335,1502, 414,1502, 414,1675, 125,1675]
 	}
 }
 const HANDS := preload("05-hands.png")
-const LOCKS := preload("06-locks.png")
+const BAG_HANDS := preload("bag-hands.png")
+static var bag_body: ImageTexture
 const CLEAN_BROWS := preload("beauty/clean.png")
 var outfit := Catalog.HOME.duplicate()
 
@@ -42,7 +26,6 @@ var outfit := Catalog.HOME.duplicate()
 const FitData = preload("fit_data.gd")
 var fitted = preload("fit_mesh.gd").new()
 var draft := {}
-var locks_visible := true
 var hands_visible := true
 var masks_visible := true
 var active_arms := [{},{}]
@@ -62,7 +45,7 @@ func arms_for(parts: Dictionary,key: String="arms") -> Array:
 				result[side]=arms[side]
 	return result
 
-var clothing_layers := {}
+var outfit_layers := {}
 var waist_hand := AtlasTexture.new()
 var previous := []
 var blend := 1.0
@@ -118,14 +101,17 @@ const DIRECT_LAYERS := ["velvet-slit", "check-tweed", "olive-sundress",
 func wear(ids: Array) -> void:
 	previous = outfit
 	outfit = Catalog.restore(ids)
-	for key in clothing_layers.keys():
+	for key in outfit_layers.keys():
 		if key not in previous and key not in outfit:
-			clothing_layers.erase(key)
+			outfit_layers.erase(key)
 			fitted.last.erase(key)
 			fitted.last.erase(key+"#")
+			for part in fitted.last.keys():
+				if part.begins_with(key+"@"):
+					fitted.last.erase(part)
 	for id in outfit:
-		if id not in clothing_layers and id in Catalog.CLOTHING:
-			clothing_layers[id] = load(Catalog.ITEMS[id].layer_path)
+		if id not in outfit_layers and Catalog.ITEMS[id].has("layer_path"):
+			outfit_layers[id] = load(Catalog.ITEMS[id].layer_path)
 	if change:
 		change.kill()
 	blend = 1.0
@@ -139,6 +125,62 @@ func wear(ids: Array) -> void:
 	queue_redraw()
 
 
+static func layer_offset(slot: String, texture: Texture2D = null) -> Vector2:
+	if slot == "hair" and texture:
+		return Vector2(floorf((CANVAS.x - texture.get_width()) / 2.0), 0)
+	if slot == "bag":
+		var width := texture.get_width() if texture else 200
+		return Vector2(734 - floorf(width * 0.5), 910)
+	if slot=="clean_brows":
+		return Vector2(380,104)
+	return Vector2(300,0) if slot in Catalog.SHADES else Vector2.ZERO
+
+static var smooth_head: ImageTexture
+
+func _sleek_head() -> Texture2D:
+	if smooth_head != null:
+		return smooth_head
+	var source := SLEEK_BASE.get_image()
+	if source.is_compressed() and source.decompress() != OK:
+		return SLEEK_BASE
+	var skin := source.get_region(Rect2i(0, 0, 939, 320))
+	# Match the cheek tint at the temples and soften the central forehead highlight.
+	for x in range(387, 521):
+		var distance := absf(x - 454.0)
+		var hairline := 42.0 + 0.011 * distance * distance
+		var center := 1.0 - smoothstep(5.0, 42.0, distance)
+		var shift := Color(1, 0, 8, 0).lerp(Color(-3, -6, -2, 0), center) / 255.0
+		for y in range(42, 119):
+			var fade := smoothstep(hairline, hairline + 15.0, y)
+			fade *= 1.0 - smoothstep(98.0, 111.0 + 8.0 * center, y)
+			fade *= 1.0 - smoothstep(52.0, 67.0, distance)
+			skin.set_pixel(x, y, skin.get_pixel(x, y) + shift * fade)
+	# Bridge the horizontal seam between rows 186 and 187 inside the cheek.
+	for x in range(385, 407):
+		var weight := smoothstep(385.0, 388.0, x) * (1.0 - smoothstep(398.0, 406.0, x))
+		var above := skin.get_pixel(x, 181)
+		var below := skin.get_pixel(x, 192)
+		for y in range(182, 192):
+			var original := skin.get_pixel(x, y)
+			var gradient := above.lerp(below, (y - 181) / 11.0)
+			gradient.a = original.a
+			skin.set_pixel(x, y, original.lerp(gradient, weight))
+	smooth_head = ImageTexture.create_from_image(skin)
+	return smooth_head
+
+func _bag_body() -> Texture2D:
+	if bag_body == null:
+		var body := BASE.get_image()
+		if body.is_compressed():
+			body.decompress()
+		body.convert(Image.FORMAT_RGBA8)
+		# The relaxed fingers are also painted on the body. Follow the thigh edge.
+		for y in range(875, 1014):
+			var left := mini(697, roundi(693 - (y - 940) * 0.27))
+			body.fill_rect(Rect2i(left, y, 790 - left, 1), Color.TRANSPARENT)
+		bag_body = ImageTexture.create_from_image(body)
+	return bag_body
+
 func _draw() -> void:
 	var factor := minf(size.x / CANVAS.x, size.y / CANVAS.y)
 	draw_set_transform((size - CANVAS * factor) / 2, 0, Vector2.ONE * factor)
@@ -147,11 +189,18 @@ func _draw() -> void:
 	var old_height: float = old.feet.get("base_height", CANVAS.y)
 	var new_height: float = parts.feet.get("base_height", CANVAS.y)
 	var height := minf(old_height, new_height)
-	var region := Rect2(0, 0, CANVAS.x, height)
-	var floor_y := lerpf(1653.0, 1632.0, clampf(inverse_lerp(1565.0, CANVAS.y, lerpf(old_height, new_height, blend)), 0.0, 1.0))
+	var head := Rect2(0, 0, CANVAS.x, 320)
+	var region := Rect2(0, head.end.y, CANVAS.x, height - head.end.y)
+	const FLOOR_Y := 1653.0
 	for x in [269, 665]:
-		draw_texture_rect(floor_shadow, Rect2(x - 125, floor_y - 32, 250, 64), false)
-	draw_texture_rect_region(BASE, region, region)
+		draw_texture_rect(floor_shadow, Rect2(x - 125, FLOOR_Y - 32, 250, 64), false)
+	# Only hairstyle 21 needs the back hair painted into the original base.
+	draw_texture_rect_region(BASE if "hair21" in outfit else _sleek_head(), head, head)
+	active_arms=arms_for(parts)
+	var grip: bool = hands_visible and not parts.bag.is_empty() and parts.handwear.is_empty() \
+		and parts.hands.layer != waist_hand and active_arms[1].get("hand", 0) != 2
+	var body := _bag_body() if grip else BASE
+	draw_texture_rect_region(body, region, region)
 	# Continue the skin above the bandeau down to the garment neckline.
 	# Keep the original underwear when the top slot is empty.
 	var old_top: String = old.top.get("garment_id", "")
@@ -164,25 +213,21 @@ func _draw() -> void:
 		var legs := Rect2(0, height, CANVAS.x, absf(new_height - old_height))
 		var opacity := blend if new_height > old_height else 1.0 - blend
 		draw_texture_rect_region(BASE, legs, legs, Color(1, 1, 1, opacity))
-	active_arms=arms_for(parts)
-	for slot in ["clean_brows"] + Catalog.SHADES.keys() + ["feet", "bottom", "arm", "top", "outerwear", "bag", "forearm", "wrist", "gloves", "hands", "jewelry"]:
-		var offset := Vector2(634, 922) if slot == "bag" else Vector2.ZERO
-		if slot == "clean_brows":
-			offset = Vector2(380, 104)
-		elif slot in Catalog.SHADES:
-			offset = Vector2(300, 0)
+	for slot in ["clean_brows"] + Catalog.SHADES.keys() + ["feet", "bottom", "arm", "top", "outerwear", "belt", "bag", "forearm", "wrist", "gloves", "hands",
+			"handwear", "bracelet", "ring", "jewelry", "hair", "earrings", "eyewear", "headwear", "clips"]:
+		var offset := layer_offset(slot)
 		if slot in ["arm","wrist","forearm"] and not masks_visible:
 			continue
 		if slot=="wrist":
 			for side in 2:
 				var mask: Dictionary = active_arms[side]
 				if overrides_arm(side) and mask.arm!=2:
-					_draw_fitted_arm(mask,side)
+					_draw_fitted_arm(mask,side,Color.WHITE,body)
 		if slot=="hands":
 			if not hands_visible:
 				continue
 			var wrists := arms_for(parts,"wrists")
-			if wrists!=[{},{}] or active_arms[0].get("hand",0) or active_arms[1].get("hand",0):
+			if grip or wrists!=[{},{}] or active_arms[0].get("hand",0) or active_arms[1].get("hand",0):
 				var color := Color.WHITE if parts.gloves.is_empty() else Color("332942")
 				for side in 2:
 					var mode: int = active_arms[side].get("hand",0)
@@ -190,6 +235,8 @@ func _draw() -> void:
 						continue
 					if not wrists[side].is_empty():
 						var source: Texture2D = HANDS if mode==1 else parts.hands.layer
+						if grip and side == 1:
+							source = BAG_HANDS
 						if source==waist_hand:
 							if side==1:
 								continue
@@ -201,6 +248,8 @@ func _draw() -> void:
 						continue
 					var hand_rect := Rect2(side*470,0,470-side,1675)
 					var layer: Texture2D = HANDS if mode==1 else parts.hands.layer
+					if grip and side == 1:
+						layer = BAG_HANDS
 					if layer.get_width()>side*470:
 						draw_texture_rect_region(layer,hand_rect,hand_rect,color)
 				continue
@@ -211,32 +260,85 @@ func _draw() -> void:
 		var before: Texture2D = old[slot].get("layer")
 		var after: Texture2D = parts[slot].get("layer")
 		if before and before != after:
-			_draw_layer(before, offset, 1.0 - blend, old[slot])
+			_draw_layer(before, layer_offset(slot, before), 1.0 - blend, old[slot])
 		if after:
-			_draw_layer(after, offset, 1.0 if before == after else blend, parts[slot])
-	if locks_visible:
-		draw_texture(LOCKS, Vector2.ZERO)
+			_draw_layer(after, layer_offset(slot, after), 1.0 if before == after else blend, parts[slot])
 
 func overrides_arm(side: int) -> bool:
 	var a: Dictionary = active_arms[side]
 	return a.get("mode",0)!=0 or a.get("arm",0)!=0
 
 
+static var bronze_skin: ImageTexture
+static var rounded_skin: ImageTexture
+
+
+func _rounded_skin() -> ImageTexture:
+	if rounded_skin != null:
+		return rounded_skin
+	var skin := BASE.get_image()
+	var patch := Image.create_empty(390, 149, false, Image.FORMAT_RGBA8)
+	for x in range(273, 663):
+		# Two arcs meet at the existing crease, offset by the torso turn.
+		var radius := 108.0 if x < 490 else 86.0
+		var u := absf(x - 490.0) / radius - 1.0
+		var arc := sqrt(maxf(0.0, 1.0 - u * u))
+		var edge := lerpf(461.0 if u < 0.0 else 420.0, 513.0, arc)
+		for y in range(367, 516):
+			var depth := edge - y
+			if depth <= 0.0:
+				break
+			var source_y := remap(y, 367, edge, 367, 400)
+			var row := floori(source_y)
+			var color := skin.get_pixel(x, row).lerp(skin.get_pixel(x, row + 1), source_y - row)
+			var shade := 1.0 - smoothstep(0.0, 44.0, depth)
+			color = color.lerp(Color("793726"), 0.36 * shade)
+			color.a *= smoothstep(0.0, 4.0, depth) * smoothstep(0, 9, mini(x - 273, 662 - x))
+			patch.set_pixel(x - 273, y - 367, color)
+	rounded_skin = ImageTexture.create_from_image(patch)
+	return rounded_skin
+
+
+func _draw_bronze_skin(tint: Color) -> void:
+	# Blend into the abdomen along the curved lower edges of the bust.
+	if bronze_skin == null:
+		var skin := BASE.get_image()
+		var patch := Image.create_empty(160, 140, false, Image.FORMAT_RGBA8)
+		for x in range(410, 570):
+			var distance := absf(x - 490.0)
+			var edge := 451.0 + sqrt(distance * (144.0 - distance))
+			for y in range(375, 515):
+				var depth := y - edge
+				var source_y := remap(y, 367, 506, 367, 400)
+				var row := floori(source_y)
+				var chest := skin.get_pixel(x, row).lerp(skin.get_pixel(x, row + 1), source_y - row)
+				var belly := skin.get_pixel(x, 578)
+				var color := chest.lerp(belly, smoothstep(-5.0, 4.0, depth))
+				var shade := smoothstep(-35.0, 0.0, depth) * (1.0 - smoothstep(0.0, 24.0, depth))
+				color = color.lerp(Color("793726"), 0.39 * shade)
+				color.a = smoothstep(402, 438, y) * (1.0 - smoothstep(65, 80, distance))
+				patch.set_pixel(x - 410, y - 375, color)
+		bronze_skin = ImageTexture.create_from_image(patch)
+	draw_texture(bronze_skin, Vector2(410, 375), tint)
+
+
 func _draw_under_top(id: String, opacity: float) -> void:
 	if id in ["", "stage-bib", "stage-net"] or opacity <= 0.0:
 		return
 	var tint := Color(1, 1, 1, opacity)
-	var seam := 445.0 if id == "black-satin-top" else 515.0
+	var rounded := id not in ["black-satin-top", "sand-beach", "backstage-bikini-top"]
+	var seam := 449.0 if rounded else 445.0
 	if id == "sand-beach":
 		seam = 465.0
 	elif id == "backstage-bikini-top":
 		seam = 506.0
-	var chest := PackedVector2Array([Vector2(273, 367), Vector2(662, 367),
-			Vector2(662, 440), Vector2(632, seam), Vector2(291, seam), Vector2(273, 440)])
 	var uv := PackedVector2Array()
-	for p in chest:
-		uv.append(Vector2(p.x, remap(p.y, 367, seam, 367, 400)) / CANVAS)
-	draw_colored_polygon(chest, tint, uv, BASE)
+	if not rounded:
+		var chest := PackedVector2Array([Vector2(273, 367), Vector2(662, 367),
+				Vector2(662, 440), Vector2(632, seam), Vector2(291, seam), Vector2(273, 440)])
+		for p in chest:
+			uv.append(Vector2(p.x, remap(p.y, 367, seam, 367, 400)) / CANVAS)
+		draw_colored_polygon(chest, tint, uv, BASE)
 	if id in ["backstage-bikini-top", "sand-beach", "sand-bows", "milan-cocoa-crop",
 			"milan-rhinestone-top", "milan-eagle-tee", "cross-sleeves", "collection-red-tee"]:
 		# Sample the abdomen below the band, keeping its sides inside the torso.
@@ -253,6 +355,10 @@ func _draw_under_top(id: String, opacity: float) -> void:
 			draw_colored_polygon(waist, tint, uv, BASE)
 		else:
 			draw_colored_polygon(waist, tint, uv, BASE)
+		if id == "backstage-bikini-top":
+			_draw_bronze_skin(tint)
+	if rounded:
+		draw_texture(_rounded_skin(), Vector2(273, 367), tint)
 
 
 # Fade only skin near the editable seam. Keep the existing edge treatment
@@ -390,8 +496,73 @@ const CUFF_CUTS := {
 }
 
 
+static var bronze_hips: ImageTexture
+
+
+func _draw_bronze_hips(offset: Vector2, tint: Color) -> void:
+	# Continue the thigh shading up to the ties, following the original silhouette.
+	if bronze_hips == null:
+		var skin := BASE.get_image()
+		var patch := Image.create_empty(500, 100, false, Image.FORMAT_RGBA8)
+		patch.fill(Color.TRANSPARENT)
+		for y in range(715, 815):
+			var edge := 205
+			while edge < 250 and skin.get_pixel(edge, y).a < 0.5:
+				edge += 1
+			var weight := smoothstep(715, 728, y) * (1.0 - smoothstep(787, 815, y))
+			for x in range(edge, 316):
+				var sample_x := 207.0 + x - edge + skin.get_pixel(edge, y).a - 0.75
+				var column := floori(sample_x)
+				var color := skin.get_pixel(column, 823).lerp(skin.get_pixel(column + 1, 823), sample_x - column)
+				color.a = skin.get_pixel(x, y).a * weight * (1.0 - smoothstep(297, 316, x))
+				patch.set_pixel(x - 205, y - 715, color)
+			for x in range(651, 694):
+				var color := skin.get_pixel(x, 786)
+				color.a = weight * smoothstep(730, 741, y) * (1.0 - smoothstep(763, 776, y))
+				patch.set_pixel(x - 205, y - 715, color)
+		bronze_hips = ImageTexture.create_from_image(patch)
+	draw_texture(bronze_hips, offset + Vector2(205, 715), tint)
+
+
+static var brow_masks := {}
+
+func _brow_patch(source: Texture2D) -> Texture2D:
+	if brow_masks.has(source):
+		return brow_masks[source]
+	var pixels := source.get_image()
+	if pixels.is_compressed() and pixels.decompress() != OK:
+		return source
+	pixels.convert(Image.FORMAT_RGBA8)
+	# Trace each brow separately in canvas coordinates, away from the hairline.
+	var offset := Vector2i(380, 104) if source == CLEAN_BROWS else Vector2i(300, 0)
+	var bounds := pixels.get_used_rect()
+	for y in range(bounds.position.y, bounds.end.y):
+		for x in range(bounds.position.x, bounds.end.x):
+			var px := x + offset.x
+			var left := px < 452
+			var u := (px - 414.0) / 26.0 if left else (px - 490.0) / 26.0
+			var arch := 121.0 + 6.0 * u * u if left else 117.0 + 7.0 * u * u - 3.0 * u
+			var dy := absf(y + offset.y - arch)
+			var color := pixels.get_pixel(x, y)
+			var coverage := (1.0 - smoothstep(0.83, 1.09, absf(u))) * (1.0 - smoothstep(5.0, 10.0, dy))
+			if source == CLEAN_BROWS:
+				# Cover the low inner tips without widening the selectable brows.
+				var tip := Vector2(429, 129) if left else Vector2(465, 126)
+				var delta := (Vector2(px, y + offset.y) - tip) / Vector2(14, 7)
+				coverage = maxf(coverage, 1.0 - smoothstep(0.63, 1.0, delta.length()))
+			color.a *= coverage
+			color.a *= smoothstep(0.0, 4.0, mini(y - bounds.position.y, bounds.end.y - 1 - y))
+			pixels.set_pixel(x, y, color)
+	brow_masks[source] = ImageTexture.create_from_image(pixels)
+	return brow_masks[source]
+
 func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dictionary) -> void:
 	var tint := Color(1, 1, 1, opacity)
+	if texture == CLEAN_BROWS or item.get("fit_id", "") == "brows01":
+		draw_texture(_brow_patch(texture), offset, tint)
+		return
+	if item.get("garment_id", "") == "backstage-bikini-bottom":
+		_draw_bronze_hips(offset, tint)
 	if item.has("uniform_cuffs") or item.has("blazer_cuffs"):
 		# Follow the cuff at the waist, then draw the free hand over the skirt.
 		var waist := PackedVector2Array([Vector2(190, 704), Vector2(210, 678),
@@ -422,22 +593,24 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 	if item.has("waist_only"):
 		draw_texture_rect_region(texture, waist_hand.region, waist_hand.region, tint)
 		return
-	if item.has("fit_id"):
+	if item.has("fit_id") and not item.has("fit"):
 		var id: String = item.fit_id
 		var d := settings(id)
 		if not d.is_empty() and (d.has("cuts") or not d.delta.is_empty() or FitData.transform(d)!=Transform2D.IDENTITY):
 			var base: ArrayMesh = null if id in DIRECT_LAYERS else GarmentFit.original(id,texture,not d.delta.is_empty())
-			if fitted.draw(self,id,texture,tint,d,base):
+			if fitted.draw(self,id,texture,tint,d,base,false,offset):
 				if id=="silver-disco":
 					fitted.draw(self,id,GarmentFit.SILVER_CARD,tint,d,GarmentFit.silver_panel,true)
 				return
-	if texture==FOREARM or texture==ARM:
-		if overrides_arm(0) or overrides_arm(1):
-			for side in 2:
-				if not overrides_arm(side):
-					var r := Rect2(side*470,0,470-side,1675)
-					draw_texture_rect_region(texture,r,r,tint)
-			return
+	if texture == ARM or (texture == FOREARM and (overrides_arm(0) or overrides_arm(1))):
+		for side in 2:
+			if overrides_arm(side):
+				continue
+			# The upper left of ARM contains a detached lock of hair over the armpit.
+			var start_y := 490 if texture == ARM and side == 0 else 0
+			var r := Rect2(side * 470, start_y, 470 - side, CANVAS.y - start_y)
+			draw_texture_rect_region(texture, r, r, tint)
+		return
 	if item.get("garment_id", "") in DIRECT_LAYERS:
 		draw_texture(texture, Vector2.ZERO, tint)
 		return
@@ -476,13 +649,11 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 				Vector2(208, 677), Vector2(164, 640), Vector2(127, 603)])
 		_draw_arm_cut(texture, elbow, tint)
 		return
-	if item.has("footwear"):
-		Catalog.Footwear.draw(self, item.footwear, texture, BASE, tint)
-		return
 	var fit: Dictionary = item.get("fit", {})
 	if fit.is_empty():
 		draw_texture(texture, offset, tint)
 		return
+	var render := _shoe_renderer(item.fit_id)
 	for side in 2:
 		if fit.has("strap"):
 			# Continue the instep below the base crop, keeping toes under the vamp.
@@ -497,40 +668,65 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 				var sample_x := clampf(pos.x, 233, 706)
 				uv.append(Vector2(sample_x, minf(pos.y, 1600)) / CANVAS)
 			draw_colored_polygon(skin, tint, uv, BASE)
-		_draw_shoe_piece(texture, tint, fit, side, fit.edge)
+		_draw_shoe_piece(texture, tint, fit, side, fit.edge, render)
 		if fit.has("strap"):
-			_draw_shoe_piece(texture, tint, fit, side, fit.strap)
+			_draw_shoe_piece(texture, tint, fit, side, fit.strap, render)
 
 
-func _draw_shoe_piece(texture: Texture2D, tint: Color, fit: Dictionary, side: int, edge: Array) -> void:
+func _draw_shoe_piece(texture: Texture2D, tint: Color, fit: Dictionary, side: int, edge: Array, render: Callable) -> void:
 	var points := PackedVector2Array()
 	var uv := PackedVector2Array()
 	for i in range(0, edge.size(), 2):
 		var source := Vector2(edge[i], edge[i + 1])
 		var pos := source
 		pos.x = 281.0 + (source.x - 281.0) * fit.width
+		# Keep the Oxford collar anchored and bring the toe under the foot.
+		pos.x += 16.0 * clampf(inverse_lerp(1540, 1665, source.y), 0.0, 1.0)
 		if side == 1:
 			source.x = fit.axis - source.x
 			pos.x = fit.axis - pos.x
 		pos.x += fit.shift[side]
 		points.append(pos)
 		uv.append(source / CANVAS)
-	draw_colored_polygon(points, tint, uv, texture)
+	if render.is_valid():
+		render.call(points,uv,texture,tint)
+	else:
+		draw_colored_polygon(points, tint, uv, texture)
+
+
+func _shoe_renderer(id: String) -> Callable:
+	var d := settings(id)
+	if d.is_empty() or (not d.has("cuts") and d.delta.is_empty() and FitData.transform(d)==Transform2D.IDENTITY):
+		return Callable()
+	# Keep the skin between the back and front pieces in body coordinates.
+	var counter := [0]
+	return func(points,uv,texture,tint):
+		var key := id+"@"+str(counter[0])
+		counter[0]+=1
+		fitted.draw_piece(self,key,texture,tint,d,points,uv)
 
 
 func _parts(ids: Array) -> Dictionary:
-	var parts := {"feet": {}, "top": {}, "bottom": {}, "bag": {}, "jewelry": {}, "arm": {}, "outerwear": {}, "gloves": {}}
+	var parts := {"hair": {}, "feet": {}, "top": {}, "bottom": {}, "bag": {}, "jewelry": {}, "arm": {}, "outerwear": {}, "gloves": {}}
+	for slot in Catalog.ACCESSORY_SLOTS:
+		parts[slot] = {}
+	parts.handwear = {}
 	for id in ids:
 		var item: Dictionary = Catalog.ITEMS[id]
-		if id in clothing_layers:
+		if id in outfit_layers:
 			item = item.duplicate()
-			item.layer = clothing_layers[id]
-			item.garment_id = id
-		if item.tab==0:
+			item.layer = outfit_layers[id]
+			if id in Catalog.CLOTHING:
+				item.garment_id = id
+		else:
 			item=item.duplicate()
-			item.fit_id=id
+		item.fit_id=id
 		for slot in item.slots:
-			parts[slot] = item
+			# Full painted hands go over the skin. Legacy long gloves tint HANDS.
+			if slot == "gloves" and item.tab == 4:
+				parts.handwear = item
+			else:
+				parts[slot] = item
 		if FITS.has(id):
 			parts.feet = item.duplicate()
 			parts.feet.fit = FITS[id]

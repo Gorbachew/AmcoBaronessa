@@ -1,0 +1,14 @@
+for j in range(3):
+ out=Image.new('RGBA',grid.size,'#322c41' if j==0 else '#e4dfef')
+ for i,im in enumerate(ims):
+  p=Image.alpha_composite(base,im)
+  for n in ['05-hands','06-locks'][:j]:p.alpha_composite(Image.open(w/(n+'.png')))
+  out.alpha_composite(p,xy(i))
+ out.save(d/f'stage{j}.png')
+def details(out,name):
+ z=Image.new('RGB',(2310,1480))
+ for i in range(6):
+  x,y=xy(i);z.paste(out.crop((x+44,y+225,x+814,y+965)),(770*(i%3),740*(i//3)))
+ z.resize((1155,740)).save(d/name)
+details(Image.open(d/'stage1.png'),'check.png')
+

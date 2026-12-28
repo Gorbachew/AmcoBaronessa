@@ -98,9 +98,8 @@ func _ready():
 	info.add_child(title)
 	title.add_theme_font_size_override("font_size",17)
 	for id in outfit:
-		if Catalog.ITEMS[id].tab==0:
-			ids.append(id)
-			picker.add_item(Catalog.ITEMS[id].title)
+		ids.append(id)
+		picker.add_item(Catalog.ITEMS[id].title)
 	picker.item_selected.connect(func(i):
 		picker.select(ids.find(current.id))
 		guard(load_item.bind(ids[i])))
@@ -187,6 +186,20 @@ func load_item(id: String):
 		icon.texture=crop
 	var tex: Texture2D=load(item.layer_path) if item.has("layer_path") else item.layer
 	defaults=Data.blank(id,tex)
+	tab_buttons[1].disabled=item.tab!=0
+	if tab==1 and item.tab!=0:
+		tab=0
+	pivot_pick=false
+	if item.tab!=0:
+		var bounds := Rect2(tex.get_image().get_used_rect())
+		if not bounds.has_area():
+			bounds=Rect2(Vector2.ZERO,tex.get_size())
+		bounds.position+=Igor.layer_offset(item.slots[0], tex)
+		if id in Igor.FITS:
+			var start := minf(1400,item.get("base_height",1400))-80
+			bounds=Rect2(100,start,739,1675-start)
+		defaults.rect=bounds.grow(14).intersection(Rect2(Vector2.ZERO,Igor.CANVAS))
+		defaults.pivot=defaults.rect.get_center()
 	saved=Data.lookup(id)
 	if saved.is_empty():
 		saved=defaults.duplicate(true)
@@ -195,7 +208,7 @@ func load_item(id: String):
 	future.clear()
 	selected.clear()
 	point=-1
-	status.text="Колесо — масштаб   •   Средняя кнопка — панорама"
+	status.text="Колесо — вид   •   Ctrl + колесо — размер вещи   •   Средняя кнопка — панорама"
 	var path := Data.DIR+id+".tres"
 	if FileAccess.file_exists(path) and Data.read(path,id).is_empty():
 		status.text="Файл повреждён. Используется копия или исходный вид."
@@ -219,7 +232,9 @@ func refresh():
 	overlay.queue_redraw()
 	var slots := PackedStringArray()
 	for slot in Catalog.ITEMS[current.id].slots:
-		slots.append({"top":"верх","bottom":"низ","outerwear":"жакет","gloves":"перчатки"}.get(slot,slot))
+		slots.append({"top":"верх","bottom":"низ","outerwear":"жакет","gloves":"перчатки",
+			"hair":"причёска","bag":"сумочка","jewelry":"украшение","feet":"обувь",
+			"tone":"тон","brows":"брови","eyes":"тени","eyeliner":"подводка","lips":"губы","special":"особый макияж"}.get(slot,slot))
 	title.text=current.id+"   /   "+", ".join(slots)+("   • Изменено" if current!=saved else "")
 	if current.source!=defaults.source:
 		status.text="Рисунок заменён. Сохраните привязку или сбросьте посадку."
@@ -255,7 +270,7 @@ func prompt(message,yes,no=Callable()):
 func save(action=Callable(),confirmed:=false):
 	get_viewport().gui_release_focus()
 	if current.source!=defaults.source and not confirmed:
-		prompt("Рисунок заменён. Привязать посадку к новому PNG?",save.bind(action,true))
+		prompt("Рисунок заменён. Привязать посадку к новому рисунку?",save.bind(action,true))
 		return
 	if not legal_mesh():
 		status.text="Сетка пересекается. Измените точки или сбросьте сетку."
@@ -488,9 +503,9 @@ func pins(mode):
 func legal_mesh() -> bool:
 	if not Data.valid_grid(current):
 		return false
-	if current.id in Igor.DIRECT_LAYERS or current.id not in model.clothing_layers:
+	if current.id in Igor.DIRECT_LAYERS or current.id not in model.outfit_layers:
 		return true
-	var base := Igor.GarmentFit.original(current.id,model.clothing_layers[current.id],true)
+	var base := Igor.GarmentFit.original(current.id,model.outfit_layers[current.id],true)
 	return not base or model.fitted.prepare(current.id,current,base)!=null
 
 func denser():
@@ -731,6 +746,13 @@ func _mouse(e):
 		pan_start=origin
 		drag="pan"
 	elif e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+		if e.ctrl_pressed and tab==0:
+			var old := current.duplicate(true)
+			var factor := 1.05 if e.button_index==MOUSE_BUTTON_WHEEL_UP else 1.0/1.05
+			var dims: Vector2=current.scale
+			current.scale=dims*clampf(factor,0.05/minf(dims.x,dims.y),5.0/maxf(dims.x,dims.y))
+			commit(old)
+			return
 		var next := clampf(zoom*(1.15 if e.button_index==MOUSE_BUTTON_WHEEL_UP else 1/1.15),0.15,10)
 		origin=start-(start-origin)*next/zoom
 		zoom=next

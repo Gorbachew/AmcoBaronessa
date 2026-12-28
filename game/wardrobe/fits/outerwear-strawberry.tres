@@ -1,0 +1,54 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836),
+"hand": 0,
+"line": PackedVector2Array(699.286, 810.6331, 714.4497, 806.57196, 737.8658, 801.5846, 761.142, 805.4694),
+"mode": 5,
+"offset": Vector2(12.674522, 8.919108),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(369.03867, 223.7316, 491.3396, 233.04385, 493.20206, 301.95456, 369.03867, 298.22964), PackedVector2Array(781.97205, 422.09088, 895.2742, 422.09088, 895.2742, 535.393, 781.97205, 535.393)],
+"delta": {
+39: Vector2(-11.174704, 5.587352),
+47: Vector2(-17.037794, 10.293668),
+48: Vector2(-44.36926, 2.8396325),
+55: Vector2(-39.399902, 3.9044945),
+56: Vector2(-60.697144, 50.048523),
+57: Vector2(-45.43412, -4.2594466),
+58: Vector2(-8.691436, 0),
+64: Vector2(-36.56027, 14.908071),
+65: Vector2(-43.65935, 46.853935),
+66: Vector2(-37.62513, 32.30082),
+73: Vector2(-16.327887, 11.713484),
+74: Vector2(-34.075592, 31.945864),
+75: Vector2(-41.17467, 28.396324),
+83: Vector2(-11.358531, 29.816141),
+84: Vector2(-40.819717, 29.461187)
+},
+"id": "outerwear-strawberry",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(30, -19),
+"rect": Rect2(14, 228, 816, 645),
+"scale": Vector2(1, 1),
+"source": "63a51a23a234f29727761518cfd7b11378d5fe33ce1840ce261c9b6196f230b2",
+"version": 1,
+"wrists": [{
+"after": PackedVector2Array(400, 555, 400, 733, 172, 733),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(216.10266, 684.5766, 222.87027, 654.8054, 250.87027, 628.7748, 295, 597),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}, {}]
+}

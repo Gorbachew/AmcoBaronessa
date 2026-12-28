@@ -13,7 +13,7 @@ static func displacement(d: Dictionary,p: Vector2) -> Vector2:
 	var b: Vector2 = d.delta.get(k+w,Vector2.ZERO)
 	return a.lerp(d.delta.get(k+1,Vector2.ZERO),cell.x-i).lerp(b.lerp(d.delta.get(k+w+1,Vector2.ZERO),cell.x-i),cell.y-j)
 
-static func build(d: Dictionary,base: ArrayMesh) -> ArrayMesh:
+static func build(d: Dictionary,base: ArrayMesh,offset:=Vector2.ZERO,extent:=Data.CENTER*2) -> ArrayMesh:
 	if base and d.delta.is_empty():
 		return base
 	var arrays := []
@@ -38,7 +38,7 @@ static func build(d: Dictionary,base: ArrayMesh) -> ArrayMesh:
 		for i in w*int(d.cols*1.5+1):
 			var p := Data.vertex(d,i)
 			points.append(p)
-			uv.append((p-d.delta.get(i,Vector2.ZERO))/d.canvas)
+			uv.append((p-d.delta.get(i,Vector2.ZERO)-offset)/extent)
 			if i>=w and i%w:
 				idx.append_array(PackedInt32Array([i-w-1,i-w,i,i-w-1,i,i-1]))
 		arrays[Mesh.ARRAY_TEX_UV]=uv
@@ -138,10 +138,14 @@ static func cut_mesh(mesh: ArrayMesh,cuts: Array) -> ArrayMesh:
 
 var last := {}
 
-func prepare(key: String,d: Dictionary,base: ArrayMesh) -> ArrayMesh:
+func prepare(key: String,d: Dictionary,base: ArrayMesh,offset:=Vector2.ZERO,extent:=Data.CENTER*2,piece:=Callable()) -> ArrayMesh:
 	var entry: Dictionary = last.get(key,{})
 	if entry.get("cuts")!=d.get("cuts",[]) or entry.get("delta")!=d.delta or entry.get("cols")!=d.cols or entry.get("rect")!=d.rect:
-		var mesh := build(d,base)
+		if piece.is_valid():
+			base=piece.call()
+			if not base:
+				return null
+		var mesh := build(d,base,offset,extent)
 		if not mesh:
 			return null
 		var cuts: Array=d.get("cuts",[])
@@ -151,10 +155,49 @@ func prepare(key: String,d: Dictionary,base: ArrayMesh) -> ArrayMesh:
 		last[key]=entry
 	return entry.mesh
 
-func draw(node: CanvasItem,id: String,tex: Texture2D,tint: Color,d: Dictionary,base: ArrayMesh,extra:=false) -> bool:
-	var mesh := prepare(id+("#" if extra else ""),d,base)
+func draw(node: CanvasItem,id: String,tex: Texture2D,tint: Color,d: Dictionary,base: ArrayMesh,extra:=false,offset:=Vector2.ZERO) -> bool:
+	var mesh := prepare(id+("#" if extra else ""),d,base,offset,tex.get_size())
 	if not mesh:
 		return false
 	if mesh.get_surface_count():
 		node.draw_mesh(mesh,tex,Data.transform(d),tint)
 	return true
+
+# Preserve each shoe polygon's mirrored UVs. Sample interior points for grid edits.
+static func piece_mesh(points: PackedVector2Array,uv: PackedVector2Array,dense: bool) -> ArrayMesh:
+	var indices := Geometry2D.triangulate_polygon(points)
+	if indices.is_empty():
+		return null
+	if dense:
+		points=points.duplicate()
+		uv=uv.duplicate()
+		for level in 4:
+			var next := PackedInt32Array()
+			for i in range(0,indices.size(),3):
+				var a := indices[i]
+				var b := indices[i+1]
+				var c := indices[i+2]
+				var m := points.size()
+				for j in 3:
+					var u := indices[i+j]
+					var v := indices[i+(j+1)%3]
+					points.append((points[u]+points[v])*0.5)
+					uv.append((uv[u]+uv[v])*0.5)
+				next.append_array(PackedInt32Array([a,m,m+2,m,b,m+1,m+2,m+1,c,m,m+1,m+2]))
+			indices=next
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX]=points
+	arrays[Mesh.ARRAY_TEX_UV]=uv
+	arrays[Mesh.ARRAY_INDEX]=indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+func draw_piece(node: CanvasItem,key: String,tex: Texture2D,tint: Color,d: Dictionary,points: PackedVector2Array,uv: PackedVector2Array):
+	var factory := func(): return piece_mesh(points,uv,not d.delta.is_empty())
+	var mesh := prepare(key,d,null,Vector2.ZERO,tex.get_size(),factory)
+	if not mesh:
+		node.draw_colored_polygon(points,tint,uv,tex)
+	elif mesh.get_surface_count():
+		node.draw_mesh(mesh,tex,Data.transform(d),tint)

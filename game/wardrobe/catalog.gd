@@ -11,7 +11,48 @@ const SHADES := {
 	"lips": ["Малиновый шёлк", "Чёрный лак", "Терракота", "Коралловый поцелуй", "Пыльная роза", "Абрикосовый мусс", "Вишнёвое вино", "Розовая глазурь", "Алый бархат", "Сливовый блеск", "Красная дорожка", "Звёздная пыль", "Какао с молоком", "Зацелованные губы", "Затмение", "Карамель", "Шипы", "Гранат", "Мандарин", "Клякса"],
 	"special": ["Сусальное золото", "Лунное серебро", "Самоцветы", "Звёздная пыль", "Гербарий", "Жемчужная россыпь", "Хрустальные стрелки", "Он не перезвонил", "После свидания", "Баронесса де Синяк"],
 }
-const JEWELRY_PREVIEWS := [
+const ACCESSORY_SLOTS := {
+	"earrings": [
+		"jewel02", "jewel06", "jewel23", "jewel28",
+		"jewel29", "jewel30", "jewel31", "jewel32",
+		"jewel34", "painted-crystal-studs", "painted-tassels", "backstage-horseshoes",
+		"brunch-flowers", "brunch-ruby-drops", "collection-cross", "dinner-drops",
+		"resort-crystals", "resort-studs", "stage-earrings", "look-flowers",
+		"look-hoops", "look-onyx", "look-tassels",
+	],
+	"eyewear": [
+		"jewel03", "jewel27", "jewel42", "jewel43",
+		"jewel44", "jewel45", "jewel46", "jewel47",
+		"jewel48", "jewel49", "painted-lagoon-mask", "collection-clear",
+		"collection-visor", "resort-amber", "resort-brown", "look-rectangle-shades",
+		"look-shield-shades",
+	],
+	"headwear": [
+		"jewel24", "jewel25", "jewel26", "painted-earmuffs",
+		"look-backward-cap", "look-bandana", "look-headband",
+	],
+	"clips": [
+		"painted-enamel-clips", "backstage-clip", "brunch-bows", "stage-clips",
+	],
+	"ring": [
+		"jewel33", "jewel37", "jewel38", "jewel39",
+		"look-braid",
+	],
+	"bracelet": [
+		"jewel10", "jewel11", "jewel12", "jewel13",
+		"jewel14", "jewel36", "jewel40", "jewel41",
+		"collection-tennis", "dinner-bow", "resort-clover", "riviera-watch",
+		"look-clover",
+	],
+	"belt": [
+		"look-silver-buckle",
+	],
+	"gloves": [
+		"look-gloves", "look-mitts",
+	],
+}
+
+const JEWELRY_TITLES := [
 	"Витая цепь", "Серьги с ониксом", "Кошачий глаз", "Золотая монета",
 	"Рубиновый бант", "Серьги-доллары", "Золотой медальон", "Кристальный сад",
 	"Изумрудное колье", "Коралловый браслет", "Солнечные подвески", "Красный коралл",
@@ -26,7 +67,7 @@ const JEWELRY_PREVIEWS := [
 	"Чёрный глянец", "Розовые авиаторы", "Дымка в золоте", "Небо в гранях",
 	"Янтарная кошка", "Круглые очки «Эспрессо»", "Розовая пантера", "Неоновый визор",
 ]
-const BAG_PREVIEWS := [
+const BAG_TITLES := [
 	"Розовое сердце", "Чёрная с платком", "Карамельная замша", "Слоновая кость",
 	"Плетёная с медальоном", "Фуксия", "Лазурь", "Тауп",
 	"Чёрная с замочком", "Белая мини", "Алый клатч", "Сиреневая",
@@ -36,8 +77,11 @@ const BAG_PREVIEWS := [
 	"Золотой узел", "Шампань", "Бирюзовый бархат",
 	"Белые перья", "Вязаная слива", "Ромашковый луг",
 ]
-const Footwear := preload("footwear.gd")
-const SHOE_HEIGHTS := {"shoes07": 1562, "shoes08": 1585, "shoes10": 1525}
+# First row below the ankle or calf overlap on each painted layer.
+const SHOE_HEIGHTS := {
+	"shoes16": 1344, "shoes19": 1074, "shoes20": 1074,
+	"milan-western-boots": 1294, "resort-boots": 1344,
+}
 const SHOES := {
 	"shoes01": "Алые лодочки", "shoes02": "Бежевые с ремешком",
 	"shoes03": "Белая платформа", "shoes04": "Бежевые лодочки",
@@ -345,29 +389,29 @@ const BASIC := {
 		"layer": preload("oxfords.png"), "base_height": 1565},
 }
 const HOME := ["top", "shorts", "slippers"]
-const LOOK_PREVIEWS := {
-	1: {
-		"painted-blue-ombre": "Синее омбре",
-		"painted-caramel": "Карамельный каскад",
-		"painted-double-braid": "Объёмные косы",
-		"painted-lilac": "Лавандовые волны",
-		"painted-mullet": "Каштановый маллет",
-		"painted-side-curls": "Локоны набок",
-		"painted-watermelon": "Арбузное каре",
-		"backstage-braids": "Брейды",
-		"brunch-waves": "Медовые волны",
-		"collection-pony": "Высокий хвост",
-		"resort-ombre": "Каре омбре",
-		"resort-silk": "Шёлковый платок",
-		"resort-towel": "Банный тюрбан",
-		"look-3b84": "Влажные волны",
-		"look-chestnut-clips": "Каштан с заколками",
-		"look-curl": "Медовые локоны",
-		"look-emo": "Алые пряди",
-		"look-lob": "Каре с омбре",
-		"look-volume": "Пышное омбре",
-		"look-waves": "Хвост набок",
-	},
+const EXTRA_HAIR := {
+	"painted-blue-ombre": "Синее омбре",
+	"painted-caramel": "Карамельный каскад",
+	"painted-double-braid": "Объёмные косы",
+	"painted-lilac": "Лавандовые волны",
+	"painted-mullet": "Каштановый маллет",
+	"painted-side-curls": "Локоны набок",
+	"painted-watermelon": "Арбузное каре",
+	"backstage-braids": "Брейды",
+	"brunch-waves": "Медовые волны",
+	"collection-pony": "Высокий хвост",
+	"resort-ombre": "Каре омбре",
+	"resort-silk": "Шёлковый платок",
+	"resort-towel": "Банный тюрбан",
+	"look-3b84": "Влажные волны",
+	"look-chestnut-clips": "Каштан с заколками",
+	"look-curl": "Медовые локоны",
+	"look-emo": "Алые пряди",
+	"look-lob": "Каре с омбре",
+	"look-volume": "Пышное омбре",
+	"look-waves": "Хвост набок",
+}
+const LOOK_ACCESSORIES := {
 	3: {
 		"painted-teddy-bag": "Меховой клапан",
 		"backstage-checker": "Жёлтая клетка",
@@ -443,6 +487,40 @@ const LOOK_PREVIEWS := {
 static var ITEMS: Dictionary = _build_items()
 
 
+static func _accessory_item(id: String, title: String) -> Dictionary:
+	var slot := "jewelry"
+	for kind in ACCESSORY_SLOTS:
+		if id in ACCESSORY_SLOTS[kind]:
+			slot = kind
+			break
+	var folder := "clothing" if slot == "gloves" else "jewelry"
+	return {"title": title, "tab": 4, "slots": [slot], "tags": [],
+		"layer_path": "res://wardrobe/%s/%s.png" % [folder, id],
+		"icon": load("res://wardrobe/icons/%s.png" % id)}
+
+
+static func _bag_item(id: String, title: String) -> Dictionary:
+	var icon: Texture2D = load("res://wardrobe/icons/%s.png" % id)
+	var pixels := icon.get_image()
+	if pixels.is_compressed():
+		pixels.decompress()
+	# Ignore faint alpha noise in the card margins when locating the handle.
+	var mask := pixels.duplicate() as Image
+	mask.convert(Image.FORMAT_RGBA4444)
+	var bounds := mask.get_used_rect().grow(2).intersection(Rect2i(Vector2i.ZERO, pixels.get_size()))
+	var layer := pixels.get_region(bounds)
+	var width := 210
+	if id in ["bag01", "bag10", "bag20", "look-bear"]:
+		width = 166
+	elif id in ["bag21", "bag30", "look-raffia", "backstage-duffel"]:
+		width = 250
+	var scale_factor := minf(float(width) / bounds.size.x, 290.0 / bounds.size.y)
+	var target := (Vector2(bounds.size) * scale_factor).round()
+	layer.resize(int(target.x), int(target.y), Image.INTERPOLATE_LANCZOS)
+	return {"title": title, "tab": 3, "slots": ["bag"], "tags": ["bag"],
+		"icon": icon, "layer": ImageTexture.create_from_image(layer)}
+
+
 static func _build_items() -> Dictionary:
 	var items := BASIC.duplicate()
 	for id in CLOTHING:
@@ -463,27 +541,26 @@ static func _build_items() -> Dictionary:
 			"icon": load("res://wardrobe/icons/%s.png" % id)}
 		shoe.slots = ["feet"]
 		shoe.tags = ["classic"] if id == "shoes07" else []
-		shoe.layer = shoe.icon
-		if id.begins_with("shoes") and id.right(2).to_int() <= 13:
-			shoe.layer = load("res://wardrobe/shoes/%s.png" % id.right(2))
-		if SHOE_HEIGHTS.has(id):
-			shoe.base_height = SHOE_HEIGHTS[id]
-		else:
-			shoe.footwear = id
-			shoe.base_height = Footwear.cut(id)
+		shoe.layer_path = "res://wardrobe/shoes/%s.png" % id
+		shoe.base_height = SHOE_HEIGHTS.get(id, 1430)
 		items[id] = shoe
-	for i in JEWELRY_PREVIEWS.size():
+	for i in JEWELRY_TITLES.size():
 		var id := "jewel%02d" % (i + 1)
-		items[id] = {"title": JEWELRY_PREVIEWS[i], "tab": 4, "preview": true,
-			"icon": load("res://wardrobe/icons/%s.png" % id)}
-	for i in BAG_PREVIEWS.size():
+		items[id] = _accessory_item(id, JEWELRY_TITLES[i])
+	for i in BAG_TITLES.size():
 		var id := "bag%02d" % (i + 1)
-		items[id] = {"title": BAG_PREVIEWS[i], "tab": 3, "preview": true,
-			"icon": load("res://wardrobe/icons/%s.png" % id)}
+		items[id] = _bag_item(id, BAG_TITLES[i])
 	for number in range(1, 21):
 		var id := "hair%02d" % number
-		items[id] = {"title": "Причёска №%02d" % number, "tab": 1, "preview": true,
+		items[id] = {"title": "Причёска №%02d" % number, "tab": 1, "slots": ["hair"], "tags": [],
+			"layer_path": "res://wardrobe/hair/%02d.png" % number,
 			"icon": load("res://wardrobe/icons/%s.png" % id)}
+	items["hair21"] = {"title": "Причёска №21", "tab": 1, "slots": ["hair"], "tags": [],
+		"layer": preload("06-locks.png"), "icon": preload("06-locks.png")}
+	for id in EXTRA_HAIR:
+		var hair: Texture2D = load("res://wardrobe/icons/%s.png" % id)
+		items[id] = {"title": EXTRA_HAIR[id], "tab": 1, "slots": ["hair"], "tags": [],
+			"icon": hair, "layer": hair}
 	for slot in SHADES:
 		for i in SHADES[slot].size():
 			var id := "%s%02d" % [slot, i + 1]
@@ -491,9 +568,15 @@ static func _build_items() -> Dictionary:
 			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [slot], "tags": [],
 				"category": "eyes" if slot == "eyeliner" else slot,
 				"icon": load(path + "-card.png"), "layer": load(path + ".png")}
-	for tab in LOOK_PREVIEWS:
-		for id in LOOK_PREVIEWS[tab]:
-			items[id] = {"title": LOOK_PREVIEWS[tab][id], "tab": tab, "preview": true,
+	for tab in LOOK_ACCESSORIES:
+		for id in LOOK_ACCESSORIES[tab]:
+			if tab == 4:
+				items[id] = _accessory_item(id, LOOK_ACCESSORIES[tab][id])
+				continue
+			if tab == 3:
+				items[id] = _bag_item(id, LOOK_ACCESSORIES[tab][id])
+				continue
+			items[id] = {"title": LOOK_ACCESSORIES[tab][id], "tab": tab, "preview": true,
 				"icon": load("res://wardrobe/icons/%s.png" % id)}
 	return items
 

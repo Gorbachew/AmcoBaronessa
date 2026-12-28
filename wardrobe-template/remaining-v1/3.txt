@@ -1,0 +1,6 @@
+19.6|look-a41d|Кружевное бюстье|T|game\wardrobe\icons\look-a41d.png|game\wardrobe\clothing\look-a41d.png|preview -> direct|(240, 239, 704, 706)
+20.1|look-black-top|Чёрный лонгслив|T|game\wardrobe\icons\look-black-top.png|game\wardrobe\clothing\look-black-top.png|preview -> direct|(40, 238, 793, 845)
+20.2|look-bloom|Худи с вышивкой|T|game\wardrobe\icons\look-bloom.png|game\wardrobe\clothing\look-bloom.png|preview -> direct|(13, 218, 824, 855)
+20.3|look-cable|Свитер с косами|T|game\wardrobe\icons\look-cable.png|game\wardrobe\clothing\look-cable.png|preview -> direct|(18, 234, 818, 858)
+20.4|look-mint|Мятная блузка|T|game\wardrobe\icons\look-mint.png|game\wardrobe\clothing\look-mint.png|preview -> direct|(24, 244, 812, 852)
+20.5|look-mona|Мона Лиза|T|game\wardrobe\icons\look-mona.png|game\wardrobe\clothing\look-mona.png|preview -> direct|(90, 234, 747, 829)

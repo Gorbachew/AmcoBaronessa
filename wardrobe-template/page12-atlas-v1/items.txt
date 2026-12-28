@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|milan-cocoa-crop|Шоколадный кроп-топ|["top"]|game\wardrobe\icons\milan-cocoa-crop.png|game\wardrobe\clothing\milan-cocoa-crop.png|GarmentFit
+2|milan-denim-shorts|Джинсовые шорты|["bottom"]|game\wardrobe\icons\milan-denim-shorts.png|game\wardrobe\clothing\milan-denim-shorts.png|GarmentFit
+3|milan-eagle-tee|Футболка с орлом|["top"]|game\wardrobe\icons\milan-eagle-tee.png|game\wardrobe\clothing\milan-eagle-tee.png|GarmentFit
+4|milan-pink-leopard|Розовая блузка|["top"]|game\wardrobe\icons\milan-pink-leopard.png|game\wardrobe\clothing\milan-pink-leopard.png|PNG
+5|milan-plaid-skirt|Юбка в клетку|["bottom"]|game\wardrobe\icons\milan-plaid-skirt.png|game\wardrobe\clothing\milan-plaid-skirt.png|GarmentFit
+6|milan-rhinestone-top|Топ со стразами|["top"]|game\wardrobe\icons\milan-rhinestone-top.png|game\wardrobe\clothing\milan-rhinestone-top.png|GarmentFit

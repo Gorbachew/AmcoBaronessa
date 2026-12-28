@@ -1,0 +1,50 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{
+"after": PackedVector2Array(265, 646, 265, 668, 235, 698, 72, 705),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(177, 673, 211, 640, 239, 610),
+"mode": 4,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836, 707, 800, 700, 770, 680, 727, 661, 668, 650, 625),
+"hand": 0,
+"line": PackedVector2Array(635, 600, 706, 595, 771, 600),
+"mode": 3,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+11: Vector2(17.24164, -13.957519),
+15: Vector2(-22.167824, -7.3892746),
+20: Vector2(4.9261827, -0.8210305),
+24: Vector2(-6.568244, 1.642061),
+25: Vector2(-8.210305, 0.8210305),
+29: Vector2(-6.102549, -0.46942687),
+38: Vector2(-51.636955, -7.041403),
+42: Vector2(6.5311565, -13.4705105),
+47: Vector2(-36.615295, 8.91911),
+48: Vector2(-22.063063, -0.93885374),
+51: Vector2(20.818062, -0.81639457),
+56: Vector2(-18.777073, -0.93885374),
+57: Vector2(-19.715927, 2.347134)
+},
+"id": "look-corset",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-2, 31),
+"rect": Rect2(109, 336, 711, 672),
+"scale": Vector2(0.99999976, 0.99999976),
+"source": "197d0b4944e2770c415a1f6a05c76bb46062750d0a5d257efceae1877285823f",
+"version": 1
+}

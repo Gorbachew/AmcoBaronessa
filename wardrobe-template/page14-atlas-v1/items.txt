@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|outerwear-fur|Зелёная шуба|["outerwear"]|game\wardrobe\icons\outerwear-fur.png|game\wardrobe\clothing\outerwear-fur.png|GarmentFit
+2|outerwear-hoodie|Худи|["outerwear"]|game\wardrobe\icons\outerwear-hoodie.png|game\wardrobe\clothing\outerwear-hoodie.png|GarmentFit
+3|outerwear-spa-robe|Банный халат|["top", "bottom"]|game\wardrobe\icons\outerwear-spa-robe.png|game\wardrobe\clothing\outerwear-spa-robe.png|GarmentFit
+4|outerwear-strawberry|Кардиган с клубникой|["outerwear"]|game\wardrobe\icons\outerwear-strawberry.png|game\wardrobe\clothing\outerwear-strawberry.png|GarmentFit
+5|resort-bronze|Бронзовая водолазка|["top"]|game\wardrobe\icons\resort-bronze.png|game\wardrobe\clothing\resort-bronze.png|GarmentFit
+6|resort-olive|Оливковая рубашка|["top"]|game\wardrobe\icons\resort-olive.png|game\wardrobe\clothing\resort-olive.png|GarmentFit

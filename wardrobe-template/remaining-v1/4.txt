@@ -1,0 +1,6 @@
+20.6|look-rock|Рок-худи|T|game\wardrobe\icons\look-rock.png|game\wardrobe\clothing\look-rock.png|preview -> direct|(13, 218, 824, 855)
+21.1|look-stripes|Голубая полоска|T|game\wardrobe\icons\look-stripes.png|game\wardrobe\clothing\look-stripes.png|preview -> direct|(37, 252, 798, 850)
+21.2|look-white-tee|Белая футболка|T|game\wardrobe\icons\look-white-tee.png|game\wardrobe\clothing\look-white-tee.png|preview -> direct|(92, 234, 748, 770)
+21.3|look-zip-knit|Шоколадное поло|T|game\wardrobe\icons\look-zip-knit.png|game\wardrobe\clothing\look-zip-knit.png|preview -> direct|(33, 237, 798, 849)
+21.4|look-shorts|Спортивные шорты|B|game\wardrobe\icons\look-shorts.png|game\wardrobe\clothing\look-shorts.png|preview -> direct|(181, 600, 745, 1067)
+21.5|look-tutu|Пачка с цепочками|B|game\wardrobe\icons\look-tutu.png|game\wardrobe\clothing\look-tutu.png|preview -> direct|(45, 584, 884, 978)

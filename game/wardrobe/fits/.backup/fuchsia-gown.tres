@@ -1,0 +1,51 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{
+"after": PackedVector2Array(265, 668, 235, 698, 92, 706),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(142.2684, 634.89215, 147.1156, 619.6296, 166.93915, 607.055, 182.40628, 607.03467, 195.16063, 609.0393, 204.3229, 613.5082, 213.15897, 620.4262),
+"mode": 5,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836, 707, 800, 700, 770, 680, 727),
+"hand": 0,
+"line": PackedVector2Array(676.4486, 691.6068, 686.0097, 682.06647, 706.13916, 670.7846, 730.4512, 664.47394, 763.75305, 668.47644),
+"mode": 5,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 16,
+"delta": {
+104: Vector2(-3.2655776, 24.49183),
+121: Vector2(9.3885355, 25.308226),
+122: Vector2(13.878704, 0),
+123: Vector2(3.2655776, -6.939352),
+130: Vector2(-1.3572657, 1.900172),
+131: Vector2(-2.7145314, 3.800344),
+132: Vector2(-1.3572657, 1.900172),
+147: Vector2(-2.7145314, 3.800344),
+148: Vector2(-5.429063, 7.600688),
+149: Vector2(-2.7145314, 3.800344),
+150: Vector2(19.167519, 2.1297243),
+164: Vector2(-1.3572657, 1.900172),
+165: Vector2(-2.7145314, 3.800344),
+166: Vector2(-1.3572657, 1.900172)
+},
+"id": "fuchsia-gown",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-26, -2),
+"rect": Rect2(11, 186, 928, 1473),
+"scale": Vector2(1, 1),
+"source": "f65557a20459c6c2abe5ddb78a76f08f1cfd282d86fa136e5ccab172cee551f7",
+"version": 1
+}

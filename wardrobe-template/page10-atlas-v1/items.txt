@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|collection-red-tee|Красная футболка с узлом|["top"]|game\wardrobe\icons\collection-red-tee.png|game\wardrobe\clothing\collection-red-tee.png|GarmentFit
+2|collection-shirt|Белая рубашка|["top"]|game\wardrobe\icons\collection-shirt.png|game\wardrobe\clothing\collection-shirt.png|GarmentFit
+3|collection-shorts|Чёрные спортивные шорты|["bottom"]|game\wardrobe\icons\collection-shorts.png|game\wardrobe\clothing\collection-shorts.png|PNG
+4|collection-train|Чёрное платье с воланами|["top", "bottom"]|game\wardrobe\icons\collection-train.png|game\wardrobe\clothing\collection-train.png|PNG
+5|collection-trousers|Белые брюки|["bottom"]|game\wardrobe\icons\collection-trousers.png|game\wardrobe\clothing\collection-trousers.png|GarmentFit
+6|collection-gloves|Высокие перчатки|["gloves"]|game\wardrobe\icons\collection-gloves.png|game\wardrobe\clothing\collection-gloves.png|PNG

@@ -1,0 +1,6 @@
+18.6|outerwear-ice-denim|Джинсовая куртка|O|game\wardrobe\icons\outerwear-ice-denim.png|game\wardrobe\clothing\outerwear-ice-denim.png|preview -> direct|(22, 236, 819, 859)
+19.1|riviera-blue-rose|Голубая роза|D|game\wardrobe\icons\riviera-blue-rose.png|game\wardrobe\clothing\riviera-blue-rose.png|preview -> direct|(0, 354, 939, 1600)
+19.2|look-garnet-ruffles|Гранатовые воланы|T|game\wardrobe\icons\look-garnet-ruffles.png|game\wardrobe\clothing\look-garnet-ruffles.png|preview -> direct|(29, 263, 806, 849)
+19.3|look-gingham|Блузка в мелкую клетку|T|game\wardrobe\icons\look-gingham.png|game\wardrobe\clothing\look-gingham.png|preview -> direct|(14, 236, 811, 850)
+19.4|look-porcelain|Голубой атлас с кружевом|T|game\wardrobe\icons\look-porcelain.png|game\wardrobe\clothing\look-porcelain.png|preview -> direct|(112, 244, 747, 739)
+19.5|look-truffle-polo|Поло «Трюфель»|T|game\wardrobe\icons\look-truffle-polo.png|game\wardrobe\clothing\look-truffle-polo.png|preview -> direct|(34, 243, 803, 745)

@@ -1,0 +1,6 @@
+17.6|painted-graphite-fur|Графитовая шубка|O|game\wardrobe\icons\painted-graphite-fur.png|game\wardrobe\clothing\painted-graphite-fur.png|preview -> direct|(10, 236, 839, 856)
+18.1|painted-noir-pleats|Чёрная юбка плиссе|B|game\wardrobe\icons\painted-noir-pleats.png|game\wardrobe\clothing\painted-noir-pleats.png|preview -> direct|(73, 590, 851, 988)
+18.2|painted-washed-wrap|Джинсовая юбка с запахом|B|game\wardrobe\icons\painted-washed-wrap.png|game\wardrobe\clothing\painted-washed-wrap.png|preview -> direct|(138, 592, 789, 995)
+18.3|brunch-linen-tie|Льняная блузка|T|game\wardrobe\icons\brunch-linen-tie.png|game\wardrobe\clothing\brunch-linen-tie.png|preview -> direct|(72, 249, 752, 695)
+18.4|brunch-ring-bandeau|Бандо с кольцом|T|game\wardrobe\icons\brunch-ring-bandeau.png|game\wardrobe\clothing\brunch-ring-bandeau.png|preview -> direct|(281, 342, 675, 544)
+18.5|brunch-wrap|Атласное мини|D|game\wardrobe\icons\brunch-wrap.png|game\wardrobe\clothing\brunch-wrap.png|preview -> direct|(76, 249, 824, 987)

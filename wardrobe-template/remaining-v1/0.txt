@@ -1,0 +1,6 @@
+16.6|painted-folk-embroidery|Белое платье с вышивкой|D|game\wardrobe\icons\painted-folk-embroidery.png|game\wardrobe\clothing\painted-folk-embroidery.png|preview -> direct|(8, 245, 919, 1570)
+17.1|painted-khokhloma|Хохлома|D|game\wardrobe\icons\painted-khokhloma.png|game\wardrobe\clothing\painted-khokhloma.png|preview -> direct|(0, 238, 924, 1300)
+17.2|painted-leather-skinny|Кожаные брюки|B|game\wardrobe\icons\painted-leather-skinny.png|game\wardrobe\clothing\painted-leather-skinny.png|preview -> direct|(228, 590, 714, 1540)
+17.3|painted-indigo-wide|Широкие джинсы|B|game\wardrobe\icons\painted-indigo-wide.png|game\wardrobe\clothing\painted-indigo-wide.png|preview -> direct|(182, 590, 762, 1560)
+17.4|painted-cabaret|Кружевное кабаре|D|game\wardrobe\icons\painted-cabaret.png|game\wardrobe\clothing\painted-cabaret.png|preview -> direct|(0, 242, 922, 1460)
+17.5|painted-camellia|Камелия|D|game\wardrobe\icons\painted-camellia.png|game\wardrobe\clothing\painted-camellia.png|preview -> direct|(0, 250, 939, 1600)

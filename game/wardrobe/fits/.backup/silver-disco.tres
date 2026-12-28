@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.09999999999999432,
+"arms": [{
+"after": PackedVector2Array(260, 630, 276, 651, 221, 704, 176, 691),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(181.17311, 667.4632, 201.29434, 651.6363, 222.14717, 629.7835, 241.34198, 613.1255),
+"mode": 5,
+"offset": Vector2(0, 0)
+}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "silver-disco",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(0, 257, 857, 817),
+"scale": Vector2(1, 1),
+"source": "ea0f13559d6f8ee922610aec09ea380fd979e61d33334d41fd91d1b30f272942",
+"version": 1
+}

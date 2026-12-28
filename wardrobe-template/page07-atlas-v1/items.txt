@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|beige-knot|Бежевый топ на завязках|top|game\wardrobe\icons\beige-knot.png|game\wardrobe\clothing\beige-knot.png|PNG
+2|denim-pleats|Белая юбка с джинсовой кокеткой|bottom|game\wardrobe\icons\denim-pleats.png|game\wardrobe\clothing\denim-pleats.png|PNG
+3|sand-bows|Песочный топ с тремя бантами|top|game\wardrobe\icons\sand-bows.png|game\wardrobe\clothing\sand-bows.png|PNG
+4|denim-cami|Джинсовый топ на бретелях|top|game\wardrobe\icons\denim-cami.png|game\wardrobe\clothing\denim-cami.png|GarmentFit
+5|cross-sleeves|Топ с перекрёстными бретелями и рукавами|top|game\wardrobe\icons\cross-sleeves.png|game\wardrobe\clothing\cross-sleeves.png|PNG
+6|pink-cami|Нежно-розовая атласная майка|top|game\wardrobe\icons\pink-cami.png|game\wardrobe\clothing\pink-cami.png|GarmentFit

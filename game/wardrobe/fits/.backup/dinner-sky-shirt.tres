@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{
+"after": PackedVector2Array(265, 646, 265, 668, 235, 698, 72, 705),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(195.26515, 670.15875, 216.2766, 647.50903, 248.53847, 623.5974),
+"mode": 5,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+47: Vector2(13.143949, 13.613376),
+56: Vector2(1.4082803, 13.613376),
+65: Vector2(-13.143949, 15.960509),
+74: Vector2(-13.143949, 13.613376)
+},
+"id": "dinner-sky-shirt",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(14, 232, 803, 643),
+"scale": Vector2(1, 1),
+"source": "c146506350206ba4be6fee3e50ef2b3734d1ee8c154ea620a52c7958ddc17fc9",
+"version": 1
+}

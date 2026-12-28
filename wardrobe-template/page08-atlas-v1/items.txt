@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|plaid-shirt|Чёрно-белая рубашка в клетку|top|game\wardrobe\icons\plaid-shirt.png|game\wardrobe\clothing\plaid-shirt.png|GarmentFit
+2|ivory-pearls|Жакет «Жемчужная россыпь»|top|game\wardrobe\icons\ivory-pearls.png|game\wardrobe\clothing\ivory-pearls.png|GarmentFit
+3|silver-shoulder|Серебряный топ на одно плечо|top|game\wardrobe\icons\silver-shoulder.png|game\wardrobe\clothing\silver-shoulder.png|PNG
+4|gold-halter|Топ «Золотая сетка»|top|game\wardrobe\icons\gold-halter.png|game\wardrobe\clothing\gold-halter.png|GarmentFit
+5|backstage-bikini-bottom|Плавки «Бронза»|bottom|game\wardrobe\icons\backstage-bikini-bottom.png|game\wardrobe\clothing\backstage-bikini-bottom.png|PNG
+6|backstage-bikini-top|Лиф «Бронза»|top|game\wardrobe\icons\backstage-bikini-top.png|game\wardrobe\clothing\backstage-bikini-top.png|PNG

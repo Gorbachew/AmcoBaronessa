@@ -1,0 +1,137 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Инициализация проекта (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Сканирование структуры файлов…[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Загрузка глобальных имен классов…[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Проверка GDExtensions…[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Создание скриптов автозагрузки…[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Инициализация плагинов…[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Начало сканирование файлов…[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Сканирование действий… (35 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | brunch-linen-tie.png[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | brunch-ring-bandeau.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | brunch-wrap.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | look-a41d.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | look-beach.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | look-black-top.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | look-bloom.png[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | look-cable.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | look-cardigan.png[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | look-corset.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | look-garnet-ruffles.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | look-gingham.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | look-leather.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | look-mint.png[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | look-mona.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | look-porcelain.png[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | look-rock.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | look-shearling.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | look-shorts.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | look-stripes.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | look-truffle-polo.png[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | look-tutu.png[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | look-white-tee.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | look-zip-knit.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | outerwear-ice-denim.png[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | painted-cabaret.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | painted-camellia.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | painted-folk-embroidery.png[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | painted-graphite-fur.png[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | painted-indigo-wide.png[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | painted-khokhloma.png[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | painted-leather-skinny.png[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | painted-noir-pleats.png[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | painted-washed-wrap.png[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | riviera-blue-rose.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started Импорт или повторный импорт ассетов (35 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[   2% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[   5% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[   8% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  11% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  13% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  16% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  19% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  22% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  25% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  27% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  30% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  33% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  36% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  38% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  41% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  44% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  47% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  50% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  52% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  55% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  58% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  61% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  63% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  66% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  69% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  72% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  75% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  77% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  80% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  83% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  86% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  88% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  91% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[  94% ] [90m[1mreimport[22m | Подготовка файлов к повторному импорту…[39m[0m
+[   0% ] [90m[1mreimport[22m | Выполнение предимпортных операций…[39m[0m
+[   0% ] [90m[1mreimport[22m | look-shorts.png[39m[0m
+[   2% ] [90m[1mreimport[22m | look-stripes.png[39m[0m
+[   5% ] [90m[1mreimport[22m | look-truffle-polo.png[39m[0m
+[   8% ] [90m[1mreimport[22m | look-tutu.png[39m[0m
+[  11% ] [90m[1mreimport[22m | look-white-tee.png[39m[0m
+[  13% ] [90m[1mreimport[22m | look-zip-knit.png[39m[0m
+[  16% ] [90m[1mreimport[22m | outerwear-ice-denim.png[39m[0m
+[  19% ] [90m[1mreimport[22m | painted-cabaret.png[39m[0m
+[  22% ] [90m[1mreimport[22m | painted-camellia.png[39m[0m
+[  25% ] [90m[1mreimport[22m | painted-folk-embroidery.png[39m[0m
+[  27% ] [90m[1mreimport[22m | painted-graphite-fur.png[39m[0m
+[  30% ] [90m[1mreimport[22m | painted-indigo-wide.png[39m[0m
+[  33% ] [90m[1mreimport[22m | painted-khokhloma.png[39m[0m
+[  36% ] [90m[1mreimport[22m | painted-leather-skinny.png[39m[0m
+[  38% ] [90m[1mreimport[22m | painted-noir-pleats.png[39m[0m
+[  41% ] [90m[1mreimport[22m | painted-washed-wrap.png[39m[0m
+[  44% ] [90m[1mreimport[22m | riviera-blue-rose.png[39m[0m
+[  47% ] [90m[1mreimport[22m | brunch-linen-tie.png[39m[0m
+[  50% ] [90m[1mreimport[22m | brunch-ring-bandeau.png[39m[0m
+[  52% ] [90m[1mreimport[22m | brunch-wrap.png[39m[0m
+[  55% ] [90m[1mreimport[22m | look-a41d.png[39m[0m
+[  58% ] [90m[1mreimport[22m | look-beach.png[39m[0m
+[  61% ] [90m[1mreimport[22m | look-black-top.png[39m[0m
+[  63% ] [90m[1mreimport[22m | look-bloom.png[39m[0m
+[  66% ] [90m[1mreimport[22m | look-cable.png[39m[0m
+[  69% ] [90m[1mreimport[22m | look-cardigan.png[39m[0m
+[  72% ] [90m[1mreimport[22m | look-corset.png[39m[0m
+[  75% ] [90m[1mreimport[22m | look-garnet-ruffles.png[39m[0m
+[  77% ] [90m[1mreimport[22m | look-gingham.png[39m[0m
+[  80% ] [90m[1mreimport[22m | look-leather.png[39m[0m
+[  83% ] [90m[1mreimport[22m | look-mint.png[39m[0m
+[  86% ] [90m[1mreimport[22m | look-mona.png[39m[0m
+[  88% ] [90m[1mreimport[22m | look-porcelain.png[39m[0m
+[  91% ] [90m[1mreimport[22m | look-rock.png[39m[0m
+[  94% ] [90m[1mreimport[22m | look-shearling.png[39m[0m
+[  97% ] [90m[1mreimport[22m | Завершение импорта активов…[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started Импорт или повторный импорт ассетов (35 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Выполнение операций после реимпорта…[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Загрузка редактора (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Загрузка макета редактора…[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Загрузка док-панели…[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Повторное открытие сцен…[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Загрузка макета центрального редактора…[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Загрузка макета окна плагина…[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Макет редактора готов.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

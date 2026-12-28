@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(395.2841, 218.34735, 557.7057, 279.84225, 530.5308, 311.037, 477.43375, 328.6627, 417.50046, 299.0684, 401.9855, 285.26486, 391.9981, 273.2703)],
+"delta": {},
+"id": "milan-baseball-jersey",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-2, -9),
+"rect": Rect2(48, 247, 804, 587),
+"scale": Vector2(1, 1),
+"source": "bca6ed6e6c83feb68c155e3099bd6cec315b233af1b8e9ff6d74e0c08d145d50",
+"version": 1
+}

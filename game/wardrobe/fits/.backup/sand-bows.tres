@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+7: Vector2(-7.9802547, 10.796815)
+},
+"id": "sand-bows",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(228, 268, 471, 406),
+"scale": Vector2(1, 1),
+"source": "0ca41763555a86d246125f9fb442eb8481fabf8243bfdbe0c4511a0a8fea16cf",
+"version": 1
+}

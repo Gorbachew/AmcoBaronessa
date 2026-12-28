@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|resort-stripes|Рубашка в полоску|["top"]|wardrobe-template\page15-atlas-v1\icon-resort-stripes.png|game\wardrobe\clothing\resort-stripes.png|GarmentFit
+2|resort-swim|Чёрный купальник|["top", "bottom"]|wardrobe-template\page15-atlas-v1\icon-resort-swim.png|game\wardrobe\clothing\resort-swim.png|PNG
+3|evening-blue|Синее бархатное платье|["top", "bottom"]|wardrobe-template\page15-atlas-v1\icon-evening-blue.png|game\wardrobe\clothing\evening-blue.png|GarmentFit
+4|evening-cape|Чёрная мантия|["top", "bottom"]|wardrobe-template\page15-atlas-v1\icon-evening-cape.png|game\wardrobe\clothing\evening-cape.png|PNG
+5|evening-jacket|Жакет с золотыми пуговицами|["top"]|wardrobe-template\page15-atlas-v1\icon-evening-jacket.png|game\wardrobe\clothing\evening-jacket.png|GarmentFit
+6|evening-skirt|Чёрная юбка из фатина|["bottom"]|wardrobe-template\page15-atlas-v1\icon-evening-skirt.png|game\wardrobe\clothing\evening-skirt.png|PNG

@@ -9,12 +9,18 @@ var cards := GridContainer.new()
 var tabs := HBoxContainer.new()
 var heading := Label.new()
 var empty := Label.new()
-const PAGE_SIZE := 6
-var page := 0
+var scroll := ScrollContainer.new()
+var thumbnails := {}
+var drag_start := 0.0
+var scroll_start := 0
+var tracking := false
+var dragging := false
+var drag_card: Button
+var glide: Tween
+var last_motion_ms := 0
+var drag_speed := 0.0
 var makeup_slot := "tone"
 var groups := HBoxContainer.new()
-var pager := HBoxContainer.new()
-var counter := Label.new()
 var preview := PanelContainer.new()
 var picture := TextureRect.new()
 var caption := Label.new()
@@ -74,9 +80,34 @@ func _ready() -> void:
 	add_child(inset)
 	inset.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 26)
 	inset.add_theme_stylebox_override("panel", _style("b86f7d", "ffe3bd", 30))
+	add_child(scroll)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	var bar := scroll.get_v_scroll_bar()
+	bar.custom_minimum_size.x = 18
+	for icon in ["increment", "decrement", "increment_highlight", "decrement_highlight", "increment_pressed", "decrement_pressed"]:
+		bar.add_theme_icon_override(icon, ImageTexture.new())
+	for state in ["scroll", "scroll_focus", "grabber", "grabber_highlight", "grabber_pressed"]:
+		var track: bool = state.begins_with("scroll")
+		var fill := "893e59" if track else "e88999"
+		if state == "grabber_highlight":
+			fill = "ffb8b2"
+		elif state == "grabber_pressed":
+			fill = "c55273"
+		var skin := _style(fill, "d99f79" if track else "ffe3bd", 9)
+		skin.shadow_size = 0
+		skin.set_border_width_all(2)
+		skin.content_margin_top = 2 if track else 18
+		skin.content_margin_bottom = skin.content_margin_top
+		bar.add_theme_stylebox_override(state, skin)
+	var padding := MarginContainer.new()
+	padding.size_flags_horizontal = SIZE_EXPAND_FILL
+	padding.size_flags_vertical = SIZE_EXPAND_FILL
+	scroll.add_child(padding)
+	for side in ["top", "bottom", "left", "right"]:
+		padding.add_theme_constant_override("margin_" + side, 12)
 	var center := CenterContainer.new()
-	add_child(center)
-	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	padding.add_child(center)
 	center.add_child(cards)
 	cards.columns = 3
 	for axis in ["h_separation", "v_separation"]:
@@ -112,21 +143,6 @@ func _ready() -> void:
 		group.pressed.connect(_group.bind(group))
 		groups.add_child(group)
 	groups.get_child(0).set_pressed_no_signal(true)
-	add_child(pager)
-	pager.alignment = BoxContainer.ALIGNMENT_CENTER
-	var back := _button("‹", 29)
-	var forward := _button("›", 29)
-	for arrow in [back, forward]:
-		arrow.toggle_mode = false
-		arrow.custom_minimum_size.x = 68
-	back.pressed.connect(_turn.bind(-1))
-	forward.pressed.connect(_turn.bind(1))
-	counter.custom_minimum_size.x = 105
-	counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	counter.add_theme_color_override("font_color", Color("722f48"))
-	pager.add_child(back)
-	pager.add_child(counter)
-	pager.add_child(forward)
 	add_child(preview)
 	preview.hide()
 	preview.add_theme_stylebox_override("panel", _style("fff5e7", "bd8864", 24))
@@ -144,9 +160,91 @@ func _ready() -> void:
 	close.toggle_mode = false
 	close.pressed.connect(preview.hide)
 	box.add_child(close)
+	visibility_changed.connect(_stop_scroll)
+	visibility_changed.connect(_reveal_clothing)
 	resized.connect(_layout)
 	_layout()
 	show_tab(0)
+
+
+func _stop_scroll() -> void:
+	if glide:
+		glide.kill()
+		glide = null
+	tracking = false
+	dragging = false
+	drag_speed = 0.0
+
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or preview.visible:
+		tracking = false
+		return
+	if event is InputEventMouseButton and event.pressed:
+		_stop_scroll()
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if not event.pressed:
+			if tracking and dragging and Time.get_ticks_msec() - last_motion_ms < 75 and absf(drag_speed) > 60:
+				var target := scroll.scroll_vertical + clampf(drag_speed * 0.09, -150.0, 150.0)
+				glide = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+				glide.tween_property(scroll, "scroll_vertical", roundi(target), 0.27)
+			tracking = false
+			dragging = false
+			return
+		var bar := scroll.get_v_scroll_bar()
+		var point := scroll.get_local_mouse_position()
+		var hovered := get_viewport().gui_get_hovered_control()
+		if hovered != scroll and (hovered == null or not scroll.is_ancestor_of(hovered)):
+			return
+		if bar.visible and Rect2(Vector2.ZERO, scroll.size).has_point(point) and not bar.get_rect().has_point(point):
+			drag_card = hovered as Button
+			tracking = true
+			drag_start = point.y
+			last_motion_ms = Time.get_ticks_msec()
+			scroll_start = scroll.scroll_vertical
+	elif tracking and event is InputEventMouseMotion:
+		if (event.button_mask & MOUSE_BUTTON_MASK_LEFT) == 0:
+			tracking = false
+			return
+		var distance := drag_start - scroll.get_local_mouse_position().y
+		if not dragging:
+			if absf(distance) < 7:
+				return
+			dragging = true
+			# Cancel the pending click before the pointer is released.
+			if is_instance_valid(drag_card):
+				drag_card.disabled = true
+				drag_card.disabled = false
+		var now := Time.get_ticks_msec()
+		var elapsed := maxi(now - last_motion_ms, 4)
+		var previous := scroll.scroll_vertical
+		scroll.scroll_vertical = scroll_start + roundi(distance)
+		var speed := (scroll.scroll_vertical - previous) * 1000.0 / elapsed
+		drag_speed = lerpf(drag_speed, speed, minf(elapsed / 32.0, 1.0))
+		last_motion_ms = now
+		get_viewport().set_input_as_handled()
+
+
+func _thumbnail(id: String, item: Dictionary) -> Texture2D:
+	if thumbnails.has(id):
+		return thumbnails[id]
+	var source: Texture2D = item.icon
+	var region := Rect2i(item.get("region", Rect2(Vector2.ZERO, source.get_size())))
+	var pixels := source.get_image()
+	if pixels != null and (not pixels.is_compressed() or pixels.decompress() == OK):
+		var bounds := pixels.get_used_rect().intersection(region)
+		if bounds.has_area():
+			region = bounds
+	var crop := AtlasTexture.new()
+	crop.atlas = source
+	crop.region = Rect2(region)
+	crop.filter_clip = true
+	thumbnails[id] = crop
+	return crop
+
+
+func _card_width() -> float:
+	return clampf(floorf((scroll.size.x - 74) / 3), 1, 208)
 
 
 func _layout() -> void:
@@ -156,8 +254,11 @@ func _layout() -> void:
 	tabs.size = Vector2(size.x, 78)
 	groups.position = Vector2(42, 75)
 	groups.size = Vector2(size.x - 84, 44)
-	pager.position = Vector2(0, size.y - 91)
-	pager.size = Vector2(size.x, 48)
+	var top := 128 if tab == 2 else 70
+	scroll.position = Vector2(36, top)
+	scroll.size = Vector2(size.x - 72, size.y - top - 40)
+	for card in cards.get_children():
+		card.custom_minimum_size.x = _card_width()
 	preview.position = Vector2(36, 68)
 	preview.size = size - Vector2(72, 110)
 
@@ -169,11 +270,6 @@ func _group(selected: Button) -> void:
 	show_tab(2)
 
 
-func _turn(step: int) -> void:
-	page += step
-	_refresh()
-
-
 func _inspect(id: String) -> void:
 	picture.texture = Catalog.ITEMS[id].icon
 	caption.text = Catalog.ITEMS[id].title + "\nПока без примерки"
@@ -181,12 +277,14 @@ func _inspect(id: String) -> void:
 
 
 func show_tab(index: int) -> void:
+	_stop_scroll()
 	if index != tab:
 		for node in [cards, empty, heading]:
 			node.modulate.a = 0.0
 			node.create_tween().tween_property(node, "modulate:a", 1.0, 0.2)
 	tab = index
-	page = 0
+	scroll.scroll_vertical = 0
+	_layout()
 	_refresh()
 
 
@@ -207,27 +305,34 @@ func _refresh() -> void:
 		if tab == 2 and item.category != makeup_slot:
 			continue
 		matches.append(id)
-	var pages := maxi(1, ceili(float(matches.size()) / PAGE_SIZE))
-	page = clampi(page, 0, pages - 1)
-	pager.visible = pages > 1
-	counter.text = "%d / %d" % [page + 1, pages]
-	pager.get_child(0).disabled = page == 0
-	pager.get_child(2).disabled = page == pages - 1
-	for id in matches.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE):
+	for id in matches:
 		var item: Dictionary = Catalog.ITEMS[id]
-		var card := _button(item.title, 16)
-		card.custom_minimum_size = Vector2(208, 192)
-		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		card.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		card.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		card.expand_icon = true
-		card.add_theme_constant_override("icon_max_width", 166)
-		card.icon = item.get("icon")
-		if item.has("region"):
-			var crop := AtlasTexture.new()
-			crop.atlas = item.icon
-			crop.region = item.region
-			card.icon = crop
+		var card := _button("", 16)
+		card.custom_minimum_size = Vector2(_card_width(), 192)
+		var icon := TextureRect.new()
+		icon.mouse_filter = MOUSE_FILTER_IGNORE
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture = _thumbnail(id, item)
+		card.add_child(icon)
+		icon.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 14)
+		icon.offset_bottom = -48
+		var title := Label.new()
+		title.mouse_filter = MOUSE_FILTER_IGNORE
+		title.text = item.title
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		title.max_lines_visible = 2
+		title.add_theme_font_size_override("font_size", 15)
+		title.add_theme_constant_override("line_spacing", 0)
+		title.name = "Title"
+		card.add_child(title)
+		title.set_anchors_preset(PRESET_BOTTOM_WIDE)
+		title.offset_left = 6
+		title.offset_right = -6
+		title.offset_top = -47
+		title.offset_bottom = -5
 		if item.get("preview", false):
 			card.toggle_mode = false
 			card.pressed.connect(_inspect.bind(id))
@@ -247,6 +352,20 @@ func _refresh() -> void:
 		card.set_meta("id", id)
 	empty.visible = cards.get_child_count() == 0
 	mark(outfit)
+	_reveal_clothing()
+
+
+func _reveal_clothing() -> void:
+	if tab != 0 or not is_visible_in_tree():
+		return
+	await RenderingServer.frame_post_draw
+	if tab != 0 or not is_visible_in_tree():
+		return
+	for id in outfit:
+		for card in cards.get_children():
+			if card.get_meta("id") == id:
+				scroll.ensure_control_visible(card)
+				return
 
 
 func mark(ids: Array) -> void:
@@ -254,4 +373,6 @@ func mark(ids: Array) -> void:
 	for card in cards.get_children():
 		var id: String = card.get_meta("id")
 		card.set_pressed_no_signal(id in ids)
+		var title := card.get_node("Title") as Label
+		title.add_theme_color_override("font_color", Color.WHITE if id in ids else Color("722f48"))
 		card.tooltip_text = "Снять повторным нажатием" if id in ids else Catalog.ITEMS[id].title

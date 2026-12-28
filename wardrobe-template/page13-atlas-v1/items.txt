@@ -1,0 +1,7 @@
+№|ID|Название|Слот|Дизайн|Слой|Вывод до замены (настроек fits нет)
+1|milan-track-shirt|Спортивная куртка|["top"]|game\wardrobe\icons\milan-track-shirt.png|game\wardrobe\clothing\milan-track-shirt.png|GarmentFit
+2|outerwear-biker-jacket|Косуха|["outerwear"]|game\wardrobe\icons\outerwear-biker-jacket.png|game\wardrobe\clothing\outerwear-biker-jacket.png|GarmentFit
+3|outerwear-black-hoodie|Чёрная толстовка|["outerwear"]|game\wardrobe\icons\outerwear-black-hoodie.png|game\wardrobe\clothing\outerwear-black-hoodie.png|GarmentFit
+4|outerwear-blazer|Чёрный пиджак|["outerwear"]|game\wardrobe\icons\outerwear-blazer.png|game\wardrobe\clothing\outerwear-blazer.png|GarmentFit
+5|outerwear-bomber|Бомбер|["outerwear"]|game\wardrobe\icons\outerwear-bomber.png|game\wardrobe\clothing\outerwear-bomber.png|GarmentFit
+6|outerwear-crochet|Ажурная накидка|["outerwear"]|game\wardrobe\icons\outerwear-crochet.png|game\wardrobe\clothing\outerwear-crochet.png|GarmentFit

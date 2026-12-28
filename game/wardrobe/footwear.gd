@@ -47,7 +47,7 @@ static func cut(id: String) -> int:
 	return CLOSED[id][4] if CLOSED.has(id) else 1480
 
 
-static func draw(node: CanvasItem, id: String, shoe: Texture2D, base: Texture2D, tint: Color) -> void:
+static func draw(node: CanvasItem, id: String, shoe: Texture2D, base: Texture2D, tint: Color, render:=Callable()) -> void:
 	var closed := CLOSED.has(id)
 	var spec: Array = CLOSED[id] if closed else HEELS[id]
 	var native := id.begins_with("shoes") and id.right(2).to_int() <= 13
@@ -67,12 +67,12 @@ static func draw(node: CanvasItem, id: String, shoe: Texture2D, base: Texture2D,
 				drift = 54.0 if side == 0 else -75.0
 			elif cut(id) < 1420:
 				drift = 12.0 if side == 0 else -18.0
-			_piece(node, shoe, tint, spec[5], origin, scale, src, uv_scale, drift)
+			_piece(node, render, shoe, tint, spec[5], origin, scale, src, uv_scale, drift)
 			continue
 		var back: Array = spec[7]
 		if back.is_empty():
 			back = [0,0,200,0,200,305,0,305]
-		_piece(node, shoe, tint, back, origin, scale, src, uv_scale)
+		_piece(node, render, shoe, tint, back, origin, scale, src, uv_scale)
 		if native:
 			# Hide the rear of ankle straps behind the lower leg.
 			var leg := Rect2(175 if side == 0 else 540, 1365, 226, 115)
@@ -80,10 +80,10 @@ static func draw(node: CanvasItem, id: String, shoe: Texture2D, base: Texture2D,
 		var toe := origin + Vector2(spec[4], spec[5]) * scale
 		_foot(node, base, tint, side, toe, absf(scale.x) * spec[6])
 		for i in range(8, spec.size()):
-			_piece(node, shoe, tint, spec[i], origin, scale, src, uv_scale)
+			_piece(node, render, shoe, tint, spec[i], origin, scale, src, uv_scale)
 
 
-static func _piece(node: CanvasItem, texture: Texture2D, tint: Color, edge: Array,
+static func _piece(node: CanvasItem, render: Callable, texture: Texture2D, tint: Color, edge: Array,
 		origin: Vector2, scale: Vector2, src: Vector2, uv_scale: Vector2, drift := 0.0) -> void:
 	var points := PackedVector2Array()
 	var uv := PackedVector2Array()
@@ -93,7 +93,10 @@ static func _piece(node: CanvasItem, texture: Texture2D, tint: Color, edge: Arra
 		dest.x += drift * (1666.0 - dest.y) / (1666.0 - origin.y)
 		points.append(dest)
 		uv.append(src / texture.get_size() + p * uv_scale)
-	node.draw_colored_polygon(points, tint, uv, texture)
+	if render.is_valid():
+		render.call(points,uv,texture,tint)
+	else:
+		node.draw_colored_polygon(points, tint, uv, texture)
 
 
 # Map ankle, instep, ball and toes separately so the heel can lift.
