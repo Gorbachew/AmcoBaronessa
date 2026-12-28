@@ -66,6 +66,30 @@ static func portrait_brows(detail: Texture2D) -> Texture2D:
 	return bare_patch
 
 
+static func natural_brows(detail: Texture2D) -> Texture2D:
+	if cache.has("natural_brows"):
+		return cache["natural_brows"]
+	var face := detail.get_image()
+	var skin := portrait_brows(detail).get_image()
+	var hairs := Image.create_empty(720, 840, false, Image.FORMAT_RGBA8)
+	# Recover only the dark strokes so the skin underneath keeps its makeup.
+	for y in range(210, 335):
+		for x in range(90, 590):
+			var clean := skin.get_pixel(x, y)
+			if clean.a == 0:
+				continue
+			var original := face.get_pixel(x, y)
+			var delta := clean.r - original.r
+			var alpha := clampf(delta / maxf(clean.r - 0.12, 0.01), 0.0, 1.0)
+			if alpha > 0.0:
+				var color := (original - clean * (1.0 - alpha)) / alpha
+				color.a = alpha * clean.a * smoothstep(0.01, 0.05, delta)
+				hairs.set_pixel(x, y, color)
+	hairs.fix_alpha_edges()
+	cache["natural_brows"] = ImageTexture.create_from_image(hairs)
+	return cache["natural_brows"]
+
+
 static func porcelain(id: String, base: Texture2D, detail: Texture2D, bare: bool) -> Texture2D:
 	var key := id + ("_bare" if bare else "")
 	if cache.has(key):

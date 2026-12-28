@@ -171,7 +171,9 @@ func _draw() -> void:
 		var opacity := blend if new_height > old_height else 1.0 - blend
 		draw_texture_rect_region(BASE, legs, legs, Color(1, 1, 1, opacity))
 	active_arms=arms_for(parts)
-	for slot in ["clean_brows"] + Catalog.SHADES.keys() + ["feet", "bottom", "arm", "top", "outerwear", "bag", "forearm", "wrist", "gloves", "hands", "jewelry"]:
+	var makeup := Catalog.SHADES.keys()
+	makeup.erase("brows")
+	for slot in ["clean_brows"] + makeup + ["brows", "feet", "bottom", "arm", "top", "outerwear", "bag", "forearm", "wrist", "gloves", "hands", "jewelry"]:
 		var offset := Vector2(634, 922) if slot == "bag" else Vector2.ZERO
 		if slot == "clean_brows":
 			offset = Vector2(380, 104)
@@ -607,18 +609,18 @@ func _parts(ids: Array) -> Dictionary:
 			parts.feet = item.duplicate()
 			parts.feet.fit = FITS[id]
 	if "brows01" in ids:
+		parts.brows = {"layer": FaceTone.natural_brows(FACE_DETAIL), "face_paint": true}
+	elif "brows10" in ids:
 		parts.erase("brows")
 	if parts.has("tone"):
 		parts.tone = parts.tone.duplicate()
 		var tone_id: String = parts.tone.layer.resource_path.get_file().get_basename()
 		if tone_id in ["tone01", "tone02", "tone03"]:
 			parts.tone.face_paint = true
-			parts.tone.layer = FaceTone.porcelain(tone_id, BASE, FACE_DETAIL, parts.has("brows"))
+			parts.tone.layer = FaceTone.porcelain(tone_id, BASE, FACE_DETAIL, true)
 		else:
-			parts.tone.layer = FaceTone.layer(tone_id, parts.tone.layer, BASE, CLEAN_BROWS, parts.has("brows"))
-	parts.clean_brows = {"layer": FaceTone.brows_only(CLEAN_BROWS)} if parts.has("brows") else {}
-	if parts.has("brows") and parts.get("tone", {}).get("face_paint", false) and "tone02" not in ids:
-		parts.clean_brows = {"layer": FaceTone.portrait_brows(FACE_DETAIL), "face_paint": true}
+			parts.tone.layer = FaceTone.layer(tone_id, parts.tone.layer, BASE, CLEAN_BROWS, true)
+	parts.clean_brows = {"layer": FaceTone.portrait_brows(FACE_DETAIL), "face_paint": true}
 	for slot in Catalog.SHADES:
 		if not parts.has(slot):
 			parts[slot] = {}
