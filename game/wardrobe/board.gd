@@ -1,6 +1,7 @@
 extends Panel
 
 signal chosen(id: String)
+signal reset_requested(category: int)
 signal makeup_focus(active: bool)
 const Catalog := preload("catalog.gd")
 var gifts: Array = []
@@ -15,6 +16,9 @@ var page := 0
 var makeup_slot := "tone"
 var groups := HBoxContainer.new()
 var pager := HBoxContainer.new()
+var reset_button := _button("", 18)
+const RESET_LABELS := ["Без одежды", "Без причёски"]
+const CLEAR_MAKEUP := "clear_makeup"
 var counter := Label.new()
 var preview := PanelContainer.new()
 var picture := TextureRect.new()
@@ -128,6 +132,10 @@ func _ready() -> void:
 	pager.add_child(back)
 	pager.add_child(counter)
 	pager.add_child(forward)
+	reset_button.toggle_mode = false
+	reset_button.custom_minimum_size.x = 180
+	reset_button.pressed.connect(func(): reset_requested.emit(tab))
+	pager.add_child(reset_button)
 	add_child(preview)
 	preview.hide()
 	preview.add_theme_stylebox_override("panel", _style("fff5e7", "bd8864", 24))
@@ -203,6 +211,8 @@ func _refresh() -> void:
 		cards.remove_child(child)
 		child.queue_free()
 	var matches := []
+	if tab == 2:
+		matches.append(CLEAR_MAKEUP)
 	for id in Catalog.ITEMS:
 		var item: Dictionary = Catalog.ITEMS[id]
 		if item.tab != tab or not Catalog.available(id, gifts):
@@ -212,12 +222,17 @@ func _refresh() -> void:
 		matches.append(id)
 	var pages := maxi(1, ceili(float(matches.size()) / PAGE_SIZE))
 	page = clampi(page, 0, pages - 1)
-	pager.visible = pages > 1
+	reset_button.visible = tab < RESET_LABELS.size()
+	if reset_button.visible:
+		reset_button.text = RESET_LABELS[tab]
+	for index in 3:
+		pager.get_child(index).visible = pages > 1
+	pager.visible = pages > 1 or reset_button.visible
 	counter.text = "%d / %d" % [page + 1, pages]
 	pager.get_child(0).disabled = page == 0
 	pager.get_child(2).disabled = page == pages - 1
 	for id in matches.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE):
-		var item: Dictionary = Catalog.ITEMS[id]
+		var item: Dictionary = {"title": "Без макияжа"} if id == CLEAR_MAKEUP else Catalog.ITEMS[id]
 		var card := _button(item.title, 16)
 		card.custom_minimum_size = Vector2(208, 192)
 		card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -231,7 +246,11 @@ func _refresh() -> void:
 			crop.atlas = item.icon
 			crop.region = item.region
 			card.icon = crop
-		if item.get("preview", false):
+		if id == CLEAR_MAKEUP:
+			card.icon = preload("clear-makeup.svg")
+			card.toggle_mode = false
+			card.pressed.connect(reset_requested.emit.bind(2))
+		elif item.get("preview", false):
 			card.toggle_mode = false
 			card.pressed.connect(_inspect.bind(id))
 		else:
@@ -256,5 +275,8 @@ func mark(ids: Array) -> void:
 	outfit = ids
 	for card in cards.get_children():
 		var id: String = card.get_meta("id")
+		if id == CLEAR_MAKEUP:
+			card.tooltip_text = "Снять весь макияж"
+			continue
 		card.set_pressed_no_signal(id in ids)
 		card.tooltip_text = "Снять повторным нажатием" if id in ids else Catalog.ITEMS[id].title

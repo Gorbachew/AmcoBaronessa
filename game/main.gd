@@ -81,6 +81,7 @@ func _ready() -> void:
 		options.move_child(debug_toggle, %NewGame.get_index())
 		debug_toggle.toggled.connect(_debug_characters)
 	$Wardrobe.chosen.connect(_equip)
+	$Wardrobe.reset_requested.connect(_reset_category)
 	portrait_material.shader = preload("wardrobe/portrait.gdshader")
 	$Wardrobe.makeup_focus.connect(_focus_makeup)
 	_setup_controls()
@@ -411,7 +412,15 @@ func _room_transition() -> void:
 
 
 func _equip(id: String) -> void:
-	outfit = Catalog.equip(outfit, id)
+	_apply_outfit(Catalog.equip(outfit, id))
+
+
+func _reset_category(category: int) -> void:
+	_apply_outfit(outfit.filter(func(id): return Catalog.ITEMS[id].tab != category))
+
+
+func _apply_outfit(ids: Array) -> void:
+	outfit = ids
 	%Igor.wear(outfit)
 	$Wardrobe.mark(outfit)
 	if not profile.data.is_empty():
