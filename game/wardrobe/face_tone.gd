@@ -50,13 +50,14 @@ static func portrait_brows(detail: Texture2D) -> Texture2D:
 		[Vector3(88,276,320), Vector3(130,250,297), Vector3(160,244,293),
 			Vector3(220,254,307), Vector3(267,268,325), Vector3(299,280,333)],
 		[Vector3(363,265,330), Vector3(398,253,320), Vector3(440,233,301),
-			Vector3(475,222,279), Vector3(512,219,264), Vector3(545,226,271), Vector3(593,254,302)]
+			Vector3(475,222,285), Vector3(512,219,275), Vector3(545,226,280), Vector3(593,254,302)]
 	]:
 		for i in range(1, guides.size()):
 			var a: Vector3 = guides[i-1]
 			var b: Vector3 = guides[i]
 			for x in range(int(a.x), int(b.x)):
 				var bounds := a.lerp(b, inverse_lerp(a.x,b.x,x))
+				bounds.y -= 14.0
 				var edge := smoothstep(0.0, 15.0, minf(x-guides.front().x, guides.back().x-x))
 				var upper := Color(0,0,0,0)
 				var lower := Color(0,0,0,0)
@@ -64,10 +65,20 @@ static func portrait_brows(detail: Texture2D) -> Texture2D:
 					for dy in range(3):
 						upper += face.get_pixel(x+dx, int(bounds.y)-dy)
 						lower += face.get_pixel(x+dx, int(bounds.z)+dy)
+				# Transfer fine forehead texture without copying its lighting.
+				var sample_x := clampi(x, 135, 535)
+				if x < 135 or x > 535:
+					sample_x = 2 * sample_x - x
 				for y in range(int(bounds.y), int(bounds.z)):
 					var t := smoothstep(bounds.y, bounds.z, y)
 					var color := upper.lerp(lower,t) / 63.0
-					color.a = edge * smoothstep(0.0, 9.0, minf(y-bounds.y, bounds.z-y))
+					var sy := 210 - absi(y - 275)
+					var local := Color(0,0,0,0)
+					for dx in [-4,0,4]:
+						for dy in [-4,0,4]:
+							local += face.get_pixel(sample_x+dx,sy+dy)
+					color += (face.get_pixel(sample_x,sy) - local / 9.0) * 0.85
+					color.a = edge * smoothstep(0.0, 24.0, y-bounds.y) * smoothstep(0.0, 12.0, bounds.z-y)
 					patch.set_pixel(x,y,color)
 	patch.fix_alpha_edges()
 	bare_patch = ImageTexture.create_from_image(patch)
