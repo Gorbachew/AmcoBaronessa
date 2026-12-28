@@ -45,22 +45,30 @@ static func portrait_brows(detail: Texture2D) -> Texture2D:
 		return bare_patch
 	var face := detail.get_image()
 	var patch := Image.create_empty(720,840,false,Image.FORMAT_RGBA8)
-	for x in range(90,590):
-		var left := x < 340
-		var u := clampf((x-100.0)/183.0 if left else (580.0-x)/200.0,0.0,1.0)
-		var arch := 1.0 - pow(1.0-minf(u/0.34,1.0),2)
-		var center := (301.0 if left else 271.0) - 33.0*arch + pow(u,1.8)*(37.0 if left else 55.0)
-		var radius := 10.0 + 12.0*sin(PI*u*0.78)
-		var edge := smoothstep(90,106,x)*(1.0-smoothstep(275,290,x)) if left else smoothstep(372,388,x)*(1.0-smoothstep(571,590,x))
-		if edge <= 0.0:
-			continue
-		var top := int(center-radius)
-		var bottom := int(center+radius)
-		for y in range(top,bottom):
-			var t := inverse_lerp(top,bottom,y)
-			var color := face.get_pixel(x,top).lerp(face.get_pixel(x,bottom),t)
-			color.a = edge * smoothstep(0.0,0.17,minf(t,1.0-t))
-			patch.set_pixel(x,y,color)
+	# Each point gives x and two skin samples outside the hairs, above the eyelid.
+	for guides in [
+		[Vector3(88,276,320), Vector3(130,250,297), Vector3(160,244,293),
+			Vector3(220,254,307), Vector3(267,268,325), Vector3(299,280,333)],
+		[Vector3(363,265,330), Vector3(398,253,320), Vector3(440,233,301),
+			Vector3(475,222,279), Vector3(512,219,264), Vector3(545,226,271), Vector3(593,254,302)]
+	]:
+		for i in range(1, guides.size()):
+			var a: Vector3 = guides[i-1]
+			var b: Vector3 = guides[i]
+			for x in range(int(a.x), int(b.x)):
+				var bounds := a.lerp(b, inverse_lerp(a.x,b.x,x))
+				var edge := smoothstep(0.0, 15.0, minf(x-guides.front().x, guides.back().x-x))
+				var upper := Color(0,0,0,0)
+				var lower := Color(0,0,0,0)
+				for dx in range(-10,11):
+					for dy in range(3):
+						upper += face.get_pixel(x+dx, int(bounds.y)-dy)
+						lower += face.get_pixel(x+dx, int(bounds.z)+dy)
+				for y in range(int(bounds.y), int(bounds.z)):
+					var t := smoothstep(bounds.y, bounds.z, y)
+					var color := upper.lerp(lower,t) / 63.0
+					color.a = edge * smoothstep(0.0, 9.0, minf(y-bounds.y, bounds.z-y))
+					patch.set_pixel(x,y,color)
 	patch.fix_alpha_edges()
 	bare_patch = ImageTexture.create_from_image(patch)
 	return bare_patch
