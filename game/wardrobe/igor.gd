@@ -447,7 +447,7 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 		if not _eye_looks.has(look):
 			if look in EyeLooks.COLORS:
 				_eye_looks[look] = EyeLooks.create(look)
-			elif look in ["eyes12", "eyes13", "eyes14", "eyes16", "eyes17"]:
+			elif look in ["eyes13", "eyes14", "eyes16", "eyes17"]:
 				# Use the existing decorated artwork in the portrait coordinate system.
 				var image := texture.get_image()
 				if image.is_compressed():
