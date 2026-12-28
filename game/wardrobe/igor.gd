@@ -98,7 +98,23 @@ const DIRECT_LAYERS := ["velvet-slit", "check-tweed", "olive-sundress",
 		"milan-track-shirt", "outerwear-biker-jacket", "outerwear-black-hoodie",
 		"outerwear-blazer", "outerwear-bomber", "outerwear-crochet",
 		"outerwear-fur", "outerwear-hoodie", "outerwear-spa-robe",
-		"outerwear-strawberry", "resort-bronze", "resort-olive"]
+		"outerwear-strawberry", "resort-bronze", "resort-olive",
+		"resort-stripes", "resort-swim", "evening-blue",
+		"evening-cape", "evening-jacket", "evening-skirt",
+		"stage-blouse", "stage-mint", "stage-net",
+		"stage-raspberry", "stage-bib",
+		"painted-folk-embroidery", "painted-khokhloma", "painted-leather-skinny",
+		"painted-indigo-wide", "painted-cabaret", "painted-camellia",
+		"painted-graphite-fur", "painted-noir-pleats", "painted-washed-wrap",
+		"brunch-linen-tie", "brunch-ring-bandeau", "brunch-wrap",
+		"outerwear-ice-denim", "riviera-blue-rose", "look-garnet-ruffles",
+		"look-gingham", "look-porcelain", "look-truffle-polo",
+		"look-a41d", "look-black-top", "look-bloom",
+		"look-cable", "look-mint", "look-mona",
+		"look-rock", "look-stripes", "look-white-tee",
+		"look-zip-knit", "look-shorts", "look-tutu",
+		"look-corset", "look-beach", "look-cardigan",
+		"look-leather", "look-shearling"]
 
 
 func wear(ids: Array) -> void:
