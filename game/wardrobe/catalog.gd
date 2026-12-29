@@ -618,6 +618,9 @@ static func _build_items() -> Dictionary:
 				"face_paint": slot == "lashes" or id == "special14",
 				"icon": icon,
 				"layer": load(path + ".png")}
+	for id in ["eyeliner06", "eyeliner07"]:
+		var color := Color("cb921b") if id == "eyeliner06" else Color("a3afbf")
+		_matte_liner(items[id], items.eyeliner08, items.eyeliner09, color)
 	for tab in LOOK_ACCESSORIES:
 		for id in LOOK_ACCESSORIES[tab]:
 			if tab == 4:
@@ -629,6 +632,28 @@ static func _build_items() -> Dictionary:
 			items[id] = {"title": LOOK_ACCESSORIES[tab][id], "tab": tab, "preview": true,
 				"icon": load("res://wardrobe/icons/%s.png" % id)}
 	return items
+
+
+static func _matte_liner(item: Dictionary, dark: Dictionary, white: Dictionary, color: Color) -> void:
+	var layer: Image = dark.layer.get_image()
+	var card: Image = item.icon.get_image()
+	var black_card: Image = dark.icon.get_image()
+	var white_card: Image = white.icon.get_image()
+	for image in [layer, card, black_card, white_card]:
+		if image.is_compressed():
+			image.decompress()
+	var bounds := layer.get_used_rect()
+	for y in range(bounds.position.y, bounds.end.y):
+		for x in range(bounds.position.x, bounds.end.x):
+			layer.set_pixel(x, y, Color(color, layer.get_pixel(x, y).a))
+	# Interpolate matching swatches above the label, preserving antialiased edges.
+	var weight := (color - Color("100d14")) / (Color.WHITE - Color("100d14") + Color(0, 0, 0, 1))
+	for y in range(50, 180):
+		for x in range(42, 412):
+			var base := black_card.get_pixel(x, y)
+			card.set_pixel(x, y, base + (white_card.get_pixel(x, y) - base) * weight)
+	item.layer = ImageTexture.create_from_image(layer)
+	item.icon = ImageTexture.create_from_image(card)
 
 
 static func available(id: String, gifts: Array) -> bool:
