@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836),
+"hand": 0,
+"line": PackedVector2Array(699.5125, 807.7423, 710.25934, 809.20715, 717.00684, 808.3101, 727.3427, 801.92725, 734.321, 807.8116, 747.2428, 806.29, 758.117, 810.3679),
+"mode": 5,
+"offset": Vector2(7.515095, 23.478838),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(377.1808, 149.07236, 475.7044, 149.07236, 505.2473, 235.29211, 505.33536, 252.5345, 488.17728, 266.3718, 461.30255, 271.60574, 431.89197, 273.1237, 397.82462, 267.10315, 377.7981, 255.62106)],
+"delta": {
+56: Vector2(-9.281212, 10.709091),
+57: Vector2(2.1418183, -6.4254546),
+65: Vector2(-27.843637, -7.8533325),
+66: Vector2(-7.1393943, -3.5696971),
+74: Vector2(-24.987879, -10.709091),
+106: Vector2(2.8557575, -15.706667),
+107: Vector2(5.711515, 0.71393937),
+115: Vector2(0.71393937, -22.132122),
+116: Vector2(4.2836366, -0.71393937)
+},
+"id": "look-gingham",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(17, 6),
+"rect": Rect2(0, 222, 825, 642),
+"scale": Vector2(1, 1),
+"source": "1d649b6fcdb11ba6bb38b3fe614c25a76d6ace9d6290b3137a57b3f6385faa48",
+"version": 1,
+"wrists": [{
+"after": PackedVector2Array(400, 555, 400, 733, 172, 733),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(217.13782, 698.16693, 231.30148, 666.1686, 254.86711, 637.0357, 295, 597),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}, {}]
+}

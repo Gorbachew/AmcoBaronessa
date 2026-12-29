@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "look-bandana",
+"pins": [],
+"pivot": Vector2(455.5, 77.5),
+"pos": Vector2(-2, -14),
+"rect": Rect2(331, 0, 249, 155),
+"scale": Vector2(0.74621534, 0.74621534),
+"source": "1fb704c226552a1e931502fce28302fd945812d660b8a15e4733d196b0ce5a47",
+"version": 1
+}
