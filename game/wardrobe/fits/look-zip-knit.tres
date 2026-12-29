@@ -1,0 +1,67 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+11: Vector2(-4.9975758, -6.4254546),
+12: Vector2(-2.8557575, -11.42303),
+19: Vector2(-2.1418183, -4.9975758),
+20: Vector2(-11.42303, -2.8557575),
+32: Vector2(1.0858126, 10.858126),
+38: Vector2(10.327389, 11.735668),
+47: Vector2(6.1025476, 10.327389),
+50: Vector2(3.2841213, 17.241636),
+56: Vector2(12.3154545, 20.525759),
+57: Vector2(-40.0079, 26.871414),
+59: Vector2(0, 18.883698),
+64: Vector2(-4.318726, 31.468533),
+65: Vector2(-27.094002, 57.19093),
+66: Vector2(-27.094, -3.2841213),
+68: Vector2(0, 22.167818),
+70: Vector2(0, 12.13697),
+74: Vector2(-21.919895, 40.499866),
+76: Vector2(2.463091, 27.915031),
+77: Vector2(1.6420606, 22.98885),
+78: Vector2(4.1051517, 22.98885),
+83: Vector2(-3.524067, 50.203644),
+84: Vector2(-19.704727, 33.662243),
+85: Vector2(1.6420608, 51.724907),
+86: Vector2(12.3154545, 47.61976),
+87: Vector2(16.420607, 33.662243),
+88: Vector2(15.985147, 35.903347),
+106: Vector2(-12.3154545, 1.6420606),
+107: Vector2(-4.926182, 1.6420606),
+115: Vector2(-24.630909, 4.926182)
+},
+"id": "look-zip-knit",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(2, 20),
+"rect": Rect2(19, 223, 793, 640),
+"scale": Vector2(1, 1),
+"source": "b28f1addddb5c38063caf1c1277e503b1aca3dad341cceae563d016b66f56eae",
+"version": 1,
+"wrists": [{
+"after": PackedVector2Array(400, 555, 400, 733, 172, 733),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(197.46016, 697, 226.61952, 632.6275, 249.76096, 607.56573, 295, 597),
+"mode": 5,
+"offset": Vector2(29.691242, 3.2390444),
+"wrist": true
+}, {
+"after": PackedVector2Array(810, 1030, 650, 1030),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(683, 833, 692.486, 868.08966, 767.43427, 864.8506, 785, 833),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}]
+}

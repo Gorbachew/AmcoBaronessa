@@ -1,0 +1,37 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "look-cardigan",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(4, 19),
+"rect": Rect2(2, 231, 824, 633),
+"scale": Vector2(1, 1),
+"source": "606bf040aebd141449789bd0a5e4d03a054612e6ff6724e17f99dd28f3758561",
+"version": 1,
+"wrists": [{
+"after": PackedVector2Array(400, 555, 400, 733, 172, 733),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(229.43118, 682.30493, 268.12622, 645.9536, 281.982, 627.4082, 295, 597),
+"mode": 5,
+"offset": Vector2(3.8824477, -0.5294247),
+"wrist": true
+}, {
+"after": PackedVector2Array(810, 1030, 650, 1030),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(668.30493, 856.6754, 700.3459, 861.5738, 775.7574, 866.47217, 806.22626, 866.06396),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}]
+}

@@ -634,7 +634,7 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 				_eye_looks[look] = ImageTexture.create_from_image(crop)
 			else:
 				var portrait: Texture2D = load("res://wardrobe/beauty/portrait/" + look + ".png")
-				_eye_looks[look] = EyeLooks.mandarin(portrait) if look == "eyes15" else portrait
+				_eye_looks[look] = portrait
 		draw_mesh(_shadow_mesh, _eye_looks[look], Transform2D(0.0, offset + Vector2(50, 80)), tint)
 		return
 	if item.has("uniform_cuffs") or item.has("blazer_cuffs"):
@@ -814,8 +814,12 @@ func _parts(ids: Array) -> Dictionary:
 		if tone_id == "tone06":
 			parts.tone.face_paint = true
 			parts.tone.layer = preload("freckles.gd").texture(false)
+		elif tone_id == "tone07":
+			parts.tone.face_paint = true
+			parts.tone.layer = FaceTone.golden_relief(false)
 		elif tone_id in ["tone04", "tone05"]:
 			parts.tone.face_paint = true
+			parts.tone.layer = FaceTone.portrait_tone(tone_id)
 		elif tone_id in ["tone01", "tone02", "tone03"]:
 			parts.tone.face_paint = true
 			parts.tone.layer = FaceTone.porcelain(tone_id, BASE, FACE_DETAIL, true)
