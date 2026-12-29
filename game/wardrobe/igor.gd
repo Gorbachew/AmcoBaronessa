@@ -21,7 +21,6 @@ static var bag_body: ImageTexture
 const FaceTone := preload("face_tone.gd")
 const FACE_DETAIL := preload("beauty/portrait/face.png")
 const CLEAN_BROWS := preload("beauty/clean.png")
-const GARNET := preload("beauty/eyes14.png")
 var outfit := Catalog.HOME.duplicate()
 
 
@@ -198,7 +197,7 @@ func _portrait_skin() -> Texture2D:
 		var strength := smoothstep(170.0, 189.0, row)
 		for x in range(180):
 			for pixel in [x, 719 - x]:
-				var column := 365.0 + pixel / 4.0
+				var column: float = 365.0 + pixel / 4.0
 				var edge := minf(column - left, right - column)
 				var color := face.get_pixel(pixel, y)
 				color.a *= lerpf(1.0, smoothstep(1.0, 7.0, edge), strength)
@@ -686,17 +685,12 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 		if not _eye_looks.has(look):
 			if look in EyeLooks.COLORS:
 				_eye_looks[look] = EyeLooks.create(look)
-			elif look in ["eyes13", "eyes14", "eyes16", "eyes17"]:
+			elif look == "eyes13":
 				# Use the existing decorated artwork in the portrait coordinate system.
 				var image := texture.get_image()
 				if image.is_compressed():
 					image.decompress()
 				var crop := image.get_region(Rect2i(50, 80, 200, 120))
-				if texture == GARNET:
-					crop.fill_rect(Rect2i(0, 0, 31, 120), Color.TRANSPARENT)
-					crop.fill_rect(Rect2i(174, 0, 26, 120), Color.TRANSPARENT)
-					crop.fill_rect(Rect2i(0, 0, 200, 30), Color.TRANSPARENT)
-					crop.fill_rect(Rect2i(0, 95, 200, 25), Color.TRANSPARENT)
 				_eye_looks[look] = ImageTexture.create_from_image(crop)
 			else:
 				var portrait: Texture2D = load("res://wardrobe/beauty/portrait/" + look + ".png")
