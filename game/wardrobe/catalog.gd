@@ -4,7 +4,7 @@ const TABS := ["Одежда", "Причёски", "Макияж", "Сумочк
 # Keys are stable profile IDs. A dress occupies both clothing slots.
 const BEAUTY := {"tone": "Тон", "brows": "Брови", "eyes": "Макияж глаз", "lashes": "Ресницы", "lips": "Помады", "special": "Грим"}
 const SHADES := {
-	"tone": ["Фарфоровая полумаска", "Тающий тон", "Театральное сердце", "Активный контуринг", "Матовая вуаль", "Веснушки", "Золотой рельеф", "С мороза", "Лёгкое сияние", ""],
+	"tone": ["Фарфоровая полумаска", "Тающий тон", "Театральное сердце", "Активный контуринг", "Матовая вуаль", "Веснушки", "Поцелуй солнца", "С мороза", "Лунное свечение", ""],
 	"brows": ["Натуральные", "Соболиные", "Ниточки", "Ламинирование", "Стерва", "Кукольные", "Обесцвеченные", "Графичные", "Брежневские", "Без бровей"],
 	"eyes": ["Манго и лайм", "Северное сияние", "Закат на Бали", "Радужная призма", "Дымчатый бархат", "Розовая искра", "Чёрное золото", "Взгляд пантеры", "Ледяная лагуна", "Розовое шампанское", "Затмение", "Карамель", "Шипы", "Гранат", "Мандарин", "Клякса", "Солнечные крылья", "Изумрудный смоки"],
 	"eyeliner": ["Кобальт", "Красная дорожка", "Изумруд", "Аметист", "Барби", "Жидкое золото", "Лунное серебро", "Классика", "Первый снег"],
@@ -576,9 +576,10 @@ static func _build_items() -> Dictionary:
 			# The original tone05 assets still serve as the base for freckles and frost.
 			if id == "tone05":
 				path = "res://wardrobe/beauty/portrait/" + id
+			var icon: Texture2D = load("res://wardrobe/beauty/" + id + "-card.png")
 			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [makeup_slot], "tags": [],
 				"category": makeup_slot,
-				"icon": preload("face_tone.gd").frost_card() if id == "tone08" else load(path + "-card.png"),
+				"icon": icon,
 				"layer": load(path + ".png")}
 	for tab in LOOK_ACCESSORIES:
 		for id in LOOK_ACCESSORIES[tab]:
