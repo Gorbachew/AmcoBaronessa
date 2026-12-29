@@ -4,6 +4,10 @@ signal chosen(id: String)
 signal reset_requested(category: int)
 signal makeup_focus(active: bool)
 const Catalog := preload("catalog.gd")
+const TAB_ICONS := [
+	preload("tabs/dress.svg"), preload("tabs/hair.svg"), preload("tabs/lipstick.svg"),
+	preload("tabs/purse.svg"), preload("tabs/ring.svg"), preload("tabs/heel.svg"),
+]
 var gifts: Array = []
 var tab := 0
 var outfit := Catalog.HOME.duplicate()
@@ -19,9 +23,38 @@ var tracking := false
 var dragging := false
 var drag_card: Button
 var glide: Tween
+var wheel_target := 0.0
+var wheel_motion: Tween
+var transition: Tween
+var thumb_motion: Tween
+var thumb_skins: Array[StyleBoxFlat] = []
+var outgoing: Control
 var last_motion_ms := 0
 var drag_speed := 0.0
-var makeup_slot := "tone"
+const CLOTHING_GROUPS := {
+	"all": "Всё", "top": "Верх", "tops": "Топы", "bottom": "Низ",
+	"dresses": "Платья", "outerwear": "Поверх", "other": "Прочее",
+}
+const TOPS := [
+	"top", "black-satin-top", "white-tank", "orange-knit-top", "terracotta-lace",
+	"beige-knot", "sand-bows", "denim-cami", "cross-sleeves", "pink-cami",
+	"silver-shoulder", "gold-halter", "backstage-bikini-top", "backstage-pearls",
+	"collection-heart", "dinner-floral-lace", "dinner-lace-up", "milan-cocoa-crop",
+	"milan-rhinestone-top", "brunch-ring-bandeau", "look-a41d", "look-porcelain",
+]
+const GROUPS := [
+	CLOTHING_GROUPS,
+	{"all": "Всё", "short": "Короткие", "straight": "Прямые", "waves": "Волны",
+		"tied": "Собранные"},
+	Catalog.BEAUTY,
+	{"all": "Всё", "classic": "Классика", "clutch": "Клатчи", "large": "Большие",
+		"evening": "Вечерние", "fun": "Необычные"},
+	{"all": "Всё", "headwear": "Шапочки", "clips": "Заколки", "earrings": "Серьги",
+		"jewelry": "На шею", "eyewear": "Очки", "hands": "На руки", "belt": "Пояса"},
+	{"all": "Всё", "pumps": "Туфли", "open": "Открытые", "flat": "Без каблука",
+		"sport": "Спорт", "boots": "Сапоги"},
+]
+var selected_groups := ["all", "all", "tone", "all", "all", "all"]
 var groups := HBoxContainer.new()
 var reset_button := _button("", 18)
 const RESET_LABELS := ["Без одежды", "Без причёски"]
@@ -58,6 +91,8 @@ func _button(title: String, font_size: int) -> Button:
 
 
 func _ready() -> void:
+	theme = Theme.new()
+	theme.default_font = preload("res://fonts/Kurale.ttf")
 	add_theme_stylebox_override("panel", _style("e9a7a5", "c08b58", 46))
 	var satin := TextureRect.new()
 	satin.mouse_filter = MOUSE_FILTER_IGNORE
@@ -87,6 +122,7 @@ func _ready() -> void:
 	inset.add_theme_stylebox_override("panel", _style("b86f7d", "ffe3bd", 30))
 	add_child(scroll)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_ALWAYS
 	scroll.follow_focus = true
 	var bar := scroll.get_v_scroll_bar()
 	bar.custom_minimum_size.x = 18
@@ -105,6 +141,8 @@ func _ready() -> void:
 		skin.content_margin_top = 2 if track else 18
 		skin.content_margin_bottom = skin.content_margin_top
 		bar.add_theme_stylebox_override(state, skin)
+		if not track:
+			thumb_skins.append(skin)
 	var padding := MarginContainer.new()
 	padding.size_flags_horizontal = SIZE_EXPAND_FILL
 	padding.size_flags_vertical = SIZE_EXPAND_FILL
@@ -113,10 +151,7 @@ func _ready() -> void:
 		padding.add_theme_constant_override("margin_" + side, 12)
 	var center := CenterContainer.new()
 	padding.add_child(center)
-	center.add_child(cards)
-	cards.columns = 3
-	for axis in ["h_separation", "v_separation"]:
-		cards.add_theme_constant_override(axis, 16)
+	_mount_cards(center)
 	center.add_child(empty)
 	empty.text = "В этой категории пока нет вещей"
 	empty.add_theme_font_size_override("font_size", 26)
@@ -129,9 +164,11 @@ func _ready() -> void:
 	add_child(tabs)
 	tabs.add_theme_constant_override("separation", 8)
 	for index in Catalog.TABS.size():
-		var button := _button(Catalog.TABS[index], 18)
+		var button := _button("", 18)
+		button.icon = TAB_ICONS[index]
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		button.tooltip_text = Catalog.TABS[index]
 		button.size_flags_horizontal = SIZE_EXPAND_FILL
-		button.size_flags_stretch_ratio = 1.26 if Catalog.TABS[index] == "Украшения" else 1.0
 		for state in ["normal", "hover", "pressed", "hover_pressed"]:
 			var skin := button.get_theme_stylebox(state) as StyleBoxFlat
 			skin.set_corner_radius_all(24)
@@ -139,15 +176,17 @@ func _ready() -> void:
 			skin.content_margin_right = 8
 			skin.set_border_width_all(2)
 			skin.border_width_bottom = 5
-		button.pressed.connect(show_tab.bind(index))
+		button.pressed.connect(_select_tab.bind(index))
 		tabs.add_child(button)
 	add_child(groups)
-	for slot in Catalog.BEAUTY:
-		var group := _button(Catalog.BEAUTY[slot], 17)
+	var group_count := 0
+	for labels in GROUPS:
+		group_count = maxi(group_count, labels.size())
+	for index in group_count:
+		var group := _button("", 17)
 		group.size_flags_horizontal = SIZE_EXPAND_FILL
-		group.pressed.connect(_group.bind(group))
+		group.pressed.connect(_group.bind(index))
 		groups.add_child(group)
-	groups.get_child(0).set_pressed_no_signal(true)
 	reset_button.toggle_mode = false
 	reset_button.custom_minimum_size.x = 180
 	reset_button.pressed.connect(func(): reset_requested.emit(tab))
@@ -176,7 +215,17 @@ func _ready() -> void:
 	show_tab(0)
 
 
+func _mount_cards(center: Node) -> void:
+	center.add_child(cards)
+	cards.columns = 3
+	for axis in ["h_separation", "v_separation"]:
+		cards.add_theme_constant_override(axis, 16)
+
+
 func _stop_scroll() -> void:
+	if wheel_motion:
+		wheel_motion.kill()
+		wheel_motion = null
 	if glide:
 		glide.kill()
 		glide = null
@@ -190,6 +239,21 @@ func _input(event: InputEvent) -> void:
 		tracking = false
 		return
 	if event is InputEventMouseButton and event.pressed:
+		if scroll.get_v_scroll_bar().get_global_rect().has_point(event.position):
+			_stop_thumb_motion()
+		if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			var under_mouse := get_viewport().gui_get_hovered_control()
+			if under_mouse != scroll and (not under_mouse or not scroll.is_ancestor_of(under_mouse)):
+				return
+			var start := wheel_target if wheel_motion and wheel_motion.is_running() else float(scroll.scroll_vertical)
+			_stop_scroll()
+			var limit := scroll.get_v_scroll_bar()
+			var step := 156.0 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -156.0
+			wheel_target = clampf(start + step * event.factor, 0.0, maxf(0.0, limit.max_value - limit.page))
+			wheel_motion = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			wheel_motion.tween_property(scroll, "scroll_vertical", roundi(wheel_target), 0.21)
+			get_viewport().set_input_as_handled()
+			return
 		_stop_scroll()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if not event.pressed:
@@ -278,6 +342,14 @@ func _thumbnail(id: String, item: Dictionary) -> Texture2D:
 		var bounds := pixels.get_used_rect().intersection(region)
 		if bounds.has_area():
 			region = bounds
+			if id == "oxfords":
+				# Remove the middle 40% of empty space between the feet on the card.
+				var side := roundi(bounds.size.x * 0.3)
+				var right := Rect2i(bounds.end.x - side, bounds.position.y, side, bounds.size.y)
+				var pair := pixels.get_region(Rect2i(bounds.position, Vector2i(side * 2, bounds.size.y)))
+				pair.blit_rect(pixels, right, Vector2i(side, 0))
+				source = ImageTexture.create_from_image(pair)
+				region = Rect2i(Vector2i.ZERO, pair.get_size())
 	var crop := AtlasTexture.new()
 	crop.atlas = source
 	crop.region = Rect2(region)
@@ -293,25 +365,98 @@ func _card_width() -> float:
 func _layout() -> void:
 	heading.size = Vector2(310, 60)
 	heading.position = Vector2((size.x - 310) / 2, 4)
-	tabs.position = Vector2(0, size.y + 20)
-	tabs.size = Vector2(size.x, 78)
+	var row_width := minf(size.x, 640.0)
+	tabs.position = Vector2((size.x - row_width) * 0.5, size.y - 16)
+	tabs.size = Vector2(row_width, 70)
 	groups.position = Vector2(42, 75)
 	groups.size = Vector2(size.x - 84, 44)
-	var top := 128 if tab == 2 else 70
+	var top := 128
 	scroll.position = Vector2(36, top)
-	reset_button.position = Vector2((size.x - 180) / 2, size.y - 66)
-	scroll.size = Vector2(size.x - 72, size.y - top - (72 if tab < RESET_LABELS.size() else 40))
+	reset_button.position = Vector2((size.x - 180) / 2, size.y - 76)
+	scroll.size = Vector2(size.x - 72, size.y - top - (82 if tab < RESET_LABELS.size() else 40))
 	for card in cards.get_children():
 		card.custom_minimum_size.x = _card_width()
 	preview.position = Vector2(36, 68)
 	preview.size = size - Vector2(72, 110)
 
 
-func _group(selected: Button) -> void:
-	makeup_slot = Catalog.BEAUTY.keys()[selected.get_index()]
-	for button in groups.get_children():
-		button.set_pressed_no_signal(button == selected)
-	show_tab(2)
+func _select_tab(index: int) -> void:
+	if index == tab:
+		tabs.get_child(index).set_pressed_no_signal(true)
+		return
+	show_tab(index, true)
+
+
+func _group(index: int) -> void:
+	var labels: Dictionary = GROUPS[tab]
+	var previous := labels.keys().find(selected_groups[tab])
+	if previous == index:
+		groups.get_child(index).set_pressed_no_signal(true)
+		return
+	selected_groups[tab] = labels.keys()[index]
+	show_tab(tab, true)
+
+
+func _clothing_group(id: String, slots: Array) -> String:
+	if id in TOPS:
+		return "tops"
+	if id in ["teal-kaftan", "sand-beach", "peach-robe", "outerwear-spa-robe",
+			"resort-swim", "medical-coat", "evening-cape", "look-beach"]:
+		return "other"
+	if "top" in slots and "bottom" in slots:
+		return "dresses"
+	if "gloves" in slots:
+		return "other"
+	return slots[0]
+
+
+func _item_group(id: String, item: Dictionary) -> String:
+	match item.tab:
+		0:
+			return _clothing_group(id, item.slots)
+		1:
+			if id in ["hair02", "hair03", "hair11", "hair13", "hair17", "painted-mullet",
+					"painted-watermelon", "resort-ombre", "look-lob"]:
+				return "short"
+			if id in ["hair05", "hair06", "hair08", "hair10", "hair15", "hair16", "hair18",
+					"painted-blue-ombre", "painted-caramel", "look-emo"]:
+				return "straight"
+			if id in ["hair01", "painted-double-braid", "backstage-braids", "collection-pony",
+					"look-chestnut-clips", "look-waves"]:
+				return "tied"
+			return "waves"
+		2:
+			return item.category
+		3:
+			if id in ["clutch", "bag09", "bag11", "bag17", "evening-clutch"]:
+				return "clutch"
+			if id in ["bag21", "bag30", "look-raffia", "backstage-duffel"]:
+				return "large"
+			if id in ["bag20", "bag23", "bag24", "bag25", "bag26", "bag27", "bag28",
+					"evening-chain", "look-quilted-bag"]:
+				return "evening"
+			if id in ["bag01", "bag18", "bag19", "bag22", "bag29", "painted-teddy-bag", "look-bear"]:
+				return "fun"
+			return "classic"
+		4:
+			if id in Catalog.HEAD_WRAPS:
+				return "headwear"
+			if item.slots[0] in ["bracelet", "ring", "gloves"]:
+				return "hands"
+			return item.slots[0]
+		5:
+			if id in ["shoes16", "shoes19", "shoes20", "milan-western-boots", "resort-boots",
+					"painted-chestnut-boots", "look-boots"]:
+				return "boots"
+			if id in ["shoes17", "shoes18", "milan-green-sneakers", "milan-sun-sneakers"]:
+				return "sport"
+			if id in ["slippers", "oxfords", "shoes07", "shoes08", "shoes10", "collection-loafers"]:
+				return "flat"
+			if id in ["shoes06", "shoes12", "shoes24", "shoes25", "collection-clear-mules",
+					"collection-gold-mules"]:
+				return "open"
+			return "pumps"
+	return "all"
 
 
 func _inspect(id: String) -> void:
@@ -320,23 +465,102 @@ func _inspect(id: String) -> void:
 	preview.show()
 
 
-func show_tab(index: int) -> void:
+func _thumb_edges() -> Vector2:
+	var bar := scroll.get_v_scroll_bar()
+	var track := bar.get_theme_stylebox("scroll")
+	var minimum := thumb_skins[0].get_minimum_size().y
+	# Godot reserves the minimum grabber height before distributing the rest.
+	var travel := maxf(0.0, bar.size.y - track.get_minimum_size().y - minimum)
+	var extent := maxf(bar.max_value - bar.min_value, 1.0)
+	var top := travel * (bar.value - bar.min_value) / extent
+	return Vector2(top, top + minimum + travel * minf(bar.page / extent, 1.0))
+
+
+func _set_thumb_offsets(offsets: Vector2) -> void:
+	for skin in thumb_skins:
+		skin.expand_margin_top = -offsets.x
+		skin.expand_margin_bottom = offsets.y
+
+
+func _stop_thumb_motion() -> void:
+	if thumb_motion:
+		thumb_motion.kill()
+		thumb_motion = null
+	_set_thumb_offsets(Vector2.ZERO)
+
+
+func _blend_thumb(weight: float, start: Vector2) -> void:
+	# Read the new range after container layout, without changing scroll limits.
+	_set_thumb_offsets((start - _thumb_edges()) * (1.0 - weight))
+
+
+func show_tab(index: int, animate := false) -> void:
 	_stop_scroll()
-	if (index == 2) != (tab == 2):
-		makeup_focus.emit(index == 2)
-	if index != tab:
-		for node in [cards, empty, heading]:
-			node.modulate.a = 0.0
-			node.create_tween().tween_property(node, "modulate:a", 1.0, 0.2)
+	if transition:
+		transition.kill()
+	if is_instance_valid(outgoing):
+		outgoing.hide()
+		outgoing.queue_free()
+		outgoing = null
+	var skin := thumb_skins[0]
+	var start := _thumb_edges() + Vector2(-skin.expand_margin_top, skin.expand_margin_bottom)
+	_stop_thumb_motion()
+	cards.modulate.a = 1.0
+	empty.modulate.a = 1.0
+	heading.scale = Vector2.ONE
+	var changed := index != tab
+	if animate and cards.get_child_count():
+		# Keep the old grid clipped at its current scroll offset during the overlap.
+		outgoing = Control.new()
+		outgoing.clip_contents = true
+		outgoing.mouse_filter = MOUSE_FILTER_IGNORE
+		outgoing.position = scroll.position
+		outgoing.size = scroll.size
+		add_child(outgoing)
+		var center := cards.get_parent()
+		cards.reparent(outgoing)
+		cards.mouse_filter = MOUSE_FILTER_IGNORE
+		for card in cards.get_children():
+			card.mouse_filter = MOUSE_FILTER_IGNORE
+			card.focus_mode = FOCUS_NONE
+		cards = GridContainer.new()
+		_mount_cards(center)
+	if (index in [1, 2]) != (tab in [1, 2]):
+		makeup_focus.emit(index in [1, 2])
 	tab = index
-	scroll.scroll_vertical = 0
 	_layout()
 	_refresh()
+	if not animate:
+		_reveal_clothing()
+	transition = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	for row in [tabs, groups]:
+		for button in row.get_children():
+			button.pivot_offset = button.size * 0.5
+			var zoom := 1.055 if button.button_pressed else 1.0
+			transition.tween_property(button, "scale", Vector2.ONE * zoom, 0.24).set_trans(Tween.TRANS_BACK)
+	if not animate:
+		return
+	if is_instance_valid(outgoing):
+		transition.tween_property(outgoing, "modulate:a", 0.0, 0.26).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		transition.tween_callback(outgoing.queue_free).set_delay(0.26)
+	transition.tween_property(empty if empty.visible else cards, "modulate:a", 1.0, 0.22).from(0.0)
+	thumb_motion = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	thumb_motion.tween_method(_blend_thumb.bind(start), 0.0, 1.0, 0.3)
+	if changed:
+		heading.pivot_offset = heading.size * 0.5
+		transition.tween_property(heading, "scale", Vector2.ONE, 0.3).from(Vector2.ONE * 0.9).set_trans(Tween.TRANS_BACK)
 
 
 func _refresh() -> void:
 	preview.hide()
-	groups.visible = tab == 2
+	var labels: Dictionary = GROUPS[tab]
+	var keys := labels.keys()
+	for button in groups.get_children():
+		var index: int = button.get_index()
+		button.visible = index < keys.size()
+		if button.visible:
+			button.text = labels[keys[index]]
+			button.set_pressed_no_signal(keys[index] == selected_groups[tab])
 	heading.text = Catalog.TABS[tab]
 	for button in tabs.get_children():
 		button.set_pressed_no_signal(button.get_index() == tab)
@@ -350,7 +574,7 @@ func _refresh() -> void:
 		var item: Dictionary = Catalog.ITEMS[id]
 		if item.tab != tab or not Catalog.available(id, gifts):
 			continue
-		if tab == 2 and item.category != makeup_slot:
+		if selected_groups[tab] != "all" and _item_group(id, item) != selected_groups[tab]:
 			continue
 		matches.append(id)
 	reset_button.visible = tab < RESET_LABELS.size()
@@ -406,7 +630,6 @@ func _refresh() -> void:
 		card.set_meta("id", id)
 	empty.visible = cards.get_child_count() == 0
 	mark(outfit)
-	_reveal_clothing()
 
 
 func _reveal_clothing() -> void:

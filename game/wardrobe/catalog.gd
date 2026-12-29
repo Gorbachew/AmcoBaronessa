@@ -30,7 +30,7 @@ const ACCESSORY_SLOTS := {
 	],
 	"headwear": [
 		"jewel24", "jewel25", "jewel26", "painted-earmuffs",
-		"look-backward-cap", "look-bandana", "look-headband",
+		"look-backward-cap", "look-bandana", "look-headband", "pilotka", "nurse-cap",
 	],
 	"clips": [
 		"painted-enamel-clips", "backstage-clip", "brunch-bows", "stage-clips",
@@ -120,7 +120,8 @@ const CLOTHING := {
 	"pearl-suit-blazer": "Жакет с жемчугом",
 	"pearl-suit-trousers": "Чёрные брюки",
 	"taupe-dress": "Платье с рюшами",
-	"uniform-suit": "Военная форма",
+	"uniform-suit": "Военный китель",
+	"uniform-skirt": "Военная юбка",
 	"white-empire-dress": "Белое платье ампир",
 	"black-blazer-white-top": "Жакет с белым топом",
 	"black-mini": "Чёрная мини-юбка",
@@ -320,7 +321,8 @@ const FITTED_SLOTS := {
 	"pearl-suit-blazer": ["top"],
 	"pearl-suit-trousers": ["bottom"],
 	"taupe-dress": ["top", "bottom"],
-	"uniform-suit": ["top", "bottom"],
+	"uniform-suit": ["top"],
+	"uniform-skirt": ["bottom"],
 	"white-empire-dress": ["top", "bottom"],
 	"evening-blue": ["top", "bottom"],
 	"evening-cape": ["top", "bottom"],
@@ -330,7 +332,7 @@ const FITTED_SLOTS := {
 	"stage-mint": ["top", "bottom"],
 	"stage-net": ["top"],
 	"stage-raspberry": ["top", "bottom"],
-	"stage-bib": ["top"],
+	"stage-bib": ["jewelry"],
 	"painted-folk-embroidery": ["top", "bottom"],
 	"painted-khokhloma": ["top", "bottom"],
 	"painted-leather-skinny": ["bottom"],
@@ -368,6 +370,12 @@ const FITTED_SLOTS := {
 	"look-shearling": ["outerwear"],
 }
 const LAYER_CROPS := {
+	"uniform-suit": Rect2(65, 231, 739, 589),
+	"uniform-skirt": Rect2(164, 558, 568, 663),
+	"lolita-heart": Rect2(12, 263, 873, 889),
+	"striped-denim": Rect2(62, 254, 743, 577),
+	"champagne-shirt": Rect2(62, 254, 748, 580),
+	"leopard-tee": Rect2(58, 265, 771, 532),
 	"teal-kaftan": Rect2(12, 250, 914, 1345),
 }
 const BASIC := {
@@ -392,6 +400,7 @@ const BASIC := {
 		"layer": preload("oxfords.png"), "base_height": 1565},
 }
 const HOME := ["top", "shorts", "slippers"]
+const HEAD_WRAPS := ["resort-silk", "resort-towel"]
 const EXTRA_HAIR := {
 	"painted-blue-ombre": "Синее омбре",
 	"painted-caramel": "Карамельный каскад",
@@ -529,7 +538,7 @@ static func _bag_item(id: String, title: String) -> Dictionary:
 static func _build_items() -> Dictionary:
 	var items := BASIC.duplicate()
 	for id in CLOTHING:
-		var item := {"title": CLOTHING[id], "tab": 0}
+		var item := {"title": CLOTHING[id], "tab": 4 if id == "stage-bib" else 0}
 		item.slots = FITTED_SLOTS[id]
 		item.tags = []
 		item.layer_path = "res://wardrobe/clothing/%s.png" % id
@@ -565,7 +574,7 @@ static func _build_items() -> Dictionary:
 	for id in EXTRA_HAIR:
 		var hair: Texture2D = load("res://wardrobe/icons/%s.png" % id)
 		var layer_path := "res://wardrobe/hair/%s.png" % id
-		items[id] = {"title": EXTRA_HAIR[id], "tab": 1, "slots": ["hair"], "tags": [],
+		items[id] = {"title": EXTRA_HAIR[id], "tab": 4 if id in HEAD_WRAPS else 1, "slots": ["hair"], "tags": [],
 			"icon": hair, "layer": load(layer_path) if ResourceLoader.exists(layer_path) else hair}
 	for slot in SHADES:
 		for i in SHADES[slot].size():
@@ -600,6 +609,13 @@ static func available(id: String, gifts: Array) -> bool:
 	return not ITEMS[id].get("gift", false) or id in gifts
 
 
+static func _occupied_slots(id: String) -> Array:
+	# Wraps render once in the hair layer and also exclude hats.
+	if id in HEAD_WRAPS:
+		return ["hair", "headwear"]
+	return ITEMS[id].slots
+
+
 static func equip(current: Array, id: String) -> Array:
 	if ITEMS[id].get("preview", false):
 		return current.duplicate()
@@ -608,11 +624,11 @@ static func equip(current: Array, id: String) -> Array:
 		removed.erase(id)
 		return removed
 	var result := [id]
-	var occupied: Array = ITEMS[id].slots.duplicate()
+	var occupied := _occupied_slots(id).duplicate()
 	for candidate in current:
 		if not ITEMS.has(candidate):
 			continue
-		var slots: Array = ITEMS[candidate].slots
+		var slots := _occupied_slots(candidate)
 		if slots.any(func(slot): return slot in occupied):
 			continue
 		result.append(candidate)

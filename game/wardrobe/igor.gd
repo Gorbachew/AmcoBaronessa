@@ -67,6 +67,7 @@ func _ready() -> void:
 
 
 const DIRECT_LAYERS := ["velvet-slit", "check-tweed", "olive-sundress",
+		"uniform-suit", "uniform-skirt", "lolita-heart", "striped-denim", "champagne-shirt", "leopard-tee",
 		"fuchsia-gown", "sand-beach", "peach-robe",
 		"beige-knot", "denim-pleats", "sand-bows", "denim-cami", "cross-sleeves", "pink-cami",
 		"plaid-shirt", "ivory-pearls", "silver-shoulder", "gold-halter",
@@ -137,6 +138,48 @@ static func layer_offset(slot: String, texture: Texture2D = null) -> Vector2:
 	if slot=="clean_brows":
 		return Vector2(380,104)
 	return Vector2(300,0) if slot in Catalog.SHADES else Vector2.ZERO
+
+static var softened_hair: Dictionary = {}
+
+
+func _soften_hair(texture: Texture2D) -> Texture2D:
+	if softened_hair.has(texture):
+		return softened_hair[texture]
+	var source := texture.get_image()
+	if source.is_compressed() and source.decompress() != OK:
+		return texture
+	var left := int(layer_offset("hair", texture).x)
+	var area := Rect2i(374 - left, 57, 162, 151)
+	if not Rect2i(Vector2i.ZERO, source.get_size()).encloses(area):
+		return texture
+	# Read the original alpha so the fade cannot spread as we edit pixels.
+	var mask := source.get_region(area)
+	for y in range(57, 208):
+		var eyes := 1.0 - smoothstep(5.0, 29.0, absf(y - 139.0))
+		var depth := 6 + roundi(6.0 * eyes)
+		for x in range(374, 536):
+			var radius := Vector2((x - 455.0) / 81.0, (y - 132.0) / 76.0).length()
+			if radius >= 1.0:
+				continue
+			var color := source.get_pixel(x - left, y)
+			if color.a < 0.01:
+				continue
+			# Look toward open skin, down through bangs and inward at the temples.
+			var inward := 1 if x < 455 else -1
+			var vertical := 1 if y < 145 else -1
+			for d in range(1, depth + 1):
+				var u := x - 374
+				var v := y - 57
+				if mask.get_pixel(u + inward * d, v).a < 0.25 or mask.get_pixel(u, v + vertical * d).a < 0.25:
+					var fade := (1.0 - smoothstep(0.0, float(depth), d)) * (0.65 + 0.18 * eyes)
+					color.a *= 1.0 - fade * (1.0 - smoothstep(0.81, 1.0, radius))
+					source.set_pixel(x - left, y, color)
+					break
+	if source.has_mipmaps():
+		source.generate_mipmaps()
+	softened_hair[texture] = ImageTexture.create_from_image(source)
+	return softened_hair[texture]
+
 
 static var smooth_head: ImageTexture
 
@@ -222,7 +265,7 @@ func _draw() -> void:
 	var makeup := Catalog.SHADES.keys()
 	makeup.erase("brows")
 	for slot in ["clean_brows"] + makeup + ["brows", "feet", "bottom", "arm", "top", "outerwear", "belt", "bag", "forearm", "wrist", "gloves", "hands",
-			"handwear", "bracelet", "ring", "jewelry", "hair", "earrings", "eyewear", "headwear", "clips"]:
+			"handwear", "bracelet", "ring", "jewelry", "hair", "earrings", "earmuffs", "eyewear", "headwear", "clips"]:
 		var offset := layer_offset(slot)
 		if slot in ["arm","wrist","forearm"] and not masks_visible:
 			continue
@@ -785,6 +828,7 @@ func _parts(ids: Array) -> Dictionary:
 	for slot in Catalog.ACCESSORY_SLOTS:
 		parts[slot] = {}
 	parts.handwear = {}
+	parts.earmuffs = {}
 	for id in ids:
 		var item: Dictionary = Catalog.ITEMS[id]
 		if id in outfit_layers:
@@ -795,10 +839,14 @@ func _parts(ids: Array) -> Dictionary:
 		else:
 			item=item.duplicate()
 		item.fit_id=id
+		if "hair" in item.slots and item.get("layer"):
+			item.layer = _soften_hair(item.layer)
 		for slot in item.slots:
 			# Full painted hands go over the skin. Legacy long gloves tint HANDS.
 			if slot == "gloves" and item.tab == 4:
 				parts.handwear = item
+			elif id == "painted-earmuffs":
+				parts.earmuffs = item
 			else:
 				parts[slot] = item
 		if FITS.has(id):
@@ -842,7 +890,7 @@ func _parts(ids: Array) -> Dictionary:
 				parts.wrist = {"layer": BASE, "wrist_start": 510}
 			if id in ["evening-cape", "stage-net"]:
 				parts.forearm = {"layer": FOREARM}
-			if id in ["pink-dress", "velvet-slit", "olive-sundress"]:
+			if id in ["pink-dress", "velvet-slit", "olive-sundress", "riviera-blue-rose"]:
 				parts.wrist = {"layer": BASE, "wrist_start": 580}
 			elif id == "tangerine-dress":
 				parts.wrist = {"layer": BASE, "wrist_start": 630}

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": -0.6999999999999886,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(374.43814, 39.856457, 426.89813, 8.589684, 484.88956, 9.167192, 531.31757, 40.05864, 539.096, 68.61225, 539.21436, 109.81888, 426.92688, 94.07762, 370.1979, 106.24371)],
+"delta": {},
+"id": "painted-earmuffs",
+"pins": [],
+"pivot": Vector2(455.5, 106),
+"pos": Vector2(0, 4),
+"rect": Rect2(325, 0, 261, 212),
+"scale": Vector2(0.95238096, 0.95238096),
+"source": "29255f5d7c195b9c1a3bdd01bce04a97f3392e84c4d7d02ac86cfebc3c83bfab",
+"version": 1
+}
