@@ -109,7 +109,9 @@ func start(data: Dictionary, outfit: Array) -> void:
 	var perfect: bool = attempt.score == 50
 	_page(data.name, data.welcome if perfect else data.hint)
 	_button("Дальше", _question)
-	if not perfect:
+	if perfect and data.has("welcome_fact"):
+		learned.emit(data.welcome_fact)
+	elif not perfect:
 		learned.emit("style")
 
 

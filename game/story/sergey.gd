@@ -7,15 +7,15 @@ const DATA := {
 	"name": "Сергей Апполонов", "background": preload("patisserie.png"),
 	"portrait": preload("sergey.png"), "threshold": 45, "gift": "gold",
 	"criteria": [
-		{"weight": 3, "styles": ["glamour", "elegant"]},
-		{"weight": 2, "styles": ["classic"]},
+		{"weight": 1, "styles": ["high_heels"]},
 	],
-	"welcome": "Вот это выход! Весь зал забыл про десерты.",
-	"hint": "Я обожаю эффектные платья и классические туфли. Особенно когда они вместе!",
+	"welcome": "Вау, красотка! Что за туфли?",
+	"welcome_fact": "style",
+	"hint": "Обожаю высокие каблуки! Особенно на открытых босоножках.",
 	"facts": {
 		"white": "Любит белый цвет.",
 		"lemon_tart": "Любит лимонную тарталетку.",
-		"style": "Нравятся эффектные платья и классические туфли.",
+		"style": "Любит обувь на высоких каблуках, в том числе открытую.",
 		"share": "Любит делиться десертом."
 	},
 	"questions": [

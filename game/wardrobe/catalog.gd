@@ -79,6 +79,11 @@ const BAG_TITLES := [
 	"Белые перья", "Вязаная слива", "Ромашковый луг",
 ]
 # First row below the ankle or calf overlap on each painted layer.
+const HIGH_HEELS := [
+	"shoes01", "shoes02", "shoes03", "shoes04", "shoes05", "shoes06",
+	"shoes11", "shoes12", "shoes13", "cinderella", "shoes19", "shoes20",
+	"shoes22", "shoes25", "shoes26", "shoes27", "painted-champagne-ribbons",
+]
 const SHOE_HEIGHTS := {
 	"painted-champagne-ribbons": 1205,
 	"shoes16": 1344, "shoes19": 1074, "shoes20": 1074,
@@ -581,6 +586,8 @@ static func _build_items() -> Dictionary:
 			"icon": load("res://wardrobe/icons/%s.png" % id)}
 		shoe.slots = ["feet"]
 		shoe.tags = ["classic"] if id == "shoes07" else []
+		if id in HIGH_HEELS:
+			shoe.tags.append("high_heels")
 		shoe.layer_path = "res://wardrobe/shoes/%s.png" % id
 		shoe.base_height = SHOE_HEIGHTS.get(id, 1430)
 		items[id] = shoe
