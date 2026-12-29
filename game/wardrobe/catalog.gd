@@ -2,7 +2,7 @@ extends RefCounted
 
 const TABS := ["Одежда", "Причёски", "Макияж", "Сумочки", "Украшения", "Обувь"]
 # Keys are stable profile IDs. A dress occupies both clothing slots.
-const BEAUTY := {"tone": "Тон", "brows": "Брови", "eyes": "Макияж глаз", "lashes": "Ресницы", "lips": "Помады", "special": "Грим"}
+const BEAUTY := {"tone": "Тон", "brows": "Брови", "eyes": "Тени", "eyeliner": "Стрелки", "lashes": "Ресницы", "lips": "Помада", "special": "Грим"}
 const SHADES := {
 	"tone": ["Фарфоровая полумаска", "Тающий тон", "Театральное сердце", "Активный контуринг", "Матовая вуаль", "Веснушки", "Поцелуй солнца", "С мороза", "Лунное свечение", ""],
 	"brows": ["Натуральные", "Соболиные", "Ниточки", "Ламинирование", "Стерва", "Кукольные", "Обесцвеченные", "Графичные", "Брежневские", "Без бровей"],
@@ -10,7 +10,7 @@ const SHADES := {
 	"eyeliner": ["Кобальт", "Красная дорожка", "Изумруд", "Аметист", "Барби", "Жидкое золото", "Лунное серебро", "Классика", "Первый снег"],
 	"lips": ["Малиновый шёлк", "Чёрный лак", "Терракота", "Коралловый поцелуй", "Пыльная роза", "Абрикосовый мусс", "Вишнёвое вино", "Розовая глазурь", "Алый бархат", "Сливовый блеск", "Красная дорожка", "Звёздная пыль", "Какао с молоком", "Зацелованные губы", "Затмение", "Карамель", "Шипы", "Гранат", "Мандарин", "Клякса", "Сердечко", "Электрик"],
 	"special": ["Сусальное золото", "Лунное серебро", "Самоцветы", "Звёздная пыль", "Гербарий", "Жемчужная россыпь", "Хрустальные стрелки", "Он не перезвонил", "После свидания", "Баронесса де Синяк", "Валентинка", "", "Ледяное кружево"],
-	"lashes": ["Натуральные"],
+	"lashes": ["Лисий эффект", "Лучики", "Карамельные", "Кукольные", "Белоснежные", "Лаймовые"],
 }
 const ACCESSORY_SLOTS := {
 	"earrings": [
@@ -566,7 +566,6 @@ static func _build_items() -> Dictionary:
 		items[id] = {"title": EXTRA_HAIR[id], "tab": 1, "slots": ["hair"], "tags": [],
 			"icon": hair, "layer": hair}
 	for slot in SHADES:
-		var makeup_slot: String = "eyes" if slot == "eyeliner" else slot
 		for i in SHADES[slot].size():
 			# Сохраняем номера остальных предметов в сохранениях.
 			if SHADES[slot][i] == "":
@@ -577,8 +576,9 @@ static func _build_items() -> Dictionary:
 			if id == "tone05":
 				path = "res://wardrobe/beauty/portrait/" + id
 			var icon: Texture2D = load("res://wardrobe/beauty/" + id + "-card.png")
-			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [makeup_slot], "tags": [],
-				"category": makeup_slot,
+			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [slot], "tags": [],
+				"category": slot,
+				"face_paint": slot == "lashes",
 				"icon": icon,
 				"layer": load(path + ".png")}
 	for tab in LOOK_ACCESSORIES:
