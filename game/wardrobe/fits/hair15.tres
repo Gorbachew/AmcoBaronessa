@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+4: Vector2(5.944775, -22.45804),
+5: Vector2(1.3210611, -10.568489),
+30: Vector2(-0.66053057, 4.623714),
+32: Vector2(6.6053057, -6.6053057),
+33: Vector2(0.66053057, 13.210611)
+},
+"id": "hair15",
+"pins": [],
+"pivot": Vector2(421, 307),
+"pos": Vector2(15, -75),
+"rect": Rect2(47, 0, 748, 614),
+"scale": Vector2(0.7106813, 0.7106813),
+"source": "fd6598387ad07219549d91f20130ebff4627def3cc66c4bf7aeea43a58946a60",
+"version": 1
+}

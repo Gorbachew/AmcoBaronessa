@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "backstage-clip",
+"pins": [],
+"pivot": Vector2(368, 99),
+"pos": Vector2(13, -2),
+"rect": Rect2(337, 56, 62, 86),
+"scale": Vector2(0.7106814, 0.7106814),
+"source": "f84561ec4c3ecf8848a4f57f799dfd97b806906cb5ad23416ffa8e57286cc8d9",
+"version": 1
+}

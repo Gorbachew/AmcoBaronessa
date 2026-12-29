@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "hair01",
+"pins": [],
+"pivot": Vector2(445.5, 299.5),
+"pos": Vector2(-3, -87),
+"rect": Rect2(99, 0, 693, 599),
+"scale": Vector2(0.71068114, 0.71068114),
+"source": "3e1a7b99db60a99a928ed8a7ab55beb8f20c4958ffd8047b6f2a114d912935a5",
+"version": 1
+}

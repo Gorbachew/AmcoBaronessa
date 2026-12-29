@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "clutch",
+"pins": [],
+"pivot": Vector2(734, 1002.5),
+"pos": Vector2(-1, -25),
+"rect": Rect2(625, 910, 218, 185),
+"scale": Vector2(1, 1),
+"source": "be16c958a2970acf3c114f46fa91291a2085068e6320aca9f9e71375ddf6d3e2",
+"version": 1
+}

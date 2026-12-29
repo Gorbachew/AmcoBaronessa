@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+85: Vector2(0, 1.2245916)
+},
+"id": "stage-bib",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(8, 3),
+"rect": Rect2(332, 243, 240, 233),
+"scale": Vector2(1, 1),
+"source": "db1a6a5901ce06a16890220e103eb60c633b9ca1e320772a643957c4f955376c",
+"version": 1
+}

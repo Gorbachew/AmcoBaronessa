@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+2: Vector2(-0.46942675, -10.327389),
+47: Vector2(-12.778346, 1.4198163),
+56: Vector2(-23.426968, -1.0648621),
+65: Vector2(-31.451591, -4.2248406)
+},
+"id": "resort-swim",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-15, -2),
+"rect": Rect2(218, 272, 504, 651),
+"scale": Vector2(1, 1),
+"source": "c24d5ce18c3275704b6760caf19f3f625d5e153952d463b34bafd988e5769961",
+"version": 1
+}

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(281.4223, 565.9486, 650.9647, 525.968, 631.4564, 613.6095, 597.6714, 622.7794, 549.1406, 630.86566, 501.91446, 636.3034, 443.7138, 638.15076, 393.3484, 635.71185, 348.25317, 630.0221, 312.29135, 623.2075, 281.4223, 614.93225)],
+"delta": {},
+"id": "cocoa-joggers",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(144, 601, 613, 983),
+"scale": Vector2(1, 1),
+"source": "2a9cbec703c70eac84e72e6eff512c48d214efc660434bd16550f0bd454cae34",
+"version": 1
+}

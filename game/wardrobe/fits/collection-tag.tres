@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(472.81567, 232.66318, 511.19565, 232.66318, 515.0336, 267.84482, 472.81567, 271.04315)],
+"delta": {
+16: Vector2(-4.797498, 4.477665),
+24: Vector2(0, 1.9189993),
+25: Vector2(-0.31983325, 5.756998),
+33: Vector2(-0.95949966, 3.8379986),
+34: Vector2(-1.599166, 7.036331),
+42: Vector2(0, 3.198332)
+},
+"id": "collection-tag",
+"pins": [],
+"pivot": Vector2(464.5, 315.5),
+"pos": Vector2(-3, 19),
+"rect": Rect2(379, 237, 171, 157),
+"scale": Vector2(1.2762814, 1.2762814),
+"source": "81cb781aebb0a31d4d50fee9d6d287c6cf9c14f819ced7313be527fc9ca18193",
+"version": 1
+}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": -2.1999999999999886,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "painted-lagoon-mask",
+"pins": [],
+"pivot": Vector2(455.5, 142),
+"pos": Vector2(-35, -26),
+"rect": Rect2(356, 93, 199, 98),
+"scale": Vector2(1.4071, 1.4071),
+"source": "5edbf19efc21e9370d7e55a07d98edea94a1a5d104589d857666584ef0a8165f",
+"version": 1
+}

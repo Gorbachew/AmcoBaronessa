@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(416.29077, 479.0865, 529.5929, 479.0865, 654.2253, 595.2212, 626.70337, 605.5636, 566.20654, 617.8175, 481.1364, 622.98987, 392.3575, 621.3563, 334.98688, 609.671, 272.7747, 594.277)],
+"delta": {},
+"id": "painted-washed-wrap",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-2, 50),
+"rect": Rect2(124, 578, 679, 431),
+"scale": Vector2(1, 1),
+"source": "cc080c45b19cc94c35f15eb51a3f3a5bfd66a9b1444b6002d4621075ffdf1dbf",
+"version": 1
+}

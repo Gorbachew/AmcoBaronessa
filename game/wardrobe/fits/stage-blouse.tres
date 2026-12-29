@@ -1,0 +1,45 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(377.96402, 227.93707, 498.93848, 229.97806, 512.0008, 324.01154, 377.96402, 326.46072)],
+"delta": {
+46: Vector2(8.567273, 22.84606),
+47: Vector2(7.8533335, 13.564849),
+55: Vector2(-22.84606, 3.569697),
+56: Vector2(-12.850909, 9.281212),
+64: Vector2(-20.704243, 6.4254546),
+73: Vector2(-12.13697, 9.281212)
+},
+"id": "stage-blouse",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(19, -25),
+"rect": Rect2(16, 238, 790, 642),
+"scale": Vector2(1, 1),
+"source": "bb2d7a1cf174bef765d120f3b6bbb51633a7d94ca75fe84e9dffa15a6730496b",
+"version": 1,
+"wrists": [{
+"after": PackedVector2Array(400, 555, 400, 733, 172, 733),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(209.83772, 674.54913, 225, 654.32623, 250.14262, 631.082, 295, 597),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}, {
+"after": PackedVector2Array(810, 1030, 650, 1030),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(683, 833, 713, 833, 748, 833, 785, 833),
+"mode": 5,
+"offset": Vector2(-7.6728215, 6.2917137),
+"wrist": true
+}]
+}

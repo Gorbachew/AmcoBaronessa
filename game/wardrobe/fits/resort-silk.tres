@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+2: Vector2(-10.35086, -7.245602),
+3: Vector2(-9.315774, -8.280688),
+4: Vector2(-3.1052582, -14.491204),
+5: Vector2(6.7280593, -7.763145),
+10: Vector2(-2.587715, 0),
+11: Vector2(-5.6929736, -1.5526291),
+12: Vector2(-7.763145, -4.657887),
+13: Vector2(0.517543, -1.035086),
+21: Vector2(-11.385947, -2.587715)
+},
+"id": "resort-silk",
+"pins": [],
+"pivot": Vector2(469, 231.5),
+"pos": Vector2(-10, 2),
+"rect": Rect2(327, 0, 284, 463),
+"scale": Vector2(0.90702945, 0.90702945),
+"source": "661214686097ffe23c841ab6264dfb9d67d9868f73290a1fafabd93b790d36d5",
+"version": 1
+}

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 3.5999999999999943,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "evening-necklace",
+"pins": [],
+"pivot": Vector2(463.5, 291),
+"pos": Vector2(-6, 13),
+"rect": Rect2(368, 237, 191, 108),
+"scale": Vector2(1.2762814, 1.2762814),
+"source": "b40e985d7d0b4af66d820729fe2c538c7ca199ae9cb60a18239018ac30b7095a",
+"version": 1
+}

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(608.2317, 619.0841, 664.56287, 619.0841, 665.5017, 677.7624, 644.49585, 682.4567, 608.2317, 675.4153), PackedVector2Array(258.74347, 633.63635, 315.07465, 633.63635, 315.07465, 689.9675, 282.09836, 697.0089, 258.27405, 692.31464)],
+"delta": {},
+"id": "look-silver-buckle",
+"pins": [],
+"pivot": Vector2(462.5, 712.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(226, 663, 473, 99),
+"scale": Vector2(1, 1),
+"source": "276b6e3cc09ff947294d628a137d977e08faf9102016047e00b536bea5c26278",
+"version": 1
+}

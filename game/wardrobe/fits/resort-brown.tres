@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": -2.0999999999999943,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "resort-brown",
+"pins": [],
+"pivot": Vector2(455.5, 142),
+"pos": Vector2(-5, 6),
+"rect": Rect2(359, 101, 193, 82),
+"scale": Vector2(1, 1),
+"source": "716e6e975de9e7d5dd373e2d1d2ffdab73707d54870869741e3a226d320531bd",
+"version": 1
+}

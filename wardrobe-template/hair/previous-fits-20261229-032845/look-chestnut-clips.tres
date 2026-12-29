@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "look-chestnut-clips",
+"pins": [],
+"pivot": Vector2(469, 100),
+"pos": Vector2(-17, 166),
+"rect": Rect2(385, 0, 168, 200),
+"scale": Vector2(2.78596, 2.78596),
+"source": "e408c022bf409cd27fb1721201ce3e23de16ed01f2616545c1a6a8676ad07ed9",
+"version": 1
+}

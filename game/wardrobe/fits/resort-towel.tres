@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "resort-towel",
+"pins": [],
+"pivot": Vector2(470, 229),
+"pos": Vector2(-15, -122),
+"rect": Rect2(306, 0, 328, 458),
+"scale": Vector2(0.7106812, 0.7106812),
+"source": "739ded814df2283b6f057af6d5f8d1cd54a5fd203eb2872418e0a9363c635a12",
+"version": 1
+}

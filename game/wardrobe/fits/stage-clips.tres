@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "stage-clips",
+"pins": [],
+"pivot": Vector2(457.5, 104),
+"pos": Vector2(-4, 9),
+"rect": Rect2(323, 64, 269, 80),
+"scale": Vector2(0.78352624, 0.78352624),
+"source": "b354194d170ca6b5cf6e2464d2e0f462829977536c3714ece947eff92ec6853c",
+"version": 1
+}

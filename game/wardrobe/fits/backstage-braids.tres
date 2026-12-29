@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+88: Vector2(3.3911202, -2.712896),
+97: Vector2(8.816912, -0.678224),
+100: Vector2(-7.460464, 0.678224),
+106: Vector2(18.312048, 1.3564479),
+109: Vector2(-16.9556, 11.529809),
+115: Vector2(31.876528, 12.886256)
+},
+"id": "backstage-braids",
+"pins": [],
+"pivot": Vector2(469, 197.5),
+"pos": Vector2(-16, -108),
+"rect": Rect2(242, 0, 454, 395),
+"scale": Vector2(0.39573395, 0.39573395),
+"source": "ad5d00c0f84f06ce1d16cd1b2cf9592f0c245f935e73e52a7b22fc5a20bf16a4",
+"version": 1
+}

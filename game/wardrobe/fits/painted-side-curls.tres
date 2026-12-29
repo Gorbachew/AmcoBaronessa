@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+41: Vector2(4.564729, -2.2823646),
+50: Vector2(5.1353207, -7.417685),
+56: Vector2(-13.694187, 6.8470936),
+59: Vector2(15.976551, -1.1411824)
+},
+"id": "painted-side-curls",
+"pins": [],
+"pivot": Vector2(469.5, 256.5),
+"pos": Vector2(14, -52),
+"rect": Rect2(278, 3, 383, 507),
+"scale": Vector2(0.8227025, 0.8227025),
+"source": "8a27b054691ed6fd64900c05d2babd7365194235931f101f91269d41ad5fe2c7",
+"version": 1
+}

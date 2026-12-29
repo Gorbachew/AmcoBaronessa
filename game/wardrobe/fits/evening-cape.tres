@@ -1,0 +1,45 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{
+"after": PackedVector2Array(265, 646, 265, 668, 235, 698, 72, 705),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(186.66226, 663.60614, 186.16162, 633.1359, 205.36368, 626.0434, 248.39388, 624.4934),
+"mode": 5,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836),
+"hand": 0,
+"line": PackedVector2Array(712.3099, 832.26373, 729.01074, 804.645, 737.94586, 798.9351, 759.9964, 807.1297),
+"mode": 5,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+2: Vector2(-47.20924, -30.213913),
+5: Vector2(75.577705, -10.256974),
+6: Vector2(51.82471, -17.274904),
+10: Vector2(-14.162772, -7.5534782),
+11: Vector2(-19.82788, -21.716251),
+15: Vector2(18.354586, -4.8585668),
+24: Vector2(27.531878, 3.7788851),
+33: Vector2(43.432503, 10.386033)
+},
+"id": "evening-cape",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(0, 336, 933, 1311),
+"scale": Vector2(1, 1),
+"source": "51968f3f87088eea7e194ce5c0f91c821e2fdd35c05c8239aeb93bb5af3524f8",
+"version": 1
+}

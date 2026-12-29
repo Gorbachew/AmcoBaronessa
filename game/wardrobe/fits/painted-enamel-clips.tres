@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "painted-enamel-clips",
+"pins": [],
+"pivot": Vector2(454.5, 99),
+"pos": Vector2(-1, 4),
+"rect": Rect2(331, 69, 247, 60),
+"scale": Vector2(0.8227025, 0.8227025),
+"source": "89c76fe37567a9d7c7c7eff83b256322e76109a72dcf725c141d58da7b6a04d5",
+"version": 1
+}

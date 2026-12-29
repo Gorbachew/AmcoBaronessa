@@ -1,0 +1,41 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(399.3825, 288.22778, 396.8368, 265.05392, 395.84167, 235.06093, 408.3312, 206.5806, 506.85483, 206.5806, 524.5974, 231.80005, 526.5596, 261.76978, 522.0235, 302.77438, 524.9175, 330.55618, 405.86813, 317.4197)],
+"delta": {
+65: Vector2(-15.599576, -9.852364),
+74: Vector2(-23.80988, -13.957516)
+},
+"id": "painted-graphite-fur",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(0, 222, 853, 648),
+"scale": Vector2(1, 1),
+"source": "edc84d1a8caea4c6891a9bb551dcc9435e9146a62f1ecaf8e5ed412c99e481d1",
+"version": 1,
+"wrists": [{
+"after": PackedVector2Array(400, 555, 400, 733, 172, 733),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(235.08472, 694.6529, 237.2051, 665.5108, 254.8777, 634.9802, 295, 597),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}, {
+"after": PackedVector2Array(810, 1030, 650, 1030),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(692.858, 846.6134, 712.06116, 837.22485, 742.3669, 829.24457, 782.6529, 839.10254),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}]
+}

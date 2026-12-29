@@ -1,0 +1,21 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(303.36185, 551.3557, 362.5253, 538.82324, 432.85062, 536.6875, 496.95627, 535.8568, 575.0748, 538.35376, 622.8376, 544.65344, 523.048, 628.0597, 433.6841, 628.0597)],
+"delta": {
+100: Vector2(-7.4049373, -0.3702469)
+},
+"id": "brunch-ring-bandeau",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-4, 80),
+"rect": Rect2(267, 328, 422, 230),
+"scale": Vector2(1.1024998, 1.1024998),
+"source": "981c9f93c767ea2018032bb0a078cfff2aac3f846071d271e1567bbc4ca4e22e",
+"version": 1
+}

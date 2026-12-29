@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+59: Vector2(18.47987, 10.988031),
+60: Vector2(-0.998912, 2.49728),
+66: Vector2(-23.973886, 0.998912),
+68: Vector2(13.485312, 16.482048),
+69: Vector2(21.476606, 9.98912),
+75: Vector2(-16.981503, 1.997824),
+77: Vector2(25.472256, 14.484224),
+78: Vector2(29.967358, 5.4940157),
+84: Vector2(-7.4918394, 3.995648),
+86: Vector2(15.982592, 5.4940157)
+},
+"id": "painted-mullet",
+"pins": [],
+"pivot": Vector2(469.5, 256),
+"pos": Vector2(-22, -96),
+"rect": Rect2(266, 2, 407, 508),
+"scale": Vector2(0.7106814, 0.7106814),
+"source": "8434d5d66fe0215b848f36f616c6d36b917d2acf4e4de30334cc4c7638937038",
+"version": 1
+}

@@ -35,6 +35,8 @@ var drag := ""
 var pan_start := Vector2.ZERO
 var start := Vector2.ZERO
 var snapshot := {}
+var free_mode := false
+var handle_base := {}
 var radius := 0.0
 var linked := false
 
@@ -441,14 +443,19 @@ func rebuild():
 				button(body,"Удалить вырез",remove_cut)
 			status.text="Перетащите контур или точку. Двойной щелчок по краю добавляет точку. Delete удаляет точку."
 		2:
+			toggle(body,"Свободная точка",free_mode,toggle_free)
 			field("radius","Радиус, px",0,300)
-			var r := row(body)
-			button(r,"Закрепить",pins.bind(true))
-			button(r,"Открепить",pins.bind(false))
-			button(r,"Сбросить точки",pins.bind(null))
+			if not free_mode:
+				var r := row(body)
+				button(r,"Закрепить",pins.bind(true))
+				button(r,"Открепить",pins.bind(false))
+				button(r,"Сбросить точки",pins.bind(null))
 			button(body,"Уплотнить сетку   •   %d × %d"%[current.cols,current.cols*1.5],denser)
 			button(body,"Сбросить сетку",func(): guard(reset_part))
-			status.text="Shift + щелчок — несколько точек. Золотые точки закреплены."
+			if free_mode:
+				status.text="Тяните ткань. Колесо — радиус, Ctrl + колесо — масштаб. Delete убирает метку."
+			else:
+				status.text="Shift + щелчок — несколько точек. Золотые точки закреплены."
 	refresh()
 
 func choose_side(i):
@@ -481,6 +488,9 @@ func reset_part():
 	if tab==1:
 		set_mask({})
 	else:
+		if tab==2:
+			current.erase("handles")
+			point=-1
 		for key in (["cols","delta","pins","rect"] if tab==2 else ["pos","scale","pivot","angle"]):
 			current[key]=defaults.duplicate(true)[key]
 	selected.clear()
@@ -513,21 +523,124 @@ func denser():
 		status.text="Максимальная плотность"
 		return
 	var old := current.duplicate(true)
-	current.cols*=2
-	current.delta={}
-	current.pins=[]
-	for i in count():
-		var v := preload("fit_mesh.gd").displacement(old,Data.vertex(current,i))
-		if v!=Vector2.ZERO:
-			current.delta[i]=v
-	for i in old.pins:
-		current.pins.append(2*(i%(old.cols+1))+2*floori(float(i)/(old.cols+1))*(current.cols+1))
+	refine_grid(old)
 	selected.clear()
 	if not legal_mesh():
 		current=old
 		status.text="Нельзя уплотнить сетку без пересечений"
 	commit(old)
 	rebuild()
+
+func refine_grid(old: Dictionary):
+	current.cols*=2
+	current.delta={}
+	current.pins=[]
+	var triangular: bool= current.id in Igor.DIRECT_LAYERS or current.id not in model.outfit_layers
+	var w: int=current.cols+1
+	for i in count():
+		var v := preload("fit_mesh.gd").displacement(old,Data.vertex(current,i))
+		# Direct layers use the diagonal between opposite corners, not bilinear sampling.
+		var y := floori(float(i)/w)
+		if triangular and (i%w)%2 and y%2:
+			var a := floori(y*0.5)*(int(old.cols)+1)+floori((i%w)*0.5)
+			v=(old.delta.get(a,Vector2.ZERO)+old.delta.get(a+old.cols+2,Vector2.ZERO))*0.5
+		if v!=Vector2.ZERO:
+			current.delta[i]=v
+	for i in old.pins:
+		current.pins.append(2*(i%(old.cols+1))+2*floori(float(i)/(old.cols+1))*(current.cols+1))
+
+func toggle_free(enabled: bool):
+	free_mode=enabled
+	point=-1
+	selected.clear()
+	if enabled and radius==0:
+		radius=40
+	rebuild()
+
+# Material coordinates stay attached to the fabric as the grid moves.
+func binding_at(h: Vector2) -> Dictionary:
+	var cell := h*Vector2(current.cols,current.cols*1.5)
+	var corner := cell.floor().min(Vector2(current.cols-1,current.cols*1.5-1))
+	var f := cell-corner
+	var w: int=current.cols+1
+	var i := int(corner.x)+int(corner.y)*w
+	var middle := i+1 if f.x>=f.y else i+w
+	return {i:1.0-maxf(f.x,f.y),middle:absf(f.x-f.y),i+w+1:minf(f.x,f.y)}
+
+func handle_pos(h: Vector2) -> Vector2:
+	var binding := binding_at(h)
+	var pos := Vector2.ZERO
+	for i in binding:
+		pos+=Data.vertex(current,i)*binding[i]
+	return pos
+
+func material_at(pos: Vector2) -> Vector2:
+	var w: int=current.cols+1
+	for i in count():
+		if i%w==0 or i<w:
+			continue
+		var a := Data.vertex(current,i-w-1)
+		var c := Data.vertex(current,i)
+		for j in [i-w,i-1]:
+			var b := Data.vertex(current,j)
+			var f := Transform2D(b-a,c-a,a).affine_inverse()*pos
+			if f.x>=-0.00001 and f.y>=-0.00001 and f.x+f.y<=1.00001:
+				var local := Vector2(f.y,f.y)+(Vector2.RIGHT if j==i-w else Vector2.DOWN)*f.x
+				var corner := Vector2(i%w-1,floori(float(i)/w)-1)
+				return ((corner+local)/Vector2(w-1,current.cols*1.5)).clamp(Vector2.ZERO,Vector2.ONE)
+	return Vector2.INF
+
+func pick_handle():
+	var t := Data.transform(current)
+	var pos := t.affine_inverse()*((start-origin)/zoom)
+	point=-1
+	var best := 12.0
+	for n in current.get("handles",[]).size():
+		var dist := t.basis_xform(handle_pos(current.handles[n])-pos).length()*zoom
+		if dist<best:
+			point=n
+			best=dist
+	if point<0:
+		if material_at(pos)==Vector2.INF:
+			status.text="Поставьте точку внутри сетки"
+			refresh()
+			return
+		while current.cols<32 and Data.step(current).length()>maxf(radius,12):
+			var old := current.duplicate(true)
+			refine_grid(old)
+			if not legal_mesh():
+				current=old
+				break
+		var h := material_at(pos)
+		if h==Vector2.INF:
+			current=snapshot
+			refresh()
+			return
+		if not current.has("handles"):
+			current.handles=[]
+		point=current.handles.size()
+		current.handles.append(h)
+	handle_base=current.duplicate(true)
+	drag="handle"
+	refresh()
+
+func pull_handle(delta: Vector2):
+	var binding := binding_at(current.handles[point])
+	var center := handle_pos(current.handles[point])
+	var weights := {}
+	var response := 0.0
+	for i in count():
+		if i in current.pins:
+			continue
+		var dist := center.distance_to(Data.vertex(current,i))
+		var weight := 1.0-smoothstep(0,radius,dist) if radius>0 else 0.0
+		weight=maxf(weight,binding.get(i,0.0))
+		if weight>0:
+			weights[i]=weight
+			response+=weight*binding.get(i,0.0)
+	# Match cursor motion at the interpolated point, limiting gain near pins.
+	for i in weights:
+		current.delta[i]=current.delta.get(i,Vector2.ZERO)+delta*weights[i]/maxf(response,0.25)
 
 func field(key,text,low,high):
 	var r := row(body)
@@ -716,7 +829,17 @@ func _paint():
 				overlay.draw_line(p,screen(i-1),Color(CYAN,0.65),1.5,true)
 			if i>=w:
 				overlay.draw_line(p,screen(i-w),Color(CYAN,0.65),1.5,true)
-			dot(p,GOLD if i in current.pins else Color.HOT_PINK if i in selected else CYAN)
+			if not free_mode or i in current.pins:
+				dot(p,GOLD if i in current.pins else Color.HOT_PINK if i in selected else CYAN)
+
+		if free_mode:
+			for n in current.get("handles",[]).size():
+				var pos := origin+zoom*(Data.transform(current)*handle_pos(current.handles[n]))
+				if point==n and radius>0:
+					overlay.draw_set_transform(pos,deg_to_rad(current.angle),current.scale)
+					overlay.draw_arc(Vector2.ZERO,radius*zoom,0,TAU,64,Color(Color.HOT_PINK,0.8),1.5,true)
+					overlay.draw_set_transform(Vector2.ZERO)
+				dot(pos,Color.HOT_PINK if point==n else Color.WHITE)
 
 func dot(p,color):
 	overlay.draw_circle(p,6,INK,true,-1,true)
@@ -727,15 +850,27 @@ func _mouse(e):
 		if drag=="pan":
 			origin+=e.relative
 			refresh()
-		elif drag in ["move","mesh","line","point","cut"]:
+		elif drag in ["move","mesh","handle","line","point","cut"]:
 			move_by((e.position-start)/zoom)
 		return
 	if not e is InputEventMouseButton:
 		return
+	if tab==2 and free_mode and e.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN] and (not e.ctrl_pressed or drag=="handle"):
+		if e.pressed:
+			radius=clampf(radius+(5 if e.button_index==MOUSE_BUTTON_WHEEL_UP else -5),0,300)
+			if drag=="handle":
+				move_by((e.position-start)/zoom)
+			else:
+				refresh()
+		return
 	if not e.pressed:
+		if drag=="handle" and e.button_index!=MOUSE_BUTTON_LEFT:
+			return
 		if drag and drag!="slider":
 			if drag!="pan":
 				commit(snapshot)
+			if drag=="handle" and snapshot.cols!=current.cols:
+				rebuild()
 			drag=""
 		return
 	if drag:
@@ -769,6 +904,9 @@ func _mouse(e):
 			else:
 				drag="move"
 		elif tab==2:
+			if free_mode:
+				pick_handle()
+				return
 			var best := 14.0
 			var hit := -1
 			for i in count():
@@ -857,7 +995,7 @@ func move_by(v: Vector2):
 			refresh()
 		return
 	var last := current
-	current=snapshot.duplicate(true)
+	current=(handle_base if drag=="handle" else snapshot).duplicate(true)
 	if tab==0:
 		current.pos+=v.round()
 	elif tab==1:
@@ -869,16 +1007,21 @@ func move_by(v: Vector2):
 		apply_arm(a)
 	else:
 		var delta := Data.transform(current).affine_inverse().basis_xform(v)
-		for i in count():
-			if i in current.pins:
-				continue
-			var weight := 1.0 if i in selected else 0.0
-			if radius>0:
-				for j in selected:
-					var dist := Data.vertex(snapshot,i).distance_to(Data.vertex(snapshot,j))
-					weight=maxf(weight,1-smoothstep(0,radius,dist))
-			if weight>0:
-				current.delta[i]=current.delta.get(i,Vector2.ZERO)+delta*weight
+		if free_mode:
+			if point<0 or point>=current.get("handles",[]).size():
+				return
+			pull_handle(delta)
+		else:
+			for i in count():
+				if i in current.pins:
+					continue
+				var weight := 1.0 if i in selected else 0.0
+				if radius>0:
+					for j in selected:
+						var dist := Data.vertex(snapshot,i).distance_to(Data.vertex(snapshot,j))
+						weight=maxf(weight,1-smoothstep(0,radius,dist))
+				if weight>0:
+					current.delta[i]=current.delta.get(i,Vector2.ZERO)+delta*weight
 		if not legal_mesh():
 			current=last
 			status.text="Достигнут предел изгиба ячейки"
@@ -895,6 +1038,8 @@ func _input(e):
 				origin=pan_start
 			else:
 				current=snapshot
+				if drag=="handle":
+					point=-1
 			drag=""
 			refresh()
 		get_viewport().set_input_as_handled()
@@ -907,6 +1052,13 @@ func _input(e):
 			history(e.keycode==KEY_Y)
 	elif e.keycode==KEY_ESCAPE:
 		guard(queue_free)
+	elif e.keycode==KEY_DELETE and tab==2 and free_mode and point>=0:
+		var old := current.duplicate(true)
+		current.handles.remove_at(point)
+		if current.handles.is_empty():
+			current.erase("handles")
+		point=-1
+		commit(old)
 	elif e.keycode==KEY_DELETE and tab==3 and point>=0 and current.has("cuts"):
 		var old := current.duplicate(true)
 		var poly: PackedVector2Array=current.cuts[cut_index].duplicate()

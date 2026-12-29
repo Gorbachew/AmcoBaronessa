@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+48: Vector2(-15.706667, 4.9975758),
+50: Vector2(13.564849, 2.8557575),
+57: Vector2(-12.13697, 1.4278787),
+59: Vector2(13.564849, 2.8557575)
+},
+"id": "brunch-waves",
+"pins": [],
+"pivot": Vector2(469.5, 236),
+"pos": Vector2(-18, 9),
+"rect": Rect2(266, 0, 407, 472),
+"scale": Vector2(1, 1),
+"source": "edb7c52f2f124206e0f21e61fb54d7d8c6f317fb32d8548d44d4a6bf39be7cc1",
+"version": 1
+}
