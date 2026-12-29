@@ -1,46 +1,5 @@
 extends RefCounted
 
-const PLAIN_LIDS := preload("beauty/portrait/eyes01.png")
-
-
-# The two looks share the same opacity mask before the white rays are added.
-static func mandarin(texture: Texture2D) -> Texture2D:
-	var mask := PLAIN_LIDS.get_image()
-	var source := texture.get_image()
-	if source.is_compressed():
-		source.decompress()
-	if mask.is_compressed():
-		mask.decompress()
-	var result := source.duplicate() as Image
-	for y in range(144, 329):
-		for x in range(131, 675):
-			var alpha := mask.get_pixel(x, y).a
-			if source.get_pixel(x, y).a <= alpha:
-				continue
-			if alpha == 0:
-				result.set_pixel(x, y, Color.TRANSPARENT)
-				continue
-			var color := Color(0, 0, 0, 0)
-			var weight := 0.0
-			for direction in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-				for distance in range(1, 21):
-					var p: Vector2i = Vector2i(x, y) + direction * distance
-					var sample_color := source.get_pixelv(p)
-					if sample_color.a == 0:
-						break
-					if sample_color.a <= mask.get_pixelv(p).a:
-						var w := 1.0 / (distance * distance)
-						color += sample_color * w
-						weight += w
-						break
-			if weight > 0:
-				color = color / weight
-			else:
-				color = Color("ff7509")
-			color.a = alpha
-			result.set_pixel(x, y, color)
-	return ImageTexture.create_from_image(result)
-
 # Inner corner, lid, outer corner, liner and foil.
 const COLORS := {
 	"eyes08": ["fff0bb", "efa335", "49200e", "100b10", "fff5c3"],

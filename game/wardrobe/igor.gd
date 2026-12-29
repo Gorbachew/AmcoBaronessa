@@ -634,7 +634,7 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 				_eye_looks[look] = ImageTexture.create_from_image(crop)
 			else:
 				var portrait: Texture2D = load("res://wardrobe/beauty/portrait/" + look + ".png")
-				_eye_looks[look] = EyeLooks.mandarin(portrait) if look == "eyes15" else portrait
+				_eye_looks[look] = portrait
 		draw_mesh(_shadow_mesh, _eye_looks[look], Transform2D(0.0, offset + Vector2(50, 80)), tint)
 		return
 	if item.has("uniform_cuffs") or item.has("blazer_cuffs"):
