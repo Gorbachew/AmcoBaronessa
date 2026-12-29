@@ -11,7 +11,7 @@ static var cache := {}
 const VEILS := {
 	"tone04": Color(0.71,0.31,0.17,0.18), "tone05": Color(0.89,0.61,0.46,0.24),
 	"tone07": Color(0.70,0.31,0.12,0.26),
-	"tone09": Color(1.0,0.82,0.70,0.13),
+	"tone09": Color(0.94,0.81,0.74,0.08),
 }
 
 
@@ -48,8 +48,8 @@ static func portrait_brows(detail: Texture2D) -> Texture2D:
 	# Each point gives x and two skin samples outside the hairs, above the eyelid.
 	for guides in [
 		[Vector3(88,276,320), Vector3(130,250,297), Vector3(160,244,293),
-			Vector3(220,254,307), Vector3(267,268,325), Vector3(299,280,333)],
-		[Vector3(363,265,330), Vector3(398,253,320), Vector3(440,233,301),
+			Vector3(220,254,307), Vector3(267,268,325), Vector3(299,280,333), Vector3(331,280,333)],
+		[Vector3(332,265,330), Vector3(363,265,330), Vector3(398,253,320), Vector3(440,233,301),
 			Vector3(475,222,285), Vector3(512,219,275), Vector3(545,226,280), Vector3(593,254,302)]
 	]:
 		for i in range(1, guides.size()):
@@ -59,27 +59,39 @@ static func portrait_brows(detail: Texture2D) -> Texture2D:
 				var bounds := a.lerp(b, inverse_lerp(a.x,b.x,x))
 				bounds.y -= 14.0
 				var edge := smoothstep(0.0, 15.0, minf(x-guides.front().x, guides.back().x-x))
+				edge *= smoothstep(0.0, 52.0, absf(x-331.5))
 				var upper := Color(0,0,0,0)
 				var lower := Color(0,0,0,0)
 				for dx in range(-10,11):
 					for dy in range(3):
 						upper += face.get_pixel(x+dx, int(bounds.y)-dy)
 						lower += face.get_pixel(x+dx, int(bounds.z)+dy)
-				# Transfer fine forehead texture without copying its lighting.
-				var sample_x := clampi(x, 135, 535)
-				if x < 135 or x > 535:
-					sample_x = 2 * sample_x - x
 				for y in range(int(bounds.y), int(bounds.z)):
-					var t := smoothstep(bounds.y, bounds.z, y)
+					var t := inverse_lerp(bounds.y, bounds.z, y)
 					var color := upper.lerp(lower,t) / 63.0
-					var sy := 210 - absi(y - 275)
-					var local := Color(0,0,0,0)
-					for dx in [-4,0,4]:
-						for dy in [-4,0,4]:
-							local += face.get_pixel(sample_x+dx,sy+dy)
-					color += (face.get_pixel(sample_x,sy) - local / 9.0) * 0.85
 					color.a = edge * smoothstep(0.0, 24.0, y-bounds.y) * smoothstep(0.0, 12.0, bounds.z-y)
 					patch.set_pixel(x,y,color)
+	# Blend lighting across the forehead before restoring the fine skin grain.
+	var light := face.get_region(Rect2i(60,180,560,180))
+	light.blend_rect(patch,Rect2i(60,180,560,180),Vector2i.ZERO)
+	light.resize(16,12,Image.INTERPOLATE_LANCZOS)
+	light.resize(560,180,Image.INTERPOLATE_CUBIC)
+	for x in range(88,593):
+		var sx := 135 + absi(x-135) if x < 535 else 1070-x
+		for y in range(205,334):
+			var color := patch.get_pixel(x,y)
+			if color.a == 0.0:
+				continue
+			var opacity := color.a
+			color = color.lerp(light.get_pixel(x-60,y-180),0.88)
+			var sy := 155 + (y-205) % 62
+			var local := Color(0,0,0,0)
+			for dx in [-4,0,4]:
+				for dy in [-4,0,4]:
+					local += face.get_pixel(sx+dx,sy+dy)
+			color += face.get_pixel(sx,sy) - local / 9.0
+			color.a = opacity
+			patch.set_pixel(x,y,color)
 	patch.fix_alpha_edges()
 	bare_patch = ImageTexture.create_from_image(patch)
 	return bare_patch
@@ -193,12 +205,129 @@ static func _frost_color(p: Vector2) -> Color:
 	return Color(0.48, 0.26, 0.21, 0.12 * contour).blend(Color(0.96, 0.34, 0.45, warmth))
 
 
-static func frost_card() -> Texture2D:
-	var card := preload("beauty/tone05-card.png").get_image()
-	for y in range(95, card.get_height()):
+# Face coordinates and soft radii keep the pattern fixed at both display scales.
+const FRECKLES := [
+	Vector3(99,159,1.2), Vector3(105,166,1.5), Vector3(111,157,1.0),
+	Vector3(116,162,1.7), Vector3(119,170,1.1), Vector3(124,159,1.3),
+	Vector3(129,165,1.4), Vector3(136,161,1.1), Vector3(141,166,1.3),
+	Vector3(146,160,1.6), Vector3(151,163,1.1), Vector3(156,157,1.2),
+	Vector3(161,164,1.5), Vector3(169,159,1.0), Vector3(176,164,1.3),
+	Vector3(181,156,1.6), Vector3(187,161,1.1), Vector3(190,168,1.4),
+	Vector3(195,155,1.2), Vector3(201,160,1.7), Vector3(207,153,1.1)
+]
+
+
+static func _freckle_color(p: Vector2) -> Color:
+	var left := p.x < 152
+	var d := p - (Vector2(111, 169) if left else Vector2(193, 165))
+	d.y += d.x * (-0.22 if left else 0.22)
+	var blush := 1.0 - smoothstep(0.0, 1.0, (d / Vector2(29, 19)).length())
+	var sheen := 1.0 - smoothstep(0.0, 1.0, ((d + Vector2(0, 10)) / Vector2(20, 7)).length())
+	var tint := Color(0.95, 0.39, 0.44, 0.14 * blush).blend(Color(1.0, 0.89, 0.76, 0.18 * sheen))
+	if p.y >= 151 and p.y <= 172:
+		for dot: Vector3 in FRECKLES:
+			var distance := p.distance_to(Vector2(dot.x, dot.y))
+			if distance < dot.z:
+				var opacity := (0.18 + 0.09 * dot.z) * (1.0 - smoothstep(0.2, dot.z, distance))
+				return tint.blend(Color(0.48, 0.24, 0.13, opacity))
+	return tint
+
+
+# Keep the nose highlight. Brows are drawn separately above the foundation.
+static func _skin_weight(p: Vector2) -> float:
+	var nose := (p - Vector2(152, 175)) / Vector2(23, 16)
+	return smoothstep(0.55, 1.0, nose.length())
+
+
+static func portrait_tone(id: String) -> Texture2D:
+	var key := id + "_portrait"
+	if cache.has(key):
+		return cache[key]
+	var base := preload("beauty/tone04.png") if id == "tone04" else preload("beauty/portrait/tone05.png")
+	var paint := base.get_image()
+	for y in range(544):
+		for x in range(720):
+			var p := Vector2(x, y) / 4.0 + Vector2(65, 55)
+			var weight := _skin_weight(p)
+			if id == "tone04":
+				# The slicked-back hairstyle exposes the edge of the painted forehead.
+				var border := 32.0 + 0.0016 * (x-346.0) * (x-346.0)
+				weight *= smoothstep(border, border+100.0, y)
+			if weight < 1.0:
+				var c := paint.get_pixel(x, y)
+				c.a *= weight
+				paint.set_pixel(x, y, c)
+	cache[key] = ImageTexture.create_from_image(paint)
+	return cache[key]
+
+
+static func _relief_weight(delta: Vector2, radius: Vector2) -> float:
+	return 1.0 - smoothstep(0.0, 1.0, (delta / radius).length())
+
+
+static func golden_relief(card: bool) -> Texture2D:
+	var key := "tone07_card" if card else "tone07"
+	if cache.has(key):
+		return cache[key]
+	var base := preload("beauty/portrait/tone05-card.png") if card else portrait_tone("tone05")
+	var paint := base.get_image()
+	# Coordinates relative to the nose tip, shared by the card and portrait.
+	var origin := Vector2(98, 105) if card else Vector2(348, 468)
+	var scale_factor := 1.26 if card else 4.0
+	for y in range(paint.get_height()):
+		for x in range(paint.get_width()):
+			var p := (Vector2(x, y) - origin) / scale_factor
+			var left := p.x < 0
+			var side := Vector2(absf(p.x), p.y + (0.0 if left else 4.0))
+			var ridge := (side - Vector2(44, -10)).rotated(0.54)
+			var cheek := _relief_weight(ridge, Vector2(29, 15))
+			var arch := _relief_weight(side - Vector2(44, -42), Vector2(15, 6))
+			var corner := _relief_weight(p - (Vector2(-16, -26) if left else Vector2(16, -28)), Vector2(5, 5))
+			var bridge := _relief_weight(p + Vector2(0, 19), Vector2(3.6, 18))
+			var tip := _relief_weight(p, Vector2(6, 4))
+			var cupid := _relief_weight(Vector2(p.x - 2, p.y - 20 + absf(p.x - 2) * 0.28), Vector2(9, 1.8))
+			var weight := maxf(0.56 * cheek, maxf(0.34 * arch, 0.82 * corner))
+			weight = maxf(weight, maxf(0.50 * bridge, maxf(0.88 * tip, 0.68 * cupid)))
+			if weight > 0.0:
+				# Stable fine shimmer, averaged on the smaller wardrobe card.
+				var grain := float(hash(Vector2i(x, y)) & 1023) / 1023.0
+				var sparkle := (0.08 + 0.48 * smoothstep(0.55, 0.95, grain)) if card else smoothstep(0.62, 0.98, grain)
+				var color := paint.get_pixel(x, y).blend(Color(1.0, 0.76, 0.32, 0.64 * weight))
+				var light := 0.68 * weight * weight + 0.68 * sqrt(weight) * sparkle
+				paint.set_pixel(x, y, color.blend(Color(1.0, 0.98, 0.86, minf(light, 1.0))))
+	cache[key] = ImageTexture.create_from_image(paint)
+	return cache[key]
+
+
+static func _glow_color(p: Vector2) -> Color:
+	var left := p.x < 152
+	var d := p - (Vector2(107, 163) if left else Vector2(198, 159))
+	d = d.rotated(0.52 if left else -0.52)
+	var cheek := 1.0 - smoothstep(0.0, 1.0, (d / Vector2(11, 20)).length())
+	var brow := p - (Vector2(113, 128) if left else Vector2(190, 124))
+	brow.y -= 0.023 * brow.x * brow.x
+	var arch := 1.0 - smoothstep(0.0, 1.0, (brow / Vector2(12, 3.5)).length())
+	var bridge := 1.0 - smoothstep(0.0, 1.0, ((p - Vector2(152, 154)) / Vector2(3.4, 17)).length())
+	var tip := 1.0 - smoothstep(0.0, 1.0, ((p - Vector2(152, 172)) / Vector2(6, 4)).length())
+	var cupid := 1.0 - smoothstep(0.0, 1.0, ((p - Vector2(154, 191.5)) / Vector2(7, 2.4)).length())
+	var weight := maxf(cheek, maxf(0.48 * arch, maxf(0.54 * bridge, maxf(tip, 0.65 * cupid))))
+	# Fixed flecks stay in place when the wardrobe redraws.
+	var grain := float(hash(Vector2i((p * 4.0).round())) & 1023) / 1023.0
+	var sparkle := smoothstep(0.67, 0.95, grain)
+	return Color(0.97, 0.98, 1.0, 0.27 * weight + 0.73 * sqrt(weight) * sparkle)
+
+
+static func matte_card(id: String) -> Texture2D:
+	var card := preload("beauty/portrait/tone05-card.png").get_image()
+	for y in range(40 if id == "tone09" else 70, card.get_height()):
 		for x in range(200):
-			var p := (Vector2(x, y) - Vector2(100, 90)) / 1.34 + Vector2(152, 140)
-			card.set_pixel(x, y, card.get_pixel(x, y).blend(_frost_color(p)))
+			var p := (Vector2(x, y) - Vector2(98, 105)) / 1.26 + Vector2(152, 172)
+			var tint: Color
+			match id:
+				"tone06": tint = _freckle_color(p)
+				"tone09": tint = _glow_color(p)
+				_: tint = _frost_color(p)
+			card.set_pixel(x, y, card.get_pixel(x, y).blend(tint))
 	return ImageTexture.create_from_image(card)
 
 
@@ -208,14 +337,20 @@ static func layer(id: String, source: Texture2D, base: Texture2D, clean: Texture
 		return cache[key]
 	if id in ["tone06", "tone10"]:
 		var matte := layer("tone05", preload("beauty/tone05.png"), base, clean, bare).get_image()
-		var freckles := source.get_image()
-		matte.blend_rect(freckles, Rect2i(Vector2i.ZERO, freckles.get_size()), Vector2i.ZERO)
+		if id == "tone06":
+			for y in range(145, 190):
+				for x in range(80, 224):
+					matte.set_pixel(x, y, matte.get_pixel(x, y).blend(_freckle_color(Vector2(x, y))))
+		else:
+			var overlay := source.get_image()
+			matte.blend_rect(overlay, Rect2i(Vector2i.ZERO, overlay.get_size()), Vector2i.ZERO)
 		cache[key] = ImageTexture.create_from_image(matte)
 		return cache[key]
 	if openings == null:
 		openings = _openings()
 	var frost := id == "tone08"
-	var paint: Image = preload("beauty/tone05.png").get_image() if frost else source.get_image().duplicate()
+	var glow := id == "tone09"
+	var paint: Image = preload("beauty/tone05.png").get_image() if frost or glow else source.get_image().duplicate()
 	var skin := base.get_image().get_region(Rect2i(300, 0, 320, 360))
 	var patch := brows_only(clean).get_image()
 	if bare:
@@ -227,6 +362,10 @@ static func layer(id: String, source: Texture2D, base: Texture2D, clean: Texture
 			var c := paint.get_pixel(x, y)
 			var face := skin.get_pixel(x, y)
 			c.a = 1.0 - pow(1.0 - c.a, strength)
+			if frost or glow or id == "tone05":
+				# The low-resolution matte contains fragments of the original brows.
+				c.a *= smoothstep(128.0, 141.0, y)
+				c.a *= _skin_weight(Vector2(x, y))
 			var fill := 0.0
 			if id != "tone02" and y >= 100 and y <= 165:
 				var left := x < 150
@@ -252,9 +391,18 @@ static func layer(id: String, source: Texture2D, base: Texture2D, clean: Texture
 				var veil: Color = VEILS["tone05" if frost else id]
 				veil.a *= fill * smoothstep(0.3,0.85,face.r)
 				c = veil.blend(c)
+			if id == "tone05" and x >= 138 and x <= 166 and y >= 160 and y <= 184:
+				# Soften the highlight without the dark stripe baked into the matte layer.
+				var tip := ((Vector2(x, y) - Vector2(152, 172)) / Vector2(14, 12)).length()
+				var matte_tip: Color = VEILS["tone05"]
+				c = matte_tip.lerp(c, smoothstep(0.42, 1.0, tip))
 			if frost:
 				c.a *= 0.55
 				c = c.blend(_frost_color(Vector2(x, y)))
+			elif glow:
+				c.a *= 0.25
+				if y >= 120 and y <= 194:
+					c = c.blend(_glow_color(Vector2(x, y)))
 			# Preserve the original brow hairs, not the skin around them.
 			if not bare and y >= 110 and y <= 130 and x >= 88 and x <= 212:
 				var hair := patch.get_pixel(x-80, y-104)
