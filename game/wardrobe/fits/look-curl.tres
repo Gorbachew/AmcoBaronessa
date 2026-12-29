@@ -10,9 +10,9 @@ metadata/fit = {
 "id": "look-curl",
 "pins": [],
 "pivot": Vector2(454, 285),
-"pos": Vector2(0, 0),
+"pos": Vector2(5, 2),
 "rect": Rect2(190, 0, 530, 580),
-"scale": Vector2(1, 1),
+"scale": Vector2(0.95238096, 0.95238096),
 "source": "dcb865107be520b72e8b16cb1584268a08d456b78451f07d899fccf744b95b7e",
 "version": 1
 }

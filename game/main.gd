@@ -64,8 +64,9 @@ func _ready() -> void:
 		add_child(fit_button)
 		fit_button.pressed.connect(_edit_fit)
 		get_tree().process_frame.connect(_fit_visibility)
-	var ui_font := SystemFont.new()
-	ui_font.font_names = PackedStringArray(["Segoe UI Variable", "Segoe UI", "Roboto", "Noto Sans"])
+	var ui_font := FontVariation.new()
+	ui_font.base_font = preload("res://fonts/Nunito.ttf")
+	ui_font.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 650}
 	theme = Theme.new()
 	theme.default_font = ui_font
 	$Error.visible = not profile.load_or_create()
@@ -462,7 +463,7 @@ func _layout() -> void:
 	$Go.position = $Phone.position - Vector2(300, 0)
 	$Meeting.arrange(safe)
 	$Chat.arrange(safe)
-	$Wardrobe.size = Vector2(minf(safe.size.x * 0.52, 820), safe.size.y - 216)
+	$Wardrobe.size = Vector2(minf(safe.size.x * 0.52, 820), safe.size.y - 180)
 	_place_phone(phone_fraction)
 	_place_panel(progress)
 
