@@ -234,6 +234,35 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+# These sheets already contain a frame, pin and sometimes a printed caption.
+const SWATCH_AREAS := {
+	"eyes": Rect2i(23, 41, 402, 169),
+	"eyeliner": Rect2i(36, 44, 376, 143),
+	"lips": Rect2i(16, 40, 416, 170),
+	"special": Rect2i(20, 39, 408, 155),
+}
+
+func _swatch(image: Image, category: String, id: String) -> ImageTexture:
+	var sample := image.get_region(SWATCH_AREAS[category])
+	sample.convert(Image.FORMAT_RGBA8)
+	# The second lipstick sheet has higher captions. Keep the low tips at the sides.
+	if category == "lips" and id.right(2).to_int() >= 15:
+		sample.fill_rect(Rect2i(70, 159, 276, 11), Color.TRANSPARENT)
+	if category == "lips":
+		sample.fill_rect(Rect2i(190, 0, 36, 4), Color.TRANSPARENT)
+	elif id in ["special04", "special06", "special07", "special08", "special09", "special10"]:
+		sample.fill_rect(Rect2i(172, 0, 64, 15), Color.TRANSPARENT)
+	sample.resize(sample.get_width() / 2, sample.get_height() / 2, Image.INTERPOLATE_LANCZOS)
+	var paper := sample.get_pixel(2, 4)
+	for y in sample.get_height():
+		for x in sample.get_width():
+			var c := sample.get_pixel(x, y)
+			var delta := Vector3(c.r - paper.r, c.g - paper.g, c.b - paper.b).length()
+			c.a *= smoothstep(0.055, 0.145, delta)
+			sample.set_pixel(x, y, c)
+	return ImageTexture.create_from_image(sample)
+
+
 func _thumbnail(id: String, item: Dictionary) -> Texture2D:
 	if thumbnails.has(id):
 		return thumbnails[id]
@@ -241,6 +270,11 @@ func _thumbnail(id: String, item: Dictionary) -> Texture2D:
 	var region := Rect2i(item.get("region", Rect2(Vector2.ZERO, source.get_size())))
 	var pixels := source.get_image()
 	if pixels != null and (not pixels.is_compressed() or pixels.decompress() == OK):
+		var category: String = item.get("category", "")
+		if pixels.get_size() == Vector2i(448, 268) and category in SWATCH_AREAS:
+			source = _swatch(pixels, category, id)
+			pixels = source.get_image()
+			region = Rect2i(Vector2i.ZERO, pixels.get_size())
 		var bounds := pixels.get_used_rect().intersection(region)
 		if bounds.has_area():
 			region = bounds
