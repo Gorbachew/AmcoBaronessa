@@ -318,11 +318,7 @@ func _show_chat(resume_screen := false) -> void:
 	if resume_screen and $Chat.contacts and not profile.temporary:
 		$Chat.show()
 	else:
-		var hints := []
-		for fact in profile.data.get("facts", {}).get(story.person, []):
-			if fact in story.facts:
-				hints.append(story.facts[fact])
-		$Chat.display(chat, hints, story.id in profile.data.get("best", {}), profile.data, profile.temporary, resume_screen)
+		$Chat.display(chat, story, _learn, story.id in profile.data.get("best", {}), profile.data, profile.temporary, resume_screen)
 	if entering:
 		if opened:
 			_toggle()
@@ -581,15 +577,17 @@ func _meet() -> void:
 	$Meeting.start(story, outfit)
 
 
-func _learn(fact: String) -> void:
+func _learn(fact: String) -> bool:
 	if not fact or profile.data.is_empty():
-		return
+		return false
 	var next := profile.data.duplicate(true)
 	var facts: Dictionary = next.get_or_add("facts", {})
 	var known: Array = facts.get_or_add(story.person, [])
 	if fact not in known:
 		known.append(fact)
 		$Error.visible = not profile.save(next)
+		return not $Error.visible
+	return true
 
 
 func _select(n: int) -> void:

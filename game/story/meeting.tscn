@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" path="res://story/meeting.gd" id="1"]
 [ext_resource type="Script" path="res://wardrobe/igor.gd" id="2"]
-[ext_resource type="PackedScene" path="res://wardrobe/silhouette.tscn" id="3"]
-
 [node name="Meeting" type="Control"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,9 +18,7 @@ stretch_mode = 6
 [node name="Igor" type="Control" parent="."]
 script = ExtResource("2")
 
-[node name="Silhouette" parent="." instance=ExtResource("3")]
-
-[node name="Partner" type="TextureRect" parent="Silhouette"]
+[node name="Partner" type="TextureRect" parent="."]
 unique_name_in_owner = true
 expand_mode = 1
 stretch_mode = 5

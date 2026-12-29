@@ -530,8 +530,8 @@ func show_tab(index: int, animate := false) -> void:
 			card.focus_mode = FOCUS_NONE
 		cards = GridContainer.new()
 		_mount_cards(center)
-	if (index in [1, 2]) != (tab in [1, 2]):
-		makeup_focus.emit(index in [1, 2])
+	if (index == 2) != (tab == 2):
+		makeup_focus.emit(index == 2)
 	tab = index
 	_layout()
 	_refresh()

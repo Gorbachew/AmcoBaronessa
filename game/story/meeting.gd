@@ -81,8 +81,8 @@ func _resize() -> void:
 		target.position.x = area.position.x + area.size.x * 0.38 - h / 2
 		panel.position = Vector2(area.end.x - 550, area.position.y + h * 0.08)
 		panel.size.x = 550
-		trial.position = target.position + Vector2(h * 0.64 - 90, h * 0.60 - 160)
-		trial.size = Vector2(510, 300)
+		trial.position = area.position
+		trial.size = area.size
 	if target != partner_target:
 		if movement:
 			movement.kill()
@@ -137,14 +137,16 @@ func _question() -> void:
 
 func _play(kind: String, step: int) -> void:
 	_page("Стащи сумочку" if kind == "bag" else attempt.story.name, attempt.story.questions[step].instructions, kind)
-	var game := preload("challenge.gd").new()
-	game.kind = kind
-	trial = game
 	if kind == "bag":
-		add_child(game)
+		%Partner.hide()
+		trial = preload("bag.gd").new()
+		add_child(trial)
+		_resize()
 	else:
-		body.add_child(game)
-	game.completed.connect(_react.bind(step), CONNECT_ONE_SHOT)
+		trial = preload("challenge.gd").new()
+		trial.kind = kind
+		body.add_child(trial)
+	trial.completed.connect(_react.bind(step), CONNECT_ONE_SHOT)
 
 
 func _react(won: bool, step: int) -> void:
@@ -222,6 +224,7 @@ func _page(title: String, text: String, layout := "talk") -> void:
 		remove_child(trial)
 		trial.queue_free()
 	trial = null
+	%Partner.show()
 	for container in [body, list]:
 		for child in container.get_children():
 			container.remove_child(child)

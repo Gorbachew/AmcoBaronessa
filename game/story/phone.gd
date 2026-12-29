@@ -5,6 +5,7 @@ signal dismissed
 signal fitting
 signal switched(number: int)
 
+const Feed := preload("social_view.gd")
 const Draft := preload("draft.gd")
 var panel := PanelContainer.new()
 var column := VBoxContainer.new()
@@ -17,6 +18,11 @@ var icons := HBoxContainer.new()
 var heading := Label.new()
 var next_id := ""
 var notes := PanelContainer.new()
+var page_mask := PanelContainer.new()
+var page_bounds := MarginContainer.new()
+var page_inset := MarginContainer.new()
+var page_scroll := ScrollContainer.new()
+var checked_posts := {}
 var facts := VBoxContainer.new()
 var navigation := HBoxContainer.new()
 var tap_start := Vector2.ZERO
@@ -28,11 +34,13 @@ var contacts := false
 var tracking_contacts := false
 var dragging_contacts := false
 var scroll_start := 0
+var wheel_target := 0.0
 var scroll_velocity := 0.0
 var last_drag_ms := 0
 var inertia: Tween
 var debug_contacts := false
 var progress_data: Dictionary
+var paper: StyleBoxFlat
 var caption := Label.new()
 var back := Button.new()
 
@@ -114,35 +122,42 @@ func _ready() -> void:
 	actions.add_theme_constant_override("separation", 8)
 	var bar := Panel.new()
 	bar.custom_minimum_size = Vector2(128, 6)
+	bar.mouse_filter = MOUSE_FILTER_IGNORE
 	bar.size_flags_horizontal = SIZE_SHRINK_CENTER
 	bar.add_theme_stylebox_override("panel", _box("17171a", 0))
 	column.add_child(bar)
 	column.add_child(notes)
 	column.move_child(notes, bar.get_index())
 	notes.size_flags_vertical = SIZE_EXPAND_FILL
-	notes.hide()
-	notes.add_theme_stylebox_override("panel", _box("fffcf4", 14))
+	_close_page()
+	paper = _box("fffbef", 15)
+	paper.border_color = Color("efe4cb")
+	paper.set_border_width_all(1)
+	notes.add_theme_stylebox_override("panel", paper)
+	notes.draw.connect(_paper_lines)
 	var stack := VBoxContainer.new()
 	notes.add_child(stack)
 	stack.add_theme_constant_override("separation", 18)
 	caption.text = "Заметки"
-	caption.add_theme_font_size_override("font_size", 24)
+	caption.add_theme_font_size_override("font_size", 23)
+	var name_inset := _box("00000000", 5)
+	name_inset.content_margin_right = 38
+	caption.add_theme_stylebox_override("normal", name_inset)
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_color_override("font_color", Color("29241e"))
 	stack.add_child(caption)
-	var viewport := ScrollContainer.new()
-	viewport.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	viewport.size_flags_vertical = SIZE_EXPAND_FILL
-	viewport.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	stack.add_child(viewport)
+	page_scroll.follow_focus = true
+	page_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	page_bounds.size_flags_vertical = SIZE_EXPAND_FILL
+	page_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	stack.add_child(page_bounds)
+	page_bounds.add_child(page_mask)
+	page_mask.add_child(page_scroll)
 	facts.size_flags_horizontal = SIZE_EXPAND_FILL
 	facts.add_theme_constant_override("separation", 16)
-	viewport.add_child(facts)
-	_button("Готово", _back, stack)
-	var done := stack.get_child(-1) as Button
-	for state in ["normal", "hover", "pressed"]:
-		done.add_theme_stylebox_override(state, _box("ffefc2", 10))
-		done.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Color("905600"))
+	page_inset.size_flags_horizontal = SIZE_EXPAND_FILL
+	page_scroll.add_child(page_inset)
+	page_inset.add_child(facts)
 
 
 func _input(event: InputEvent) -> void:
@@ -152,12 +167,11 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_back()
 		return
-	if contacts and not notes.visible:
-		_scroll_contacts(event)
+	_scroll_list(event, page_scroll if notes.visible else scroll)
+	if contacts or notes.visible or dragging_contacts:
+		tapping = false
 		return
 	if not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT:
-		return
-	if notes.visible:
 		return
 	if event.pressed:
 		tapping = false
@@ -175,23 +189,36 @@ func _input(event: InputEvent) -> void:
 			selected.emit(next_id)
 
 
-func _scroll_contacts(event: InputEvent) -> void:
+func _scroll_list(event: InputEvent, list: ScrollContainer) -> void:
+	var in_chat := list == scroll and not contacts
 	if event is InputEventMouseButton and event.pressed:
+		if in_chat and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN] and list.get_global_rect().has_point(event.position):
+			var bar := list.get_v_scroll_bar()
+			var direction := 1 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1
+			var start := wheel_target if inertia and inertia.is_running() and (wheel_target - list.scroll_vertical) * direction > 0 else float(list.scroll_vertical)
+			_stop_inertia()
+			wheel_target = clampf(start + direction * 78.0 * event.factor, 0.0, maxf(0.0, bar.max_value - bar.page))
+			inertia = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			inertia.tween_property(list, "scroll_vertical", roundi(wheel_target), 0.28)
+			get_viewport().set_input_as_handled()
+			return
 		_stop_inertia()
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		tracking_contacts = event.pressed and scroll.get_global_rect().has_point(event.position)
+		tracking_contacts = event.pressed and list.get_global_rect().has_point(event.position)
 		if tracking_contacts:
 			dragging_contacts = false
 			scroll_velocity = 0.0
 			tap_start = event.position
-			scroll_start = scroll.scroll_vertical
+			scroll_start = list.scroll_vertical
 		elif dragging_contacts:
 			if Time.get_ticks_msec() - last_drag_ms < 80 and absf(scroll_velocity) > 60:
-				var bar := scroll.get_v_scroll_bar()
-				var travel := clampf(scroll_velocity * 0.1, -130.0, 130.0)
-				var target := clampf(scroll.scroll_vertical + travel, 0.0, maxf(0.0, bar.max_value - bar.page))
+				var bar := list.get_v_scroll_bar()
+				var duration := 0.52 if in_chat else 0.2
+				var limit := 420.0 if in_chat else 130.0
+				var travel := clampf(scroll_velocity * duration * 0.5, -limit, limit)
+				var target := clampf(list.scroll_vertical + travel, 0.0, maxf(0.0, bar.max_value - bar.page))
 				inertia = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-				inertia.tween_property(scroll, "scroll_vertical", roundi(target), 0.2)
+				inertia.tween_property(list, "scroll_vertical", roundi(target), duration)
 			# The row receives the release after _input.
 			set_deferred("dragging_contacts", false)
 	elif tracking_contacts and event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
@@ -200,10 +227,11 @@ func _scroll_contacts(event: InputEvent) -> void:
 			dragging_contacts = true
 			last_drag_ms = Time.get_ticks_msec()
 			scroll_velocity = -event.velocity.y
-			scroll.scroll_vertical = scroll_start - roundi(delta_y)
+			list.scroll_vertical = scroll_start - roundi(delta_y)
 
 
 func _stop_inertia() -> void:
+	wheel_target = scroll.scroll_vertical
 	if inertia:
 		inertia.kill()
 		inertia = null
@@ -230,11 +258,15 @@ func _back() -> void:
 		return
 	tapping = false
 	if notes.visible:
-		notes.hide()
+		_close_page()
+		heading.text = Draft.CHATS[contact_number].contact
+		back.text = "Чаты"
+		tracking_contacts = false
+		dragging_contacts = false
 		chat_area.show()
 		actions.show()
 		_appear(actions)
-		actions.get_child(0).grab_focus()
+		_focus_action()
 	elif contacts or next_id == Draft.FIRST:
 		dismissed.emit()
 	else:
@@ -273,34 +305,8 @@ func _show_contacts() -> void:
 		row.add_child(content)
 		content.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 12)
 		content.add_theme_constant_override("separation", 10)
-		var crop := AtlasTexture.new()
-		crop.atlas = campaign.portrait(n)
-		var width := crop.atlas.get_width()
-		var side := width if n == 11 else int(width * 0.65)
-		crop.region = Rect2((width - side) * 0.5, 0, side, side)
-		var circle := Panel.new()
-		circle.custom_minimum_size = Vector2(56, 56)
-		circle.size_flags_vertical = SIZE_SHRINK_CENTER
-		var disc := StyleBoxFlat.new()
-		var initials := ""
-		for word in contact.split(" ", false):
-			initials += word.left(1).to_upper()
-		var hue := float(initials.hash() % 360) / 360.0
-		var tint := _gradient(Color.from_hsv(hue, 0.15, 1.0),
-				Color.from_hsv(fposmod(hue + 0.07, 1.0), 0.42, 0.91), 56.0)
-		tint.set_shader_parameter("tint_all", true)
-		circle.material = tint
-		disc.set_corner_radius_all(28)
-		disc.corner_detail = 12
-		circle.add_theme_stylebox_override("panel", disc)
-		circle.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-		content.add_child(circle)
-		var avatar := _icon(crop, 48)
-		circle.add_child(avatar)
-		avatar.position = Vector2(4, 8)
-		if best < 0 and not debug_contacts:
-			avatar.modulate = Color.BLACK
-		avatar.size = Vector2(48, 48)
+		var person := Feed.new(contact, campaign.portrait(n), n, best >= 0 or debug_contacts)
+		content.add_child(person.avatar(56))
 		var name_label := Label.new()
 		name_label.text = contact
 		name_label.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -328,7 +334,7 @@ func _show_contacts() -> void:
 	scroll.scroll_vertical = 0
 
 
-func display(chat: RefCounted, hints: Array, replay: bool, profile: Dictionary, unlock_all := false, show_list := false) -> void:
+func display(chat: RefCounted, story: Dictionary, learn: Callable, replay: bool, profile: Dictionary, unlock_all := false, show_list := false) -> void:
 	_stop_inertia()
 	debug_contacts = OS.is_debug_build() and unlock_all
 	if contacts or next_id == Draft.FIRST:
@@ -339,7 +345,7 @@ func display(chat: RefCounted, hints: Array, replay: bool, profile: Dictionary, 
 	previous_count = chat.history.size()
 	tapping = false
 	next_id = ""
-	notes.hide()
+	_close_page()
 	_clear_rows()
 	contacts = false
 	progress_data = profile
@@ -427,39 +433,190 @@ func display(chat: RefCounted, hints: Array, replay: bool, profile: Dictionary, 
 			title = "Дальше"
 		_button(title + "  →", selected.emit.bind(id))
 	if choices.is_empty():
-		if not hints.is_empty():
-			for child in facts.get_children():
-				facts.remove_child(child)
-				child.queue_free()
-			for hint in hints:
-				var entry := HBoxContainer.new()
-				entry.add_theme_constant_override("separation", 12)
-				var lower: String = hint.to_lower()
-				var negative := lower.contains("не люб") or lower.contains("не нрав")
-				var heart := _icon(preload("icons/heartbreak-fill.svg") if negative else preload("icons/heart-fill.svg"), 22)
-				heart.modulate = Color("736477" if negative else "d63c65")
-				entry.add_child(heart)
-				var text := Label.new()
-				text.text = hint
-				text.size_flags_horizontal = SIZE_EXPAND_FILL
-				text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				text.add_theme_font_size_override("font_size", 21)
-				text.add_theme_color_override("font_color", Color("39202d"))
-				entry.add_child(text)
-				facts.add_child(entry)
-			_button("Заметки", func():
-				chat_area.hide()
-				actions.hide()
-				notes.show()
-				_appear(notes)
-				notes.get_child(0).get_child(-1).grab_focus()
-			)
-		_button("Повторить встречу" if replay else "Открыть гардероб  →", fitting.emit)
+		var known: Array = profile.get("facts", {}).get(story.person, []).duplicate()
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 4)
+		actions.add_child(row)
+		_nav_item(row, "Заметки", _show_notes.bind(story.facts, known))
+		_nav_item(row, "Соцсети", _show_feed.bind(story, known, learn))
+		_nav_item(row, "Гардероб", fitting.emit)
+		if replay:
+			row.get_child(2).tooltip_text = "Повторить встречу"
 	for action in actions.get_children():
 		_appear(action)
-	actions.get_child(0).grab_focus()
+	_focus_action()
 	await get_tree().process_frame
 	scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
+
+
+func _close_page() -> void:
+	notes.hide()
+	(panel.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Color.WHITE
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_color_override("font_color", Color("1d1921"))
+	navigation.get_child(2).show()
+
+
+func _page(title: String, subtitle: String = "") -> void:
+	for child in facts.get_children():
+		facts.remove_child(child)
+		child.queue_free()
+	chat_area.hide()
+	actions.hide()
+	back.text = "Назад"
+	heading.text = title
+	caption.visible = not subtitle.is_empty()
+	caption.text = subtitle
+	facts.add_theme_constant_override("separation", 16 if caption.visible else 9)
+	notes.queue_redraw()
+	# Extend the feed to the inner bezel, keeping ordinary posts inset.
+	var frame := panel.get_theme_stylebox("panel") as StyleBoxFlat
+	if caption.visible:
+		page_mask.clip_children = CanvasItem.CLIP_CHILDREN_DISABLED
+		page_mask.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	else:
+		var mask := StyleBoxFlat.new()
+		mask.bg_color = frame.bg_color
+		mask.corner_radius_bottom_left = frame.corner_radius_bottom_left - frame.border_width_left
+		mask.corner_radius_bottom_right = frame.corner_radius_bottom_right - frame.border_width_right
+		mask.corner_detail = 16
+		page_mask.add_theme_stylebox_override("panel", mask)
+		page_mask.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	var edge := int(frame.content_margin_left) - frame.border_width_left if not caption.visible else 0
+	var gap := column.get_theme_constant("separation") if not caption.visible else 0
+	for side in ["margin_left", "margin_right"]:
+		page_bounds.add_theme_constant_override(side, -edge)
+		page_inset.add_theme_constant_override(side, edge)
+	page_bounds.add_theme_constant_override("margin_top", -gap)
+	var bottom := edge + gap + 6 if not caption.visible else 0
+	page_bounds.add_theme_constant_override("margin_bottom", -bottom)
+	page_inset.add_theme_constant_override("margin_bottom", bottom)
+	if caption.visible:
+		notes.add_theme_stylebox_override("panel", paper)
+	else:
+		(panel.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Color("edf1f5")
+		notes.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		heading.add_theme_color_override("font_color", Color("265d95"))
+	notes.show()
+	_appear(notes)
+	back.grab_focus()
+	page_scroll.scroll_vertical = 0
+
+
+func _paper_lines() -> void:
+	if not caption.visible:
+		return
+	var width := notes.size.x
+	for y in range(60, int(notes.size.y) - 12, 28):
+		notes.draw_line(Vector2(10, y), Vector2(width - 10, y), Color("e4e6df"))
+	notes.draw_line(Vector2(31, 52), Vector2(31, notes.size.y - 10), Color("efc9c4"))
+	notes.draw_colored_polygon(PackedVector2Array([Vector2(width - 45, 0), Vector2(width - 23, 0),
+		Vector2(width - 23, 42), Vector2(width - 34, 34), Vector2(width - 45, 42)]), Color("d9607e"))
+
+
+func _show_notes(descriptions: Dictionary, known: Array) -> void:
+	_page("Заметки", Draft.CHATS[contact_number].contact)
+	for key in known:
+		if not descriptions.has(key):
+			continue
+		var hint: String = descriptions[key]
+		var lower := hint.to_lower()
+		var negative := lower.contains("не люб") or lower.contains("не нрав")
+		var category := "На свидании"
+		var accent := Color("a13d60")
+		var fill := "ffe6ed"
+		if key in ["style", "white"]:
+			category = "Образ"
+			accent = Color("645097")
+			fill = "eee8ff"
+		elif key in ["lemon_tart", "share"]:
+			category = "Десерт"
+			accent = Color("895615")
+			fill = "ffedbf"
+		if negative:
+			category = "Не нравится"
+		var card := PanelContainer.new()
+		var skin := _box(fill, 13)
+		skin.set_corner_radius_all(10)
+		skin.shadow_color = Color("54332418")
+		skin.shadow_offset = Vector2(1, 3)
+		skin.shadow_size = 2
+		card.add_theme_stylebox_override("panel", skin)
+		facts.add_child(card)
+		var stack := VBoxContainer.new()
+		card.add_child(stack)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 7)
+		stack.add_child(row)
+		var heart := _icon(preload("icons/heartbreak-fill.svg") if negative else preload("icons/heart-fill.svg"), 16)
+		heart.modulate = accent
+		row.add_child(heart)
+		var tag := Label.new()
+		tag.text = category
+		tag.add_theme_font_size_override("font_size", 15)
+		tag.add_theme_color_override("font_color", accent)
+		row.add_child(tag)
+		var text := Label.new()
+		text.text = hint
+		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		text.add_theme_font_size_override("font_size", 19)
+		text.add_theme_color_override("font_color", Color("342a38"))
+		stack.add_child(text)
+	if not facts.get_child_count():
+		_message("Здесь появятся подсказки для свидания. Загляни в соцсеть и нажми на пост о вкусах собеседника.")
+
+
+func _message(content: String) -> void:
+	var label := Label.new()
+	label.text = content
+	label.add_theme_stylebox_override("normal", _box("fff0ca", 14))
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", 17)
+	label.add_theme_color_override("font_color", Color("615571"))
+	facts.add_child(label)
+
+
+func _show_feed(story: Dictionary, known: Array, learn: Callable) -> void:
+	_page("ВПодгляде")
+	var revealed: bool = story.id in progress_data.get("best", {})
+	var author: String = story.name if revealed else Draft.CHATS[contact_number].contact.get_slice(" ", 0)
+	var feed := Feed.new(author, story.portrait, contact_number, revealed)
+	feed.header(facts, page_inset.get_theme_constant("margin_left"))
+	var seen: Array = checked_posts.get_or_add(contact_number, [])
+	var posts := preload("social.gd").posts(contact_number, story.hint)
+	for i in posts.size():
+		var post: Array = posts[i]
+		var card := feed.publication(post[1], i)
+		facts.add_child(card)
+		if post[0] in known or post[1] in seen:
+			Feed.mark(card, story.facts.get(post[0], ""), false)
+		else:
+			card.pressed.connect(_read_post.bind(card, post, story.facts, known, seen, learn))
+
+
+func _read_post(card: Button, post: Array, descriptions: Dictionary, known: Array, seen: Array, learn: Callable) -> void:
+	if dragging_contacts or card.disabled:
+		return
+	var key: String = post[0]
+	if key:
+		if not learn.call(key):
+			return
+		known.append(key)
+	else:
+		seen.append(post[1])
+	Feed.mark(card, descriptions.get(key, ""), true)
+	if not key:
+		return
+	var initial_scroll := page_scroll.scroll_vertical
+	await get_tree().create_timer(0.38).timeout
+	if initial_scroll != page_scroll.scroll_vertical or tracking_contacts:
+		return
+	if is_instance_valid(card) and card.get_parent() == facts and notes.visible:
+		var overflow := card.get_global_rect().end.y - page_scroll.get_global_rect().end.y
+		if overflow > 0:
+			_stop_inertia()
+			inertia = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			inertia.tween_property(page_scroll, "scroll_vertical", initial_scroll + ceili(overflow), 0.24)
 
 
 func _bubble(content: String, mine: bool, animate: bool, timestamp: String) -> void:
@@ -511,8 +668,56 @@ func _offset_bubble(offset: int, row: MarginContainer, mine: bool) -> void:
 	row.add_theme_constant_override("margin_right", (0 if mine else 44) - offset)
 
 
-func _button(title: String, callback: Callable, parent: VBoxContainer = actions) -> void:
+func _nav_item(row: HBoxContainer, title: String, callback: Callable) -> void:
+	var item := Button.new()
+	item.text = title
+	item.size_flags_horizontal = SIZE_EXPAND_FILL
+	item.custom_minimum_size.y = 68
+	item.add_theme_font_size_override("font_size", 15)
+	for state in ["normal", "hover", "pressed"]:
+		var skin := _box("f1f6fc" if state == "normal" else "dfedff", 8)
+		skin.content_margin_top = 38
+		skin.set_corner_radius_all(17)
+		item.add_theme_stylebox_override(state, skin)
+		item.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Color("2164ac"))
+	item.add_theme_color_override("font_focus_color", Color("2164ac"))
+	item.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	item.draw.connect(_nav_icon.bind(item, row.get_child_count()))
+	item.pressed.connect(callback)
+	row.add_child(item)
+
+
+func _nav_icon(item: Button, index: int) -> void:
+	var ink := Color("2275cd")
+	item.draw_set_transform(Vector2(roundf(item.size.x / 2.0), 23))
+	match index:
+		0:
+			item.draw_rect(Rect2(-9, -10, 18, 21), ink, false, 2, true)
+			for y in [-5, 0, 5]:
+				item.draw_line(Vector2(-12, y), Vector2(-7, y), ink, 2, true)
+				item.draw_line(Vector2(-4, y), Vector2(5 if y != 5 else 2, y), ink, 2, true)
+		1:
+			item.draw_circle(Vector2.ZERO, 11, ink, false, 2, true)
+			item.draw_line(Vector2(-11, 0), Vector2(11, 0), ink, 2, true)
+			item.draw_set_transform(Vector2(roundf(item.size.x / 2.0), 23), 0, Vector2(0.5, 1))
+			item.draw_circle(Vector2.ZERO, 11, ink, false, 3, true)
+		2:
+			item.draw_arc(Vector2(0, -8), 3.5, PI, TAU + 1.15, 20, ink, 2, true)
+			item.draw_polyline(PackedVector2Array([Vector2(1.5, -5), Vector2(0, -3), Vector2(0, -1),
+				Vector2(-13, 7), Vector2(-12, 9), Vector2(12, 9), Vector2(13, 7), Vector2(0, -1)]), ink, 2, true)
+	item.draw_set_transform(Vector2.ZERO)
+
+
+func _focus_action() -> void:
+	var first := actions.get_child(0)
+	if first is HBoxContainer:
+		first = first.get_child(0)
+	first.grab_focus()
+
+
+func _button(title: String, callback: Callable, parent: BoxContainer = actions) -> void:
 	var button := Button.new()
+	button.size_flags_horizontal = SIZE_EXPAND_FILL
 	button.text = title.trim_suffix("  →")
 	if title.ends_with("→"):
 		var arrow := _icon(preload("icons/chevron-right.svg"), 18)

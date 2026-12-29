@@ -61,6 +61,6 @@ static func story(n: int) -> Dictionary:
 		"portrait": portrait(n),
 		"gift": "", "event_gift": "bag" if n == 2 else "",
 		"criteria": [{"weight": 3, "styles": primary}, {"weight": 2, "styles": [row.styles[1]]}],
-		"hint": row.hint, "facts": {"style": row.hint}, "welcome": ScriptData.WELCOME,
+		"hint": row.hint, "facts": {"style": row.hint, "social": preload("social.gd").PUBLIC[n][1]}, "welcome": ScriptData.WELCOME,
 		"questions": questions, "success": ScriptData.SUCCESS, "failure": ScriptData.FAILURE
 	}
