@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(737.45764, 781.223, 793.7888, 781.223, 793.7888, 837.5542, 737.45764, 837.5542)],
+"delta": {
+5: Vector2(14.984214, 0),
+12: Vector2(-14.278789, 5.587352),
+21: Vector2(-52.769436, 10.553887),
+23: Vector2(62.62153, 12.956178),
+24: Vector2(55.603596, 7.0179296),
+30: Vector2(-75.739655, 5.587352),
+32: Vector2(70.1793, 5.938248),
+33: Vector2(25.372515, -4.318726),
+39: Vector2(-35.386562, -6.208169),
+42: Vector2(25.889816, 1.0796815),
+51: Vector2(5.7472124, -5.7472124),
+52: Vector2(-39.409454, 20.525759)
+},
+"id": "painted-camellia",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-25, 11),
+"rect": Rect2(0, 236, 939, 1378),
+"scale": Vector2(1, 1),
+"source": "d34a1b8e30c8bfed840050ef2caee0e12282d2c97577a6f821aa685ced097fbf",
+"version": 1
+}

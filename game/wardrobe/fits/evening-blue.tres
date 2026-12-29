@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(714.11414, 774.009, 770.4453, 788.5612, 770.4453, 844.8924, 714.11414, 844.8924)],
+"delta": {
+106: Vector2(6.7441273, -2.8396325),
+115: Vector2(8.873852, -6.7441273)
+},
+"id": "evening-blue",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(180, 271, 560, 1002),
+"scale": Vector2(1, 1),
+"source": "f46c6ab0ce1aab595b92333fc41f20563964b68cf054bbfaf26457ace5c5a122",
+"version": 1
+}

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+5: Vector2(-2.4692454, 10.802949),
+6: Vector2(-15.124129, 18.519342),
+28: Vector2(15.511493, -1.2245915),
+29: Vector2(-8.572141, -6.939352),
+37: Vector2(25.308226, -6.122957),
+38: Vector2(3.2655776, -6.531155)
+},
+"id": "white-empire-dress",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(32, 267, 863, 901),
+"scale": Vector2(1, 1),
+"source": "a945a3a9c3ccafe3145f228d0f86655b1d2b1a6a61a29a9c1cffffe60a7adfd9",
+"version": 1
+}
