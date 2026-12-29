@@ -139,6 +139,29 @@ static func layer_offset(slot: String, texture: Texture2D = null) -> Vector2:
 	return Vector2(300,0) if slot in Catalog.SHADES else Vector2.ZERO
 
 static var smooth_head: ImageTexture
+static var portrait_skin: ImageTexture
+
+func _portrait_skin() -> Texture2D:
+	if portrait_skin != null:
+		return portrait_skin
+	var face := FACE_DETAIL.get_image()
+	if face.is_compressed() and face.decompress() != OK:
+		return FACE_DETAIL
+	# Fade the 4x portrait inside the jaw so its old back hair stays hidden.
+	for y in range(460, 840):
+		var row := 55.0 + y / 4.0
+		var left := 385.0 + clampf((row - 192.0) * 0.21, 0.0, 5.0) + clampf((row - 216.0) * 0.5, 0.0, 4.0)
+		var right := 528.0 - clampf((row - 192.0) * 0.29, 0.0, 7.0)
+		var strength := smoothstep(170.0, 189.0, row)
+		for x in range(180):
+			for pixel in [x, 719 - x]:
+				var column := 365.0 + pixel / 4.0
+				var edge := minf(column - left, right - column)
+				var color := face.get_pixel(pixel, y)
+				color.a *= lerpf(1.0, smoothstep(1.0, 7.0, edge), strength)
+				face.set_pixel(pixel, y, color)
+	portrait_skin = ImageTexture.create_from_image(face)
+	return portrait_skin
 
 func _sleek_head() -> Texture2D:
 	if smooth_head != null:
@@ -206,7 +229,7 @@ func _draw() -> void:
 	draw_texture_rect_region(body, region, region)
 	var detail := smoothstep(0.85, 1.25, factor)
 	if detail > 0.0:
-		draw_texture_rect(FACE_DETAIL, Rect2(365, 55, 180, 210), false, Color(1, 1, 1, detail))
+		draw_texture_rect(_portrait_skin(), Rect2(365, 55, 180, 210), false, Color(1, 1, 1, detail))
 	# Continue the skin above the bandeau down to the garment neckline.
 	# Keep the original underwear when the top slot is empty.
 	var old_top: String = old.top.get("garment_id", "")
