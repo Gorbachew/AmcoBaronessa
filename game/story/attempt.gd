@@ -31,7 +31,7 @@ func _init(data: Dictionary, outfit: Array) -> void:
 			if style in tags:
 				matched += criterion.weight
 				break
-	score = roundi(50.0 * matched / total)
+	score = roundi(float(story.get("outfit_points", 50)) * matched / total)
 
 
 func answer(choice: int) -> Array:

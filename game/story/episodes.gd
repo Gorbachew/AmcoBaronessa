@@ -3,7 +3,7 @@ extends RefCounted
 # Временные реплики и баллы для отдельных проб до сценария Насти.
 const DATA := {
 	"mic": {
-		"name": "Ярослав • Шаман", "background": preload("9.png"),
+		"name": "Ярослав", "background": preload("9.png"),
 		"portrait": preload("shaman.png"),
 		"criteria": [{"weight": 1, "styles": ["home"]}],
 		"questions": [

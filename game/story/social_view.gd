@@ -6,6 +6,7 @@ var author: String
 var photo: Texture2D
 var visible_face: bool
 var hue: float
+var cover_texture: Texture2D
 
 
 static func portrait(texture: Texture2D, number: int) -> AtlasTexture:
@@ -19,6 +20,8 @@ static func portrait(texture: Texture2D, number: int) -> AtlasTexture:
 
 func _init(title: String, texture: Texture2D, number: int, revealed: bool) -> void:
 	author = title
+	if number == 1:
+		cover_texture = preload("sergey-sunset.png")
 	photo = portrait(texture, number)
 	visible_face = revealed
 	var initials := ""
@@ -81,8 +84,14 @@ func avatar(side: int) -> Panel:
 	return disc
 
 
-static func _cover(canvas: Control) -> void:
+func _cover(canvas: Control) -> void:
 	var w := canvas.size.x
+	if cover_texture:
+		var size := cover_texture.get_size()
+		var area := Vector2(w, 80)
+		var crop := area / maxf(w / size.x, 80.0 / size.y)
+		canvas.draw_texture_rect_region(cover_texture, Rect2(Vector2.ZERO, area), Rect2((size - crop) * 0.5, crop))
+		return
 	for y in 80:
 		var color := Color("172944").lerp(Color("ac7391"), y / 80.0)
 		canvas.draw_line(Vector2(0, y), Vector2(w, y), color)
@@ -150,22 +159,34 @@ func header(parent: VBoxContainer, edge: int) -> void:
 	parent.add_child(_label("Записи", 18, "172536"))
 
 
-static func _post_skin(fill: String) -> StyleBoxFlat:
+static func _post_skin(fill: String, illustrated: bool) -> StyleBoxFlat:
 	var skin := _skin(fill)
-	skin.content_margin_top = 65
+	skin.content_margin_top = 375 if illustrated else 65
 	skin.content_margin_bottom = 44
 	return skin
 
 
-func publication(body: String, index: int) -> Button:
+func publication(body: String, index: int, illustration: Texture2D = null) -> Button:
 	var card := Button.new()
+	if illustration:
+		var picture := TextureRect.new()
+		picture.texture = illustration
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		card.add_child(picture)
+		picture.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		picture.offset_left = 12
+		picture.offset_right = -12
+		picture.offset_top = 65
+		picture.offset_bottom = 365
 	card.text = body
 	card.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	card.add_theme_font_size_override("font_size", 17)
 	for state in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
 		var fill := "ffffff" if state == "normal" else "e4effa"
-		card.add_theme_stylebox_override(state, _post_skin(fill) if state != "focus" else StyleBoxEmpty.new())
+		card.add_theme_stylebox_override(state, _post_skin(fill, illustration != null) if state != "focus" else StyleBoxEmpty.new())
 		card.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Color("222e3c"))
 	var row := HBoxContainer.new()
 	card.add_child(row)
@@ -235,7 +256,7 @@ static func mark(card: Button, hint: String, fresh: bool) -> void:
 	var status := card.get_meta("status") as Label
 	status.text = "Уже в заметках" if hint else "Прочитано"
 	status.modulate.a = 0.0
-	var skin := _post_skin("ffffff")
+	var skin := card.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
 	card.add_theme_stylebox_override("disabled", skin)
 	card.add_theme_color_override("font_disabled_color", Color("222e3c"))
 	var reveal := card.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

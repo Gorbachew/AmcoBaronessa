@@ -579,14 +579,14 @@ func _message(content: String) -> void:
 func _show_feed(story: Dictionary, known: Array, learn: Callable) -> void:
 	_page("ВПодгляде")
 	var revealed: bool = story.id in progress_data.get("best", {})
-	var author: String = story.name if revealed else Draft.CHATS[contact_number].contact.get_slice(" ", 0)
+	var author: String = story.name if revealed else Draft.CHATS[contact_number].contact
 	var feed := Feed.new(author, story.portrait, contact_number, revealed)
 	feed.header(facts, page_inset.get_theme_constant("margin_left"))
 	var seen: Array = checked_posts.get_or_add(contact_number, [])
 	var posts := preload("social.gd").posts(contact_number, story.hint)
 	for i in posts.size():
 		var post: Array = posts[i]
-		var card := feed.publication(post[1], i)
+		var card := feed.publication(post[1], i, post[2] if post.size() > 2 else null)
 		facts.add_child(card)
 		if post[0] in known or post[1] in seen:
 			Feed.mark(card, story.facts.get(post[0], ""), false)

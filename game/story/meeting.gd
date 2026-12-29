@@ -75,8 +75,8 @@ func _resize() -> void:
 	shade.visible = talk
 	shade.position.y = panel.position.y - 155
 	shade.size = Vector2(size.x, size.y - shade.position.y)
-	card.size = Vector2(510, 0)
-	card.position = Vector2(center.x + area.size.x * 0.085, area.position.y + h * 0.19)
+	card.size = Vector2(area.size.x * 0.46, 0)
+	card.position = Vector2(center.x, area.position.y + h * 0.19)
 	if mode == "bag" and is_instance_valid(trial):
 		target.size = Vector2(h, h * 1.2)
 		target.position.x = area.position.x + area.size.x * 0.38 - h / 2
@@ -106,7 +106,7 @@ func start(data: Dictionary, outfit: Array) -> void:
 	if not data.has("welcome"):
 		_question()
 		return
-	var perfect: bool = attempt.score == 50
+	var perfect: bool = attempt.score == data.get("outfit_points", 50)
 	_page(data.name, data.welcome if perfect else data.hint)
 	_button("Дальше", _question)
 	if perfect and data.has("welcome_fact"):
@@ -121,14 +121,25 @@ func _question() -> void:
 		return
 	var question: Dictionary = attempt.story.questions[attempt.index]
 	var dessert := question.has("menu")
-	_page(attempt.story.name, question.text, "dessert" if dessert else "talk")
+	_page(question.get("speaker", attempt.story.name), question.text, "dessert" if dessert else "talk")
 	if dessert:
 		var heading := _label("Десерты", 48, list)
 		heading.add_theme_color_override("font_color", Color("662e4a"))
 		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		list.add_child(HSeparator.new())
+		var row := HBoxContainer.new()
+		list.add_child(row)
+		row.add_theme_constant_override("separation", 14)
 		for i in question.menu.size():
-			_button(question.menu[i], _answer.bind(i), list)
+			var dish := TextureButton.new()
+			dish.texture_normal = question.menu[i]
+			dish.ignore_texture_size = true
+			dish.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+			dish.custom_minimum_size.y = 210
+			dish.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			dish.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			dish.pressed.connect(_answer.bind(i))
+			row.add_child(dish)
 		return
 	if question.has("challenge"):
 		_button("Начать", _play.bind(question.challenge, attempt.index))
