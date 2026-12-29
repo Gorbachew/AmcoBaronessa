@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": -2.1999999999999886,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "resort-amber",
+"pins": [],
+"pivot": Vector2(455.5, 142),
+"pos": Vector2(-5, 7),
+"rect": Rect2(359, 94, 193, 96),
+"scale": Vector2(1, 1),
+"source": "04fffdc417f5e99e1bd156deeb5a08f11f7b9cdcc71234f3db844fa4dfefda9b",
+"version": 1
+}

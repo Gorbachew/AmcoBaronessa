@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "riviera-cross",
+"pins": [],
+"pivot": Vector2(462, 310.5),
+"pos": Vector2(-8, 11),
+"rect": Rect2(379, 238, 166, 145),
+"scale": Vector2(1.1576248, 1.1576248),
+"source": "12f5583a76c899973f92fa100fc14627b85aadb776b4b29a215a88de8a5359c3",
+"version": 1
+}

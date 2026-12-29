@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "jewel19",
+"pins": [],
+"pivot": Vector2(464, 302),
+"pos": Vector2(-5, 29),
+"rect": Rect2(374, 237, 180, 130),
+"scale": Vector2(1.5513277, 1.5513277),
+"source": "2f401584b188acf63a57da96667ce2c803480d8a2840531f146fc7b00ee4a5cd",
+"version": 1
+}

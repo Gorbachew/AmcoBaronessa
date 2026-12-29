@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+32: Vector2(-4.1662226, 0),
+39: Vector2(4.7613974, 1.1903493),
+41: Vector2(-7.7372704, 0.5951747)
+},
+"id": "hair09",
+"pins": [],
+"pivot": Vector2(444, 287.5),
+"pos": Vector2(1, -19),
+"rect": Rect2(130, 0, 628, 575),
+"scale": Vector2(0.90702915, 0.90702915),
+"source": "764d4c54a3271377f832bc95062c45821794d62604a7439652f21cb2d7fa168c",
+"version": 1
+}

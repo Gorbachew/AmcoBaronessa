@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+4: Vector2(-4.1051517, -59.935215),
+10: Vector2(-13.496018, -8.637452),
+11: Vector2(-7.0179296, -25.372515),
+19: Vector2(-11.876496, -19.434267),
+20: Vector2(-23.752993, -20.513948),
+22: Vector2(-10.673394, 4.1051517),
+23: Vector2(-8.210303, 2.463091),
+32: Vector2(-13.136485, 1.6420606),
+38: Vector2(1.6420606, -29.55709),
+39: Vector2(-22.98885, 0),
+52: Vector2(-27.915031, 4.926182),
+60: Vector2(-4.926182, -0.8210303),
+61: Vector2(-42.693577, 0)
+},
+"id": "outerwear-crochet",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(6, 241, 875, 1191),
+"scale": Vector2(1, 1),
+"source": "2796c6bbd396a8f13a6e4b1a3e25a7eb66845077262973116f11c7e698fdce0f",
+"version": 1
+}

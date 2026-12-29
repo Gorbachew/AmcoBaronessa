@@ -15,6 +15,7 @@ metadata/fit = {
 }],
 "canvas": Vector2(939, 1675),
 "cols": 16,
+&"cuts": [PackedVector2Array(531.6935, 217.63524, 583.9427, 229.06476, 595.7804, 291.5189, 560.1172, 280.0167, 534.14264, 267.02707)],
 "delta": {
 7: Vector2(-4.5886464, -0.53984076),
 8: Vector2(-9.177293, -1.0796815),
@@ -140,5 +141,15 @@ metadata/fit = {
 "rect": Rect2(10, 232, 791, 638),
 "scale": Vector2(1, 1),
 "source": "e52c19b6d33b3f778edbc419c25963e525c9f2a88d9ec78508371b2ce3d7a678",
-"version": 1
+"version": 1,
+"wrists": [{}, {
+"after": PackedVector2Array(810, 1030, 650, 1030),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(684.0736, 834.0736, 713, 833, 748, 833, 779.3637, 839.7099),
+"mode": 5,
+"offset": Vector2(-1.073585, 6.7099066),
+"wrist": true
+}]
 }

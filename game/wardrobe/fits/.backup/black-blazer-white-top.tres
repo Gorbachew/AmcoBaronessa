@@ -1,0 +1,29 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+3: Vector2(22.970224, -8.691436),
+4: Vector2(9.93307, -9.312253),
+5: Vector2(-2.14717, -12.88302),
+6: Vector2(9.125473, -4.5627365),
+14: Vector2(5.9047174, -14.761794),
+68: Vector2(4.2836366, 2.8557575),
+77: Vector2(10.553887, 1.2416338),
+86: Vector2(15.520422, 1.2416338),
+94: Vector2(17.382872, 6.8289857),
+95: Vector2(19.245323, 1.2416338)
+},
+"id": "black-blazer-white-top",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(44, 253, 746, 595),
+"scale": Vector2(1, 1),
+"source": "d545b323c36a3dccdce006e146f038c215a51cd1762f49943b2443be94235c69",
+"version": 1
+}

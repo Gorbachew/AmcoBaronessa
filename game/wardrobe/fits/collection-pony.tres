@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(540.5272, 379.4482, 607.34766, 406.34995, 644.66296, 483.58395, 512.7577, 480.98056)],
+"delta": {},
+"id": "collection-pony",
+"pins": [],
+"pivot": Vector2(468.5, 239.5),
+"pos": Vector2(3, -85),
+"rect": Rect2(318, 0, 301, 479),
+"scale": Vector2(0.8227024, 0.8227024),
+"source": "2b1e7d7a79adc0484c13b137476978d49ba24cde09bb87c31aac222766c0a339",
+"version": 1
+}

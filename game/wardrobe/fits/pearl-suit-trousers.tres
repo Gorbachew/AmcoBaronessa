@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+1: Vector2(-26.437174, -15.1069565),
+2: Vector2(-40.599945, -11.330217),
+6: Vector2(30.043312, 0.9388535),
+10: Vector2(-32.102283, -10.386033),
+11: Vector2(-43.432503, -3.7767391),
+15: Vector2(23.940763, 0),
+19: Vector2(-7.5534782, -7.5534782)
+},
+"id": "pearl-suit-trousers",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(146, 596, 636, 998),
+"scale": Vector2(1, 1),
+"source": "bf493b586dc3826927ab5169140eb4b64d1f974b370c59f3f96a37062780c261",
+"version": 1
+}

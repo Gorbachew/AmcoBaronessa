@@ -1,0 +1,28 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836, 707, 800, 700, 770, 680, 727, 661, 668, 650, 625),
+"hand": 0,
+"line": PackedVector2Array(649.55225, 665.2503, 729.0019, 629.2681, 761.142, 622.5325),
+"mode": 5,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(116.101944, 517.7123, 101.303986, 490.41028, 99.72797, 473.16486, 108.27002, 453.83667, 115.41368, 441.94742, 131.08415, 439.35028, 153.0645, 452.4703, 177.32397, 474.73065, 204.82417, 501.75177, 229.40413, 517.7123, 245.36464, 561.4239, 229.40413, 631.0144, 116.101944, 631.0144)],
+"delta": {},
+"id": "brunch-wrap",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-25, 25),
+"rect": Rect2(62, 235, 776, 766),
+"scale": Vector2(1, 1),
+"source": "b98f424b793cf200c7707919ce964d325a6da251ee5e4bbfe2241f86b128411b",
+"version": 1
+}

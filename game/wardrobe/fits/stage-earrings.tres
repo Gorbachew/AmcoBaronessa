@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "stage-earrings",
+"pins": [],
+"pivot": Vector2(455.5, 216),
+"pos": Vector2(4, -11),
+"rect": Rect2(335, 167, 241, 98),
+"scale": Vector2(0.78352624, 0.78352624),
+"source": "a8cd51100ee978561827afa6c07b45f19cd5ce4b31976bc8ae804fc45c4f7ca9",
+"version": 1
+}

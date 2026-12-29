@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "look-volume",
+"pins": [],
+"pivot": Vector2(468.5, 100),
+"pos": Vector2(-17, 190),
+"rect": Rect2(379, 0, 179, 200),
+"scale": Vector2(3.0715206, 3.0715206),
+"source": "722c707ef29c2f6f66f69dff6d88d5a1bcf3d87aedcae4873ae2bd7eb5f2efe7",
+"version": 1
+}

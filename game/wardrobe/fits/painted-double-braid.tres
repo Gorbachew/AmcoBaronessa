@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "painted-double-braid",
+"pins": [],
+"pivot": Vector2(469.5, 256.5),
+"pos": Vector2(-21, -50),
+"rect": Rect2(301, 4, 337, 505),
+"scale": Vector2(0.8227025, 0.8227025),
+"source": "099488e014b03b714c3d036ba66c5b7532c7625bcee4e786edb61a458e188010",
+"version": 1
+}

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(703.8785, 829.54315, 702.5973, 822.5649, 714.33484, 820.1769, 728.4396, 821.01306, 745.2879, 822.3089, 759.5339, 827.396, 754.4343, 892.98206, 689.65344, 892.98206)],
+"delta": {},
+"id": "outerwear-biker-jacket",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(6, -15),
+"rect": Rect2(22, 230, 791, 635),
+"scale": Vector2(1, 1),
+"source": "b71eca3498add011e75e79f75cdfa29fa7868bdd331faec9c920d24cff604264",
+"version": 1
+}

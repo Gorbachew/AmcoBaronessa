@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.6999999999999886,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "stage-chains",
+"pins": [],
+"pivot": Vector2(463.5, 322.5),
+"pos": Vector2(-2, 8),
+"rect": Rect2(369, 237, 189, 171),
+"scale": Vector2(1.1576248, 1.1576248),
+"source": "441bfe8edeacf228c9fead1ab801e82ebe9ce189e7b08f7c2afe232672b71b75",
+"version": 1
+}

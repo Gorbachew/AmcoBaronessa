@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(-3.818756, 738.26544, 126.47873, 738.26544, 126.47873, 868.5629, -3.818756, 868.5629), PackedVector2Array(410.6196, 452.34763, 540.9171, 452.34763, 633.0153, 610.4888, 623.8985, 620.48846, 595.8863, 629.2494, 527.9465, 640.7112, 467.87997, 641.8522, 400.98795, 637.81995, 349.75403, 630.5892, 276.399, 611.9166)],
+"delta": {},
+"id": "milan-plaid-skirt",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(78, 578, 760, 453),
+"scale": Vector2(1, 1),
+"source": "54cfecb52402c47f5f39f3aa32d3b9c7e630c7852b8ab07d1a85f5f640176495",
+"version": 1
+}

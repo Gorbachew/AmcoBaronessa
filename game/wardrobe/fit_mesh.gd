@@ -50,7 +50,7 @@ static func build(d: Dictionary,base: ArrayMesh,offset:=Vector2.ZERO,extent:=Dat
 
 # Split a convex patch along the three edges of a cut triangle.
 # Keep the outside pieces. Only the inside continues to the next edge.
-static func subtract_triangle(poly: PackedVector2Array,tri: PackedVector2Array,result: Array):
+static func subtract_triangle(poly: PackedVector2Array,tri: PackedVector2Array,result: Array,band=null):
 	for i in 3:
 		var inside := PackedVector2Array()
 		var outside := PackedVector2Array()
@@ -74,11 +74,28 @@ static func subtract_triangle(poly: PackedVector2Array,tri: PackedVector2Array,r
 		if inside.size()<3:
 			return
 		poly=inside
+	if band!=null:
+		band.append(poly)
+
+const CUT_FADE := 1.6
+
+static func cut_opacity(p: Vector2,cuts: Array) -> float:
+	var distance_sq := CUT_FADE*CUT_FADE
+	for poly: PackedVector2Array in cuts:
+		for i in poly.size():
+			var nearest := Geometry2D.get_closest_point_to_segment(p,poly[i-1],poly[i])
+			distance_sq=minf(distance_sq,p.distance_squared_to(nearest))
+	return sqrt(distance_sq)/CUT_FADE
 
 static func cut_mesh(mesh: ArrayMesh,cuts: Array) -> ArrayMesh:
 	var triangles := []
 	var bounds: Array[Rect2]=[]
-	for poly in cuts:
+	var contours := cuts.duplicate()
+	for cut in cuts:
+		contours.append_array(Geometry2D.offset_polygon(cut,CUT_FADE,Geometry2D.JOIN_MITER))
+	var solid_count := 0
+	for contour_index in contours.size():
+		var poly: PackedVector2Array=contours[contour_index]
 		var ids := Geometry2D.triangulate_polygon(poly)
 		for i in range(0,ids.size(),3):
 			var tri := PackedVector2Array([poly[ids[i]],poly[ids[i+1]],poly[ids[i+2]]])
@@ -86,12 +103,17 @@ static func cut_mesh(mesh: ArrayMesh,cuts: Array) -> ArrayMesh:
 				tri.reverse()
 			triangles.append(tri)
 			bounds.append(Rect2(tri[0],Vector2.ZERO).expand(tri[1]).expand(tri[2]))
+		if contour_index<cuts.size():
+			solid_count=triangles.size()
 	var arrays := mesh.surface_get_arrays(0)
 	var pts: PackedVector2Array=arrays[Mesh.ARRAY_VERTEX]
 	var uv: PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
 	var colors := PackedColorArray()
 	if arrays[Mesh.ARRAY_COLOR]!=null:
 		colors=arrays[Mesh.ARRAY_COLOR]
+	else:
+		colors.resize(pts.size())
+		colors.fill(Color.WHITE)
 	var src: PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
 	var idx := PackedInt32Array()
 	for i in range(0,src.size(),3):
@@ -101,12 +123,15 @@ static func cut_mesh(mesh: ArrayMesh,cuts: Array) -> ArrayMesh:
 		var rect := Rect2(pts[a],Vector2.ZERO).expand(pts[b]).expand(pts[c])
 		var patches := [PackedVector2Array([pts[a],pts[b],pts[c]])]
 		var touched := false
+		# Remove all holes first, then isolate the narrow fade band so that
+		# interpolation cannot soften the rest of a large fabric triangle.
+		var band := []
 		for j in triangles.size():
 			if bounds[j].intersects(rect):
 				touched=true
 				var next := []
 				for patch in patches:
-					subtract_triangle(patch,triangles[j],next)
+					subtract_triangle(patch,triangles[j],next,band if j>=solid_count else null)
 				patches=next
 		if not touched:
 			idx.append_array(src.slice(i,i+3))
@@ -116,14 +141,16 @@ static func cut_mesh(mesh: ArrayMesh,cuts: Array) -> ArrayMesh:
 		if is_zero_approx(basis.determinant()):
 			continue
 		var inverse := basis.affine_inverse()
+		patches.append_array(band)
 		for patch: PackedVector2Array in patches:
 			var first := pts.size()
 			for p in patch:
 				var w := inverse*p
 				pts.append(p)
 				uv.append(uv[a]*(1-w.x-w.y)+uv[b]*w.x+uv[c]*w.y)
-				if not colors.is_empty():
-					colors.append(colors[a]*(1-w.x-w.y)+colors[b]*w.x+colors[c]*w.y)
+				var color := colors[a]*(1-w.x-w.y)+colors[b]*w.x+colors[c]*w.y
+				color.a*=cut_opacity(p,cuts)
+				colors.append(color)
 			for k in range(2,patch.size()):
 				idx.append_array(PackedInt32Array([first,first+k-1,first+k]))
 	var result := ArrayMesh.new()

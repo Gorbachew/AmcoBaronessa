@@ -1,0 +1,51 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {
+"after": PackedVector2Array(780, 853),
+"arm": 0,
+"before": PackedVector2Array(708, 853, 710, 836),
+"hand": 0,
+"line": PackedVector2Array(696, 805, 706, 800, 721.2073, 798.17615, 761.8745, 806.0736),
+"mode": 5,
+"offset": Vector2(15.03019, 27.37642),
+&"softness": 5.0
+}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(403.909, 257.11722, 404.44885, 189.65396, 524.769, 198.29141, 533.3506, 249.11081, 539.7994, 273.192, 517.75104, 302.95612, 411.4668, 297.5577)],
+"delta": {
+69: Vector2(11.795521, 0.6208169),
+78: Vector2(21.107775, -8.07062),
+87: Vector2(36.007378, -3.7249012),
+96: Vector2(32.28248, 3.1040845),
+97: Vector2(-5.587352, -13.657971),
+98: Vector2(-8.691436, -4.966535),
+105: Vector2(33.524113, -3.1040845),
+106: Vector2(0.6208169, -26.695126),
+107: Vector2(8.691437, -13.65797),
+114: Vector2(46.561264, -13.037154),
+115: Vector2(9.312254, -42.836365),
+116: Vector2(3.7249014, -34.144928)
+},
+"id": "outerwear-ice-denim",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-8, 14),
+"rect": Rect2(8, 222, 825, 651),
+"scale": Vector2(1, 1),
+"source": "cde114ea59a68c2b795026dd6a24d275b78e5eba50302171d3eac97b2d5c8b92",
+"version": 1,
+"wrists": [{}, {
+"after": PackedVector2Array(810, 1030, 650, 1030),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(683, 833, 713, 833, 746.38965, 827.6321, 785, 833),
+"mode": 5,
+"offset": Vector2(0, 0),
+"wrist": true
+}]
+}

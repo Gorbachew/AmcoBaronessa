@@ -137,6 +137,11 @@ static func valid(d: Dictionary,id: String) -> bool:
 		var v = d.delta.get(i,Vector2.ZERO)
 		if not v is Vector2 or not v.is_finite() or v.length()>2000:
 			return false
+	if not d.get("handles",[]) is Array:
+		return false
+	for h in d.get("handles",[]):
+		if not h is Vector2 or not h.is_finite() or h!=h.clamp(Vector2.ZERO,Vector2.ONE):
+			return false
 	if not d.get("cuts",[]) is Array:
 		return false
 	for cut in d.get("cuts",[]):

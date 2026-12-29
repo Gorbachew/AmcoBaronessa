@@ -1,0 +1,35 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+6: Vector2(-7.0179296, 13.496018),
+7: Vector2(-34.54981, 18.049412),
+16: Vector2(-15.054638, 11.271706),
+17: Vector2(-14.409176, 4.261869),
+25: Vector2(-4.870707, -0.20294614),
+26: Vector2(-31.862543, -2.4353535),
+39: Vector2(28.982, 2.8573802),
+40: Vector2(23.26724, 0.40819705),
+41: Vector2(10.204929, -0.4081972),
+48: Vector2(25.308226, 5.3065634),
+49: Vector2(24.49183, 5.7147603),
+50: Vector2(12.245915, 2.8573802),
+57: Vector2(26.532816, 15.103295),
+58: Vector2(22.859041, 2.8573802),
+98: Vector2(-7.246699, 1.073585),
+107: Vector2(-17.445757, 3.7575476)
+},
+"id": "black-satin-top",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(221, 256, 490, 464),
+"scale": Vector2(1, 1),
+"source": "a7cae5353cc69afbbad2f04988ceb7266f1c3c5aeb08b654c5eae0e17ccf2c6d",
+"version": 1
+}

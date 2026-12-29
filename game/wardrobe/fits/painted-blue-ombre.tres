@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "painted-blue-ombre",
+"pins": [],
+"pivot": Vector2(469, 256.5),
+"pos": Vector2(-23, -13),
+"rect": Rect2(269, 3, 400, 507),
+"scale": Vector2(1, 1),
+"source": "e12bde4da758ad9e3ff0499c2d5faf4615ccbfb4e53ea66a7e6522356fd37486",
+"version": 1
+}

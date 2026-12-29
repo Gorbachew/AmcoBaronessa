@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "brunch-wrap",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-25, 25),
+"rect": Rect2(62, 235, 776, 766),
+"scale": Vector2(1, 1),
+"source": "b98f424b793cf200c7707919ce964d325a6da251ee5e4bbfe2241f86b128411b",
+"version": 1
+}

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{
+"after": PackedVector2Array(265, 646, 265, 668, 235, 698, 72, 705),
+"arm": 0,
+"before": PackedVector2Array(),
+"hand": 0,
+"line": PackedVector2Array(177, 673, 211, 640, 239, 610),
+"mode": 4,
+"offset": Vector2(0, 0),
+&"softness": 5.0
+}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "stage-raspberry",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(19, 0),
+"rect": Rect2(0, 268, 814, 856),
+"scale": Vector2(1, 1),
+"source": "8fd74675dd9a75a45fd797cbacbc304ac4ab39f28b04b581cf3c29e546a971fc",
+"version": 1
+}

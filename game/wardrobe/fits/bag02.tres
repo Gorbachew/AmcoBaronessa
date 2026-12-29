@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "bag02",
+"pins": [],
+"pivot": Vector2(734, 1008.5),
+"pos": Vector2(-6, -17),
+"rect": Rect2(615, 896, 238, 225),
+"scale": Vector2(1, 1),
+"source": "",
+"version": 1
+}

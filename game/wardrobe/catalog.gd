@@ -80,6 +80,7 @@ const BAG_TITLES := [
 ]
 # First row below the ankle or calf overlap on each painted layer.
 const SHOE_HEIGHTS := {
+	"painted-champagne-ribbons": 1205,
 	"shoes16": 1344, "shoes19": 1074, "shoes20": 1074,
 	"milan-western-boots": 1294, "resort-boots": 1344,
 }
@@ -106,6 +107,7 @@ const SHOES := {
 	"milan-sun-sneakers": "Кеды с солнцем",
 	"milan-western-boots": "Ковбойские сапоги",
 	"resort-boots": "Угги",
+	"painted-champagne-ribbons": "Атласные ленты",
 }
 const CLOTHING := {
 	"pink-dress": "Розовое платье",
@@ -480,7 +482,6 @@ const LOOK_ACCESSORIES := {
 		"look-triangle-pendant": "Треугольный кулон",
 	},
 	5: {
-		"painted-champagne-ribbons": "Атласные ленты",
 		"painted-chestnut-boots": "Замшевые угги",
 		"painted-ivory-pumps": "Молочные лодочки",
 		"riviera-satin-bows": "Атласные банты",
@@ -563,8 +564,9 @@ static func _build_items() -> Dictionary:
 		"layer": preload("06-locks.png"), "icon": preload("06-locks.png")}
 	for id in EXTRA_HAIR:
 		var hair: Texture2D = load("res://wardrobe/icons/%s.png" % id)
+		var layer_path := "res://wardrobe/hair/%s.png" % id
 		items[id] = {"title": EXTRA_HAIR[id], "tab": 1, "slots": ["hair"], "tags": [],
-			"icon": hair, "layer": hair}
+			"icon": hair, "layer": load(layer_path) if ResourceLoader.exists(layer_path) else hair}
 	for slot in SHADES:
 		for i in SHADES[slot].size():
 			# Сохраняем номера остальных предметов в сохранениях.

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(516.1622, 249.07954, 524.5562, 207.87764, 580.51636, 207.87764, 580.51636, 263.83783, 524.5562, 263.83783), PackedVector2Array(333.82526, 206.94498, 393.5161, 242.85275, 392.58344, 262.90515, 354.81033, 273.63086)],
+"delta": {},
+"id": "resort-coins",
+"pins": [],
+"pivot": Vector2(463, 317),
+"pos": Vector2(2, 11),
+"rect": Rect2(372, 236, 182, 162),
+"scale": Vector2(1.1576248, 1.1576248),
+"source": "e8f2cb94af363f130ade3e13c89546fca0dc21cdf506bdb5dca09dd320724230",
+"version": 1
+}

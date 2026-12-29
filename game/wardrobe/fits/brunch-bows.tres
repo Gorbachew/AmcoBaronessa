@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(365.85242, 48.667732, 469.98816, 48.667732, 469.98816, 152.80347, 365.85242, 152.80347)],
+"delta": {},
+"id": "brunch-bows",
+"pins": [],
+"pivot": Vector2(453.5, 99),
+"pos": Vector2(-4, 6),
+"rect": Rect2(320, 61, 267, 76),
+"scale": Vector2(0.8227025, 0.8227025),
+"source": "99ab7228036392e3b76dddff317afb05d744c8d3440595d32c10adcfc7c81433",
+"version": 1
+}

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+39: Vector2(-2.8188972, -0.25626338),
+41: Vector2(3.0751607, 1.0250535),
+48: Vector2(-6.9191113, 8.712955),
+49: Vector2(2.050107, 7.944165),
+50: Vector2(7.687902, 3.8439507),
+57: Vector2(-5.3815312, 3.331424),
+58: Vector2(1.0250535, 6.4065843),
+59: Vector2(1.7938437, 1.7938437)
+},
+"id": "look-emo",
+"pins": [],
+"pivot": Vector2(469, 100),
+"pos": Vector2(-15, 174),
+"rect": Rect2(392, 0, 154, 200),
+"scale": Vector2(2.7859595, 2.7859595),
+"source": "c50c4901796a9f513a856aacaa7c5a56c91a773033f4dfafb97ec7255f78accc",
+"version": 1
+}

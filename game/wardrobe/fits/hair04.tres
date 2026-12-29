@@ -1,0 +1,34 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+60: Vector2(12.624288, 3.4429874),
+68: Vector2(20.657925, -9.181299),
+69: Vector2(17.214937, 3.4429874),
+77: Vector2(26.396238, -1.1476624),
+78: Vector2(20.657925, -2.2953248),
+86: Vector2(25.248575, -2.2953248),
+88: Vector2(2.2953253, 1.1476624),
+95: Vector2(30.986887, 3.4429874),
+96: Vector2(26.396238, 1.1476624),
+97: Vector2(8.033637, 0),
+104: Vector2(44.758835, 0),
+105: Vector2(33.28221, 3.4429874),
+106: Vector2(11.4766245, 0),
+113: Vector2(32.13455, 1.1476624),
+114: Vector2(19.510262, 0)
+},
+"id": "hair04",
+"pins": [],
+"pivot": Vector2(471.5, 299),
+"pos": Vector2(-9, -51),
+"rect": Rect2(175, 0, 593, 598),
+"scale": Vector2(0.8227025, 0.8227025),
+"source": "a91ae5de352ea07f7d4d129daed8091c5f63a6b1cef4b333583faaef0bd59c07",
+"version": 1
+}

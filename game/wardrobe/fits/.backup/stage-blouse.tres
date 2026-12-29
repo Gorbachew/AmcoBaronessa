@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(377.96402, 227.93707, 498.93848, 229.97806, 512.0008, 324.01154, 377.96402, 326.46072)],
+"delta": {},
+"id": "stage-blouse",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(19, -25),
+"rect": Rect2(16, 238, 790, 642),
+"scale": Vector2(1, 1),
+"source": "bb2d7a1cf174bef765d120f3b6bbb51633a7d94ca75fe84e9dffa15a6730496b",
+"version": 1
+}

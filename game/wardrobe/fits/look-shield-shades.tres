@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": -0.6999999999999886,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "look-shield-shades",
+"pins": [],
+"pivot": Vector2(455.5, 142),
+"pos": Vector2(-3, 5),
+"rect": Rect2(359, 97, 193, 90),
+"scale": Vector2(1, 1),
+"source": "9cda834dbddef2f28bce084568fef54d0fbc4987febb05d3552e77098406a7e9",
+"version": 1
+}

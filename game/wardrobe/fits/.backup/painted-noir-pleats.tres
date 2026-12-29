@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(425.78815, 458.0986, 575.6303, 458.0986, 671.779, 595.454, 603.4568, 620.6529, 516.6564, 628.0303, 405.3674, 629.4353, 289.68152, 604.19476)],
+"delta": {},
+"id": "painted-noir-pleats",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-12, 71),
+"rect": Rect2(59, 576, 806, 426),
+"scale": Vector2(1, 1),
+"source": "d11451bc7fc7febbc1aec258db6ea6a3947ea7061e1a6ab9f46542c23cf8a723",
+"version": 1
+}

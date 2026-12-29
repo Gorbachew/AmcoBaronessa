@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+3: Vector2(-5.7147603, 0),
+6: Vector2(16.28719, -8.686501),
+12: Vector2(-6.939352, 0.8163944),
+15: Vector2(7.600688, 0)
+},
+"id": "olive-sundress",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(1, 272, 835, 1245),
+"scale": Vector2(1, 1),
+"source": "c43e3af268a6ec8adb5d2fc824e8eb28024e6688bf873ccb8d5e5ac01be24141",
+"version": 1
+}

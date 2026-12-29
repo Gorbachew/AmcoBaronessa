@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "onyx",
+"pins": [],
+"pivot": Vector2(456.5, 294),
+"pos": Vector2(-4, 19),
+"rect": Rect2(313, 218, 287, 152),
+"scale": Vector2(1, 1),
+"source": "9f7ebfd0f03048310689b6153c2a65bc7111b66aa92d37382446cd882568a0a5",
+"version": 1
+}

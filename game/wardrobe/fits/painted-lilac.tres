@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "painted-lilac",
+"pins": [],
+"pivot": Vector2(470.5, 255.5),
+"pos": Vector2(-18, -78),
+"rect": Rect2(233, 2, 475, 507),
+"scale": Vector2(0.7106814, 0.7106814),
+"source": "ee9e271b9c708d3d8cba22f16ff02a57f71ea60c33945c807e204eea7b1ca353",
+"version": 1
+}

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+2: Vector2(0, 0),
+3: Vector2(-13.1272135, -4.1376038),
+5: Vector2(0, -4.9541554),
+11: Vector2(18.102657, 14.198162),
+12: Vector2(-26.532816, 11.021324),
+20: Vector2(11.004247, 23.887266),
+24: Vector2(-32.127274, 7.8533335),
+25: Vector2(57.439484, -15.795858)
+},
+"id": "ivory-dress",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(17, 231, 922, 1415),
+"scale": Vector2(1, 1),
+"source": "9161d7c9dfc9d05c19c16e5e6daf5b41f0c623567568606141c983989f6a2798",
+"version": 1
+}
