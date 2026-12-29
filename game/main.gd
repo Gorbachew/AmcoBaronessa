@@ -33,9 +33,89 @@ static var restarting := false
 
 var fit_button: Button
 var fit_editor: Control
+var games_button: Button
+var games: ColorRect
+var practice: Control
+var games_menu: CenterContainer
+var games_return: Button
+
+
+func _games_available() -> bool:
+	return not opened and not $Wardrobe.visible and $Toggle.visible and not $Modal.visible and not $Chat.visible and not is_instance_valid(fit_editor) and not is_instance_valid(games)
+
+
+func _open_games() -> void:
+	if not _games_available():
+		return
+	$Wardrobe.process_mode = Node.PROCESS_MODE_DISABLED
+	games = ColorRect.new()
+	games.color = Color("30102199")
+	add_child(games)
+	games.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	games_menu = CenterContainer.new()
+	games.add_child(games_menu)
+	games_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", $Modal/Options.get_theme_stylebox("panel"))
+	games_menu.add_child(panel)
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 14)
+	panel.add_child(list)
+	var heading := Label.new()
+	heading.text = "Мини-игры"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 42)
+	heading.add_theme_color_override("font_color", Color("66213c"))
+	list.add_child(heading)
+	var choices := {
+		"Выбери десерт": preload("story/sergey.gd").DATA,
+		"Стащи сумочку": Campaign.Episodes.bag,
+		"Вытяни микрофон": Campaign.Episodes.mic,
+		"В гардероб": null,
+	}
+	for item in choices:
+		var button := %Back.duplicate(0) as Button
+		button.text = item
+		button.size_flags_horizontal = SIZE_EXPAND_FILL
+		list.add_child(button)
+		button.show()
+		button.pressed.connect(_practice.bind(choices[item]) if choices[item] != null else _games_back)
+	list.get_child(1).grab_focus()
+
+
+func _practice(episode: Dictionary) -> void:
+	games_menu.hide()
+	var data := episode.duplicate()
+	data.erase("welcome")
+	data.questions = [data.questions[0]]
+	practice = preload("story/meeting.tscn").instantiate()
+	games.add_child(practice)
+	practice.arrange(safe)
+	practice.finished.connect(_games_back)
+	practice.start(data, outfit)
+	games_return = %Back.duplicate(0) as Button
+	games_return.text = "‹ Мини-игры"
+	games_return.custom_minimum_size = Vector2(250, 64)
+	games_return.size = games_return.custom_minimum_size
+	games_return.position = safe.position
+	games.add_child(games_return)
+	games_return.show()
+	games_return.pressed.connect(_games_back)
+
+
+func _games_back() -> void:
+	if is_instance_valid(practice):
+		practice.queue_free()
+		practice = null
+		games_return.queue_free()
+		games_menu.show()
+		return
+	games.queue_free()
+	games = null
+	$Wardrobe.process_mode = Node.PROCESS_MODE_INHERIT
 
 func _fit_available() -> bool:
-	return opened and $Wardrobe.visible and $Toggle.visible and not $Modal.visible and not $Chat.visible and not is_instance_valid(fit_editor)
+	return opened and $Wardrobe.visible and $Toggle.visible and not $Modal.visible and not $Chat.visible and not is_instance_valid(fit_editor) and not is_instance_valid(games)
 
 func _edit_fit():
 	if not fit_button or not _fit_available() or fit_button.disabled:
@@ -51,6 +131,7 @@ func _edit_fit():
 
 func _fit_visibility():
 	fit_button.visible=_fit_available()
+	games_button.visible = _games_available()
 	fit_button.disabled=outfit.is_empty()
 	fit_button.text="Выберите вещь" if fit_button.disabled else "Посадка"
 
@@ -63,6 +144,11 @@ func _ready() -> void:
 		fit_button.hide()
 		add_child(fit_button)
 		fit_button.pressed.connect(_edit_fit)
+		games_button = fit_button.duplicate(0) as Button
+		games_button.text = "Мини-игры"
+		games_button.position = fit_button.position
+		games_button.pressed.connect(_open_games)
+		add_child(games_button)
 		get_tree().process_frame.connect(_fit_visibility)
 	var ui_font := FontVariation.new()
 	ui_font.base_font = preload("res://fonts/Nunito.ttf")
@@ -455,6 +541,9 @@ func _layout() -> void:
 	$Go.size = Vector2(280, 88)
 	$Go.position = $Phone.position - Vector2(300, 8)
 	$Meeting.arrange(safe)
+	if is_instance_valid(practice):
+		practice.arrange(safe)
+		games_return.position = safe.position
 	$Chat.arrange(safe)
 	$Wardrobe.size = Vector2(minf(safe.size.x * 0.52, 820), safe.size.y - 180)
 	_place_phone(phone_fraction)
@@ -557,6 +646,11 @@ func _back() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(games):
+		if event.is_action_pressed("ui_cancel"):
+			get_viewport().set_input_as_handled()
+			_games_back()
+		return
 	if is_instance_valid(fit_editor):
 		return
 	if fit_button and _fit_available() and event is InputEventKey and event.pressed and event.keycode==KEY_F7:

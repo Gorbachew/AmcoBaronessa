@@ -69,7 +69,8 @@ func _resize() -> void:
 	var x := center.x if middle else area.position.x + area.size.x * 0.265
 	var dimensions := Vector2(h * 1.15, h * (1.86 if talk else 1.48))
 	var target := Rect2(Vector2(x - dimensions.x / 2, area.position.y), dimensions)
-	panel.size = Vector2(area.size.x * 0.86 if talk else 630.0, 0)
+	var panel_width := 550.0 if mode == "bag" else 630.0
+	panel.size = Vector2(area.size.x * 0.86 if talk else panel_width, 0)
 	panel.position = Vector2(center.x - panel.size.x / 2, area.end.y - panel.size.y - 36) if talk else Vector2(area.position.x + area.size.x * 0.735, center.y) - panel.size / 2
 	shade.visible = talk
 	shade.position.y = panel.position.y - 155
@@ -79,8 +80,7 @@ func _resize() -> void:
 	if mode == "bag" and is_instance_valid(trial):
 		target.size = Vector2(h, h * 1.2)
 		target.position.x = area.position.x + area.size.x * 0.38 - h / 2
-		panel.position = Vector2(area.end.x - 550, area.position.y + h * 0.08)
-		panel.size.x = 550
+		panel.position = Vector2(area.end.x - panel.size.x, area.position.y)
 		trial.position = area.position
 		trial.size = area.size
 	if target != partner_target:
@@ -232,7 +232,13 @@ func _page(title: String, text: String, layout := "talk") -> void:
 	mode = layout
 	card.visible = mode == "dessert"
 	var talk := mode in ["talk", "dessert"]
-	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if talk else paper)
+	if layout == "bag":
+		var instructions := paper.duplicate() as StyleBoxFlat
+		instructions.content_margin_top = 16
+		instructions.content_margin_bottom = 36
+		panel.add_theme_stylebox_override("panel", instructions)
+	else:
+		panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if talk else paper)
 	var heading := _label(title.to_upper() if talk else title, 23 if talk else 43)
 	if talk:
 		heading.add_theme_color_override("font_color", Color("ffd2a2"))
