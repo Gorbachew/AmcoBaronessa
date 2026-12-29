@@ -74,7 +74,7 @@ const DIRECT_LAYERS := ["velvet-slit", "check-tweed", "olive-sundress",
 		"backstage-black-shirt", "backstage-pearls", "backstage-romance",
 		"collection-heart", "collection-mermaid", "collection-python",
 		"collection-red-tee", "collection-shirt", "collection-shorts",
-		"collection-train", "collection-trousers", "collection-gloves",
+		"collection-train", "collection-trousers",
 		"dinner-floral-lace", "dinner-lace-up", "dinner-sky-shirt",
 		"dinner-zip-polo", "milan-baseball-jersey", "milan-charcoal-tee",
 		"milan-cocoa-crop", "milan-denim-shorts", "milan-eagle-tee",
@@ -286,7 +286,7 @@ func _draw() -> void:
 		draw_texture_rect_region(BASE, legs, legs, Color(1, 1, 1, opacity))
 	var makeup := Catalog.SHADES.keys()
 	makeup.erase("brows")
-	for slot in ["clean_brows"] + makeup + ["brows", "feet", "bottom", "arm", "top", "outerwear", "belt", "bag", "forearm", "wrist", "gloves", "hands",
+	for slot in ["clean_brows"] + makeup + ["brows", "feet", "bottom", "arm", "top", "outerwear", "belt", "bag", "forearm", "wrist", "hands",
 			"handwear", "bracelet", "ring", "jewelry", "hair", "earrings", "earmuffs", "eyewear", "headwear", "clips"]:
 		var offset := layer_offset(slot)
 		if slot in ["arm","wrist","forearm"] and not masks_visible:
@@ -301,7 +301,7 @@ func _draw() -> void:
 				continue
 			var wrists := arms_for(parts,"wrists")
 			if grip or wrists!=[{},{}] or active_arms[0].get("hand",0) or active_arms[1].get("hand",0):
-				var color := Color.WHITE if parts.gloves.is_empty() else Color("332942")
+				var color := Color.WHITE
 				for side in 2:
 					var mode: int = active_arms[side].get("hand",0)
 					if mode==2:
@@ -326,10 +326,6 @@ func _draw() -> void:
 					if layer.get_width()>side*470:
 						draw_texture_rect_region(layer,hand_rect,hand_rect,color)
 				continue
-		if slot == "hands" and (not parts.gloves.is_empty() or not old.gloves.is_empty()):
-			var coverage := lerpf(float(not old.gloves.is_empty()), float(not parts.gloves.is_empty()), blend)
-			draw_texture(parts.hands.layer, offset, Color.WHITE.lerp(Color("332942"), coverage))
-			continue
 		var before: Texture2D = old[slot].get("layer")
 		var after: Texture2D = parts[slot].get("layer")
 		if before and before != after:
@@ -670,6 +666,17 @@ func _build_shadow_mesh() -> ArrayMesh:
 
 func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dictionary) -> void:
 	var tint := Color(1, 1, 1, opacity)
+	if item.get("robe_cuffs", false):
+		# Follow the inner edges of the rolled sleeves.
+		_draw_arm_cut(texture, PackedVector2Array([
+			Vector2(150, 676), Vector2(165, 652), Vector2(193, 627),
+			Vector2(227, 604), Vector2(264, 587), Vector2(292, 583),
+			Vector2(460, 583), Vector2(460, 780), Vector2(150, 780)]), tint)
+		_draw_arm_cut(texture, PackedVector2Array([
+			Vector2(580, 777), Vector2(695, 757), Vector2(759, 757),
+			Vector2(805, 764), Vector2(900, 761), Vector2(900, 1050),
+			Vector2(580, 1050)]), tint)
+		return
 	if texture == CLEAN_BROWS or item.get("fit_id", "") == "brows01":
 		draw_texture(_brow_patch(texture), offset, tint)
 		return
@@ -723,9 +730,6 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 				outline.append(Vector2(point[0], point[1]))
 			var span := cuff_span(item.cuff_id,side,cut)
 			_draw_fitted_arm({"outline":outline,"line":outline.slice(span.x,span.y),"offset":Vector2.ZERO},side,tint)
-		return
-	if item.has("waist_only"):
-		draw_texture_rect_region(texture, waist_hand.region, waist_hand.region, tint)
 		return
 	if item.has("fit_id") and not item.has("fit"):
 		var id: String = item.fit_id
@@ -841,7 +845,7 @@ func _shoe_renderer(id: String) -> Callable:
 
 
 func _parts(ids: Array) -> Dictionary:
-	var parts := {"hair": {}, "feet": {}, "top": {}, "bottom": {}, "bag": {}, "jewelry": {}, "arm": {}, "outerwear": {}, "gloves": {}}
+	var parts := {"hair": {}, "feet": {}, "top": {}, "bottom": {}, "bag": {}, "jewelry": {}, "arm": {}, "outerwear": {}}
 	for slot in Catalog.ACCESSORY_SLOTS:
 		parts[slot] = {}
 	parts.handwear = {}
@@ -859,9 +863,10 @@ func _parts(ids: Array) -> Dictionary:
 		if "hair" in item.slots and item.get("layer"):
 			item.layer = _soften_hair(item.layer)
 		for slot in item.slots:
-			# Full painted hands go over the skin. Legacy long gloves tint HANDS.
-			if slot == "gloves" and item.tab == 4:
+			if slot == "gloves":
 				parts.handwear = item
+				if id == "collection-gloves" and "outerwear-spa-robe" in ids:
+					item.robe_cuffs = true
 			elif id == "painted-earmuffs":
 				parts.earmuffs = item
 			else:
@@ -923,6 +928,4 @@ func _parts(ids: Array) -> Dictionary:
 		parts.hands = {"layer": HANDS, "uniform_cuffs": true}
 	elif parts.top.get("garment_id", "") == "black-blazer-white-top" and parts.outerwear.is_empty():
 		parts.hands = {"layer": HANDS, "blazer_cuffs": true}
-	if draped and not parts.gloves.is_empty():
-		parts.gloves.waist_only = true
 	return parts

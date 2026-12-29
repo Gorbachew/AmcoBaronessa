@@ -76,6 +76,18 @@ func _style(fill: String, edge: String, radius: int) -> StyleBoxFlat:
 	return box
 
 
+func style_tab(button: Button) -> void:
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for state in ["normal", "hover", "pressed", "hover_pressed"]:
+		var active: bool = state.contains("pressed")
+		var skin := _style("ad3158" if active else ("fff5e7" if state == "hover" else "ffe4d7"), "ab375b" if active else "bd8864", 24)
+		button.add_theme_stylebox_override(state, skin)
+		skin.content_margin_left = 8
+		skin.content_margin_right = 8
+		skin.set_border_width_all(2)
+		skin.border_width_bottom = 5
+
+
 func _button(title: String, font_size: int) -> Button:
 	var button := Button.new()
 	button.text = title
@@ -166,16 +178,9 @@ func _ready() -> void:
 	for index in Catalog.TABS.size():
 		var button := _button("", 18)
 		button.icon = TAB_ICONS[index]
-		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.tooltip_text = Catalog.TABS[index]
 		button.size_flags_horizontal = SIZE_EXPAND_FILL
-		for state in ["normal", "hover", "pressed", "hover_pressed"]:
-			var skin := button.get_theme_stylebox(state) as StyleBoxFlat
-			skin.set_corner_radius_all(24)
-			skin.content_margin_left = 8
-			skin.content_margin_right = 8
-			skin.set_border_width_all(2)
-			skin.border_width_bottom = 5
+		style_tab(button)
 		button.pressed.connect(_select_tab.bind(index))
 		tabs.add_child(button)
 	add_child(groups)

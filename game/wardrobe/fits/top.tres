@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {
+1: Vector2(-3.2841213, -14.778545),
+10: Vector2(-14.778545, -20.525759),
+11: Vector2(-1.6420606, -13.957516),
+15: Vector2(1.6420606, -11.494425),
+16: Vector2(0, -13.957516),
+25: Vector2(2.463091, -22.98885)
+},
+"id": "top",
+"pins": [],
+"pivot": Vector2(469.5, 837.5),
+"pos": Vector2(-2, -1),
+"rect": Rect2(255, 267, 431, 354),
+"scale": Vector2(1, 1),
+"source": "1791f012b4c7a059ff3640768f7ee2586632ef9275d3a0a3bfb42f9bd32a6b97",
+"version": 1
+}

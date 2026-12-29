@@ -129,10 +129,6 @@ func _setup_controls() -> void:
 	for button in options.get_children():
 		if button is Button:
 			button.custom_minimum_size = Vector2(480, 72)
-	$Settings.text = ""
-	$Settings.tooltip_text = "Настройки"
-	for state in ["normal", "hover", "pressed", "focus"]:
-		$Settings.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	$Modal.add_child(close_settings)
 	close_settings.icon = preload("story/icons/x-lg.svg")
 	close_settings.expand_icon = true
@@ -144,9 +140,6 @@ func _setup_controls() -> void:
 	for state in ["normal", "hover", "pressed", "focus"]:
 		close_settings.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 		close_settings.add_theme_color_override("icon_" + state + "_color", Color("cc2958" if state == "hover" else "772646"))
-	$Settings.draw.connect(_gear)
-	$Settings.mouse_entered.connect($Settings.queue_redraw)
-	$Settings.mouse_exited.connect($Settings.queue_redraw)
 	$Settings.pressed.connect(_settings)
 	$Toggle.pressed.connect(_toggle)
 	%MainMenu.pressed.connect(get_tree().reload_current_scene)
@@ -167,6 +160,10 @@ func _setup_controls() -> void:
 	resized.connect(_layout)
 	_layout()
 	_front()
+	_home_icon($Settings, "Настройки", preload("story/icons/gear-fill.svg"))
+	_home_icon($Phone, "Телефон", preload("story/icons/smartphone.svg"))
+	_home_icon($Toggle, "Гардероб", preload("story/icons/hanger.svg"))
+	_layout()
 	$Chat.visibility_changed.connect(_controls)
 	_controls()
 	if restarting:
@@ -455,12 +452,12 @@ func _layout() -> void:
 	$Settings.position = safe.position
 	_center_dialog()
 	$Error.position = safe.position + Vector2(0, 250)
-	$Toggle.size = Vector2(250, 88)
+	$Toggle.size = Vector2(108, 72)
 	$Toggle.position = safe.end - $Toggle.size
 	$Phone.size = $Toggle.size
-	$Phone.position = $Toggle.position - Vector2(270, 0)
+	$Phone.position = $Toggle.position - Vector2($Phone.size.x + 20, 0)
 	$Go.size = Vector2(280, 88)
-	$Go.position = $Phone.position - Vector2(300, 0)
+	$Go.position = $Phone.position - Vector2(300, 8)
 	$Meeting.arrange(safe)
 	$Chat.arrange(safe)
 	$Wardrobe.size = Vector2(minf(safe.size.x * 0.52, 820), safe.size.y - 180)
@@ -479,7 +476,8 @@ func _place_panel(value: float) -> void:
 func _toggle(animate := true) -> void:
 	opened = not opened
 	$Go.visible = not $Chat.visible and opened and chat.options().is_empty()
-	$Toggle.text = "Закрыть" if opened else "Гардероб"
+	$Toggle.tooltip_text = "Закрыть" if opened else "Гардероб"
+	$Toggle.icon = preload("story/icons/return.svg") if opened else preload("story/icons/hanger.svg")
 	if slide:
 		slide.kill()
 	var target := 1.0 if opened else 0.0
@@ -490,12 +488,25 @@ func _toggle(animate := true) -> void:
 	slide.tween_method(_place_panel, progress, target, 0.32)
 
 
-func _gear() -> void:
-	var gear := preload("story/icons/gear-fill.svg")
-	var hover: bool = $Settings.is_hovered()
+func _home_icon(button: Button, title: String, texture: Texture2D) -> void:
+	button.text = ""
+	button.tooltip_text = title
+	if button != $Settings:
+		button.icon = texture
+		$Wardrobe.style_tab(button)
+		return
+	for state in ["normal", "hover", "pressed", "focus"]:
+		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	button.draw.connect(_draw_home_icon.bind(button, texture))
+	button.mouse_entered.connect(button.queue_redraw)
+	button.mouse_exited.connect(button.queue_redraw)
+
+
+func _draw_home_icon(button: Button, texture: Texture2D) -> void:
+	var hover := button.is_hovered() or button.is_pressed()
 	var rect := Rect2(10, 10, 60, 60)
-	$Settings.draw_texture_rect(gear, rect.grow(3), false, Color("fff5df"))
-	$Settings.draw_texture_rect(gear, rect, false, Color("cf285c" if hover else "832043"))
+	button.draw_texture_rect(texture, rect.grow(3), false, Color("fff5df"))
+	button.draw_texture_rect(texture, rect, false, Color("cf285c" if hover else "832043"))
 
 
 func _center_dialog() -> void:

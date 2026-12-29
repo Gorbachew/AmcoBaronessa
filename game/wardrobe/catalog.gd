@@ -49,7 +49,7 @@ const ACCESSORY_SLOTS := {
 		"look-silver-buckle",
 	],
 	"gloves": [
-		"look-gloves", "look-mitts",
+		"look-gloves", "look-mitts", "collection-gloves",
 	],
 }
 
@@ -167,7 +167,6 @@ const CLOTHING := {
 	"collection-shorts": "Чёрные спортивные шорты",
 	"collection-train": "Чёрное платье с воланами",
 	"collection-trousers": "Белые брюки",
-	"collection-gloves": "Высокие перчатки",
 	"dinner-floral-lace": "Кружевной топ",
 	"dinner-lace-up": "Топ на шнуровке",
 	"dinner-sky-shirt": "Голубая рубашка",
@@ -285,7 +284,6 @@ const FITTED_SLOTS := {
 	"collection-shorts": ["bottom"],
 	"collection-train": ["top", "bottom"],
 	"collection-trousers": ["bottom"],
-	"collection-gloves": ["gloves"],
 	"dinner-floral-lace": ["top"],
 	"dinner-lace-up": ["top"],
 	"dinner-sky-shirt": ["top"],
@@ -480,6 +478,7 @@ const LOOK_ACCESSORIES := {
 		"look-dog-tag": "Двойная цепь с жетоном",
 		"look-flowers": "Серьги-цветы",
 		"look-gloves": "Кожаные перчатки",
+		"collection-gloves": "Высокие перчатки",
 		"look-headband": "Шёлковый ободок",
 		"look-hoops": "Дутые серьги",
 		"look-mitts": "Полосатые митенки",
