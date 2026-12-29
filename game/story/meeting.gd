@@ -136,16 +136,13 @@ func _question() -> void:
 
 
 func _play(kind: String, step: int) -> void:
-	_page("Стащи сумочку" if kind == "bag" else attempt.story.name, attempt.story.questions[step].instructions, kind)
-	if kind == "bag":
-		%Partner.hide()
-		trial = preload("bag.gd").new()
-		add_child(trial)
-		_resize()
-	else:
-		trial = preload("challenge.gd").new()
-		trial.kind = kind
-		body.add_child(trial)
+	var microphone := kind == "mic"
+	_page("Вытяни микрофон" if microphone else "Стащи сумочку", attempt.story.questions[step].instructions, "bag")
+	%Partner.hide()
+	trial = preload("bag.gd").new()
+	trial.microphone = microphone
+	add_child(trial)
+	_resize()
 	trial.completed.connect(_react.bind(step), CONNECT_ONE_SHOT)
 
 

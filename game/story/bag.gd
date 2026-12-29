@@ -9,7 +9,12 @@ const RETURN_TIME := 0.35
 const MAX_PULL_SPEED := 1.8 # Долей полного пути в секунду.
 const JERK_TOLERANCE := 0.16
 const WATCH_TIME := RELEASE_TIME + 0.15
+const TRAVEL := 390.0
 const CENTER := Vector2(660, 756)
+var microphone := false
+var origin := CENTER
+var direction := Vector2.RIGHT
+var distance := TRAVEL
 var actor := TextureRect.new()
 var paint := ShaderMaterial.new()
 var hint := Label.new()
@@ -24,14 +29,20 @@ var holding := false
 var grip := 0.0
 var last_pull_ms := 0
 var excess_pull := 0.0
-const TRAVEL := 390.0
 var slipping := false
 var zoom := 1.0
 
 
 func _ready() -> void:
-	paint.shader = preload("robber.gdshader")
-	actor.texture = preload("robber.png")
+	if microphone:
+		origin = Vector2(535, 722)
+		direction = Vector2(0.23, -1).normalized()
+		distance = 520.0
+		paint.shader = preload("microphone.gdshader")
+		actor.texture = preload("shaman.png")
+	else:
+		paint.shader = preload("robber.gdshader")
+		actor.texture = preload("robber.png")
 	actor.material = paint
 	actor.mouse_filter = MOUSE_FILTER_IGNORE
 	actor.show_behind_parent = true
@@ -69,13 +80,14 @@ func _layout() -> void:
 	previous_hint.position = hint.position
 	zoom = size.y / 1280.0
 	actor.scale = Vector2.ONE * zoom
-	actor.position = Vector2(size.x * 0.38 - 512 * zoom, 0)
-	_update_bag()
+	actor.position = Vector2(size.x * 0.38 - actor.texture.get_width() * 0.5 * zoom, 0)
+	_update_item()
 
 
-func _update_bag() -> void:
-	paint.set_shader_parameter("pull", progress * TRAVEL)
-	paint.set_shader_parameter("reach", progress)
+func _update_item() -> void:
+	paint.set_shader_parameter("pull", progress * distance)
+	if not microphone:
+		paint.set_shader_parameter("reach", progress)
 	queue_redraw()
 
 
@@ -90,8 +102,8 @@ func _process(delta: float) -> void:
 		phase = (phase + 1) % GAZES.size()
 		remaining = WATCH_TIME if _watching() else randf_range(1.7, 2.6)
 	if not holding and progress > 0.0:
-		progress = move_toward(progress, 0.0, delta / RETURN_TIME)
-		_update_bag()
+		progress = move_toward(progress, 0.0, delta / (8.0 if microphone else RETURN_TIME))
+		_update_item()
 	gaze = gaze.move_toward(_target_gaze(), delta * 10)
 	paint.set_shader_parameter("gaze", gaze)
 	_refresh_hint()
@@ -99,17 +111,22 @@ func _process(delta: float) -> void:
 
 
 func _target_gaze() -> Vector2:
+	if microphone and _watching():
+		return Vector2(0.35, 1.0)
 	return Vector2(0.3 + progress * 0.7, 1.0) if _watching() else GAZES[phase]
 
 
 func _refresh_hint() -> void:
 	var warning := not _watching() and remaining < WARNING
 	if _watching():
+		if microphone:
+			_show_hint("Отпусти микрофон! У тебя секунда." if holding else "Он смотрит на микрофон. Подожди…", holding)
+			return
 		_show_hint("Отпусти сумку! У тебя секунда." if holding else "Он смотрит на сумку. Подожди…", holding)
 	elif warning:
 		_show_hint("Отпусти!" if holding else "Сейчас посмотрит вниз…", true)
 	else:
-		_show_hint("Он отвлёкся. Тяни сумочку вправо →")
+		_show_hint("Он отвлёкся. Тяни микрофон вверх ↑" if microphone else "Он отвлёкся. Тяни сумочку вправо →")
 
 
 func _show_hint(message: String, urgent := false) -> void:
@@ -133,7 +150,7 @@ func _watching() -> bool:
 
 
 func _center() -> Vector2:
-	return actor.position + CENTER * zoom + Vector2.RIGHT * progress * TRAVEL * zoom
+	return actor.position + origin * zoom + direction * progress * distance * zoom
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -146,12 +163,12 @@ func _gui_input(event: InputEvent) -> void:
 			if _watching() and gaze == _target_gaze():
 				_finish(false)
 				return
-			grip = event.position.x - _center().x
+			grip = (event.position - _center()).dot(direction)
 			last_pull_ms = Time.get_ticks_msec()
 			excess_pull = 0.0
 			holding = true
 	elif event is InputEventMouseMotion and holding and not _watching():
-		var next := clampf((event.position.x - grip - actor.position.x - CENTER.x * zoom) / (TRAVEL * zoom), 0, 1)
+		var next := clampf(((event.position - actor.position - origin * zoom).dot(direction) - grip) / (distance * zoom), 0, 1)
 		var now := Time.get_ticks_msec()
 		# Пауза перед рывком не даёт запаса скорости.
 		var dt := minf((now - last_pull_ms) * 0.001, 0.08)
@@ -161,7 +178,7 @@ func _gui_input(event: InputEvent) -> void:
 			_finish(false)
 			return
 		progress = next
-		_update_bag()
+		_update_item()
 		if progress >= 1:
 			slipping = true
 			holding = false
@@ -186,6 +203,6 @@ func _finish(won: bool) -> void:
 func _draw() -> void:
 	var warning := not _watching() and remaining < WARNING
 	if not slipping and not _watching() and not warning:
-		var tip := _center() + Vector2(174 + 7 * sin(remaining * 6), 0) * zoom
+		var tip := _center() + direction * ((72 if microphone else 174) + 7 * sin(remaining * 6)) * zoom
 		for dy in [-17, 17]:
-			draw_line(tip, tip + Vector2(-18, dy) * zoom, Color("fff1bb"), 5, true)
+			draw_line(tip, tip + Vector2(-18, dy).rotated(direction.angle()) * zoom, Color("fff1bb"), 5, true)
