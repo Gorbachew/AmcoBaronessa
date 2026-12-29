@@ -535,6 +535,33 @@ static func _bag_item(id: String, title: String) -> Dictionary:
 		"icon": icon, "layer": ImageTexture.create_from_image(layer)}
 
 
+static func _hair21_icon() -> Texture2D:
+	# The crown and back hair are part of the body sprite.
+	var base := preload("01-base-no-lashes.png").get_image()
+	var locks := preload("06-locks.png").get_image()
+	for layer in [base, locks]:
+		if layer.is_compressed():
+			layer.decompress()
+		layer.convert(Image.FORMAT_RGBA8)
+	var crown := base.get_region(Rect2i(280, 0, 350, 278))
+	# Inner edge follows the temples, ears and neck down to the front locks.
+	var opening := PackedVector2Array([
+		Vector2(65,278), Vector2(87,270), Vector2(103,245), Vector2(104,222),
+		Vector2(97,200), Vector2(87,168), Vector2(83,144), Vector2(85,129),
+		Vector2(96,105), Vector2(104,90), Vector2(119,69), Vector2(139,60),
+		Vector2(165,62), Vector2(184,58), Vector2(205,64), Vector2(232,86),
+		Vector2(254,110), Vector2(264,126), Vector2(261,171), Vector2(254,197),
+		Vector2(252,224), Vector2(257,247), Vector2(270,270), Vector2(291,278)])
+	for y in range(58, 278):
+		for x in range(65, 292):
+			if Geometry2D.is_point_in_polygon(Vector2(x, y), opening):
+				crown.set_pixel(x, y, Color.TRANSPARENT)
+	var icon := Image.create_empty(locks.get_width(), locks.get_height(), false, Image.FORMAT_RGBA8)
+	icon.blit_rect(crown, Rect2i(Vector2i.ZERO, crown.get_size()), Vector2i(280, 0))
+	var bounds := locks.get_used_rect()
+	icon.blend_rect(locks, bounds, bounds.position)
+	return ImageTexture.create_from_image(icon.get_region(icon.get_used_rect()))
+
 static func _build_items() -> Dictionary:
 	var items := BASIC.duplicate()
 	for id in CLOTHING:
@@ -570,7 +597,7 @@ static func _build_items() -> Dictionary:
 			"layer_path": "res://wardrobe/hair/%02d.png" % number,
 			"icon": load("res://wardrobe/icons/%s.png" % id)}
 	items["hair21"] = {"title": "Причёска №21", "tab": 1, "slots": ["hair"], "tags": [],
-		"layer": preload("06-locks.png"), "icon": preload("06-locks.png")}
+		"layer": preload("06-locks.png"), "icon": _hair21_icon()}
 	for id in EXTRA_HAIR:
 		var hair: Texture2D = load("res://wardrobe/icons/%s.png" % id)
 		var layer_path := "res://wardrobe/hair/%s.png" % id
