@@ -48,13 +48,14 @@ static func story(n: int) -> Dictionary:
 		primary.append("slavic")
 	var facts := {"style": row.hint, "social": preload("social.gd").PUBLIC[n][1]}
 	if n == 2:
+		facts.erase("style")
 		facts["bag_scarf"] = "Любит сумочки с шёлковым платком на ручках."
 	var questions := []
 	if episode:
 		questions.append(episode.questions[0])
 	var value := 25 if n == 2 else (40 if episode else 50)
 	var answers := [[row.good[0], value, row.good[1], ""], [row.bad[0], 0 if n == 2 else -value, row.bad[1], ""]]
-	if n % 2 == 0:
+	if n != 2 and n % 2 == 0:
 		answers.reverse()
 	questions.append({"text": row.question, "answers": answers})
 	var data := {
@@ -68,6 +69,7 @@ static func story(n: int) -> Dictionary:
 		"questions": questions, "success": ScriptData.SUCCESS.get(n, ""), "failure": ScriptData.FAILURE
 	}
 	if n == 2:
+		data.erase("hint")
 		data["event_gift"] = "bag09"
 		data["event_gifts"] = ["bag09", "countess-horse", "countess-boots"]
 		data["criteria"] = [{"weight": 1, "styles": ["scarf_bag"]},

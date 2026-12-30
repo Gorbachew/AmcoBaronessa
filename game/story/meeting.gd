@@ -22,6 +22,8 @@ var list := VBoxContainer.new()
 var area: Rect2
 var mode := ""
 var trial: Control
+var choice_history: Array[Dictionary] = []
+var undo_choice: Button
 var paper := StyleBoxFlat.new()
 var serif := SystemFont.new()
 
@@ -53,6 +55,18 @@ func _ready() -> void:
 	card.add_child(list)
 	list.add_theme_constant_override("separation", 18)
 	card.rotation = 0.045
+	if OS.is_debug_build() or OS.has_feature("editor"):
+		undo_choice = Button.new()
+		undo_choice.text = "← К выбору"
+		undo_choice.add_theme_font_size_override("font_size", 26)
+		undo_choice.custom_minimum_size = Vector2(226, 64)
+		undo_choice.size = undo_choice.custom_minimum_size
+		undo_choice.add_theme_color_override("font_disabled_color", Color("eeeeee"))
+		undo_choice.disabled = true
+		undo_choice.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+		undo_choice.focus_mode = FOCUS_NONE
+		undo_choice.pressed.connect(_undo_choice)
+		add_child(undo_choice)
 	panel.minimum_size_changed.connect(_resize, CONNECT_DEFERRED)
 	card.minimum_size_changed.connect(_resize, CONNECT_DEFERRED)
 
@@ -63,6 +77,10 @@ func arrange(bounds: Rect2) -> void:
 
 
 func _resize() -> void:
+	if is_instance_valid(undo_choice):
+		undo_choice.position = Vector2(area.get_center().x - undo_choice.size.x / 2, area.position.y)
+		undo_choice.visible = mode in ["talk", "dessert"]
+		undo_choice.disabled = choice_history.is_empty()
 	var talk := mode in ["talk", "dessert"]
 	var middle := mode == "talk"
 	var h := area.size.y
@@ -98,6 +116,7 @@ func _resize() -> void:
 
 
 func start(data: Dictionary, outfit: Array) -> void:
+	choice_history.clear()
 	attempt = preload("attempt.gd").new(data, outfit)
 	$Background.texture = data.background
 	%Partner.texture = data.portrait
@@ -118,6 +137,9 @@ func start(data: Dictionary, outfit: Array) -> void:
 
 func _question() -> void:
 	if attempt.index == attempt.story.questions.size():
+		choice_history.clear()
+		if is_instance_valid(undo_choice):
+			undo_choice.hide()
 		finished.emit()
 		return
 	var question: Dictionary = attempt.story.questions[attempt.index]
@@ -158,6 +180,7 @@ func _question() -> void:
 
 
 func _play(kind: String, step: int) -> void:
+	_remember_choice()
 	var microphone := kind == "mic"
 	_page("Вытяни микрофон" if microphone else "Стащи сумочку", attempt.story.questions[step].instructions, "bag")
 	%Partner.hide()
@@ -178,10 +201,34 @@ func _react(won: bool, step: int) -> void:
 	_button("Дальше", _question)
 
 
+func _remember_choice() -> void:
+	if is_instance_valid(undo_choice):
+		choice_history.append({
+			"index": attempt.index, "score": attempt.score,
+			"menu_choice": attempt.menu_choice, "outcomes": attempt.outcomes.duplicate()
+		})
+
+
+func _undo_choice() -> void:
+	if choice_history.is_empty():
+		return
+	var previous: Dictionary = choice_history.pop_back()
+	attempt.index = previous.index
+	attempt.score = previous.score
+	attempt.menu_choice = previous.menu_choice
+	attempt.outcomes = previous.outcomes
+	_question()
+
+
 func _answer(choice: int) -> void:
+	_remember_choice()
 	var reply: Array = attempt.answer(choice)
 	if reply[2] == "":
 		learned.emit(reply[3])
+		if is_instance_valid(undo_choice) and attempt.index == attempt.story.questions.size():
+			_page(attempt.story.name, "")
+			_button("Дальше", _question)
+			return
 		_question()
 		return
 	_page(attempt.story.name, reply[2])
@@ -199,6 +246,9 @@ func _appear(node: Control, delay := 0.0) -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or trial != null:
+		return
+	if event is InputEventMouseButton and undo_choice and undo_choice.visible and not undo_choice.disabled \
+			and undo_choice.get_global_rect().has_point(event.position):
 		return
 	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		if typing and typing.is_running():

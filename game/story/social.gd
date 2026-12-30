@@ -25,7 +25,7 @@ static func posts(number: int, style: String) -> Array:
 		result.append(["sunset", "Сфоткал закат. На фото опять палец. В этот раз на фоне заката.", preload("sergey-sunset-post.png")])
 	else:
 		if number == 2:
-			result.append(["bag_scarf", "Обожаю, когда ручки сумочки обмотаны шёлковым платком. Особенно если сама сумочка стоит как квартира.", preload("../wardrobe/icons/look-orange-scarf-bag.png")])
+			result.append(["bag_scarf", "Обожаю, когда ручки сумочки обмотаны шёлковым платком. Особенно если сама сумочка стоит как квартира.", preload("sergey-bag-post.png")])
 		else:
 			result.append(["style", style])
 			result.append(["social", PUBLIC[number][0]])

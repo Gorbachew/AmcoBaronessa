@@ -87,7 +87,8 @@ func _practice(episode: Dictionary) -> void:
 	games_menu.hide()
 	var data := episode.duplicate()
 	data.erase("welcome")
-	data.questions = [data.questions[0]]
+	if not data.questions[0].has("menu"):
+		data.questions = [data.questions[0]]
 	practice = preload("story/meeting.tscn").instantiate()
 	games.add_child(practice)
 	practice.arrange(safe)
