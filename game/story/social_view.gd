@@ -7,6 +7,7 @@ var photo: Texture2D
 var visible_face: bool
 var hue: float
 var cover_texture: Texture2D
+var cover_button: Button
 
 
 static func portrait(texture: Texture2D, number: int) -> AtlasTexture:
@@ -22,6 +23,11 @@ func _init(title: String, texture: Texture2D, number: int, revealed: bool) -> vo
 	author = title
 	if number == 1:
 		cover_texture = preload("sergey-sunset.png")
+	elif number == 2:
+		var boutique := AtlasTexture.new()
+		boutique.atlas = preload("2.png")
+		boutique.region = Rect2(0, 0, boutique.atlas.get_width(), 353)
+		cover_texture = boutique
 	photo = portrait(texture, number)
 	visible_face = revealed
 	var initials := ""
@@ -139,6 +145,16 @@ func header(parent: VBoxContainer, edge: int) -> void:
 	var title := _label(author, 19, "172536")
 	title.size_flags_vertical = Control.SIZE_SHRINK_END
 	row.add_child(title)
+	if cover_texture and not cover_texture is AtlasTexture:
+		cover_button = Button.new()
+		cover_button.flat = true
+		cover_button.custom_minimum_size.y = 80
+		cover_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		cover_button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		cover_button.add_theme_color_override("font_disabled_color", Color.WHITE)
+		cover_button.add_theme_color_override("font_outline_color", Color("172536"))
+		cover_button.add_theme_constant_override("outline_size", 5)
+		profile.add_child(cover_button)
 	var privacy := PanelContainer.new()
 	privacy.add_theme_stylebox_override("panel", _skin("ffffff"))
 	parent.add_child(privacy)
@@ -255,6 +271,10 @@ static func _reaction(canvas: Control, kind: int) -> void:
 
 static func mark(card: Button, hint: String, fresh: bool) -> void:
 	card.disabled = true
+	if card.has_meta("cover_button"):
+		var cover := card.get_meta("cover_button") as Button
+		cover.disabled = true
+		cover.text = hint
 	var status := card.get_meta("status") as Label
 	status.text = "Уже в заметках" if hint else "Прочитано"
 	status.modulate.a = 0.0

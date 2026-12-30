@@ -238,6 +238,7 @@ func _setup_controls() -> void:
 	$Meeting.learned.connect(_learn)
 	$Meeting.finished.connect(_finish)
 	$Meeting.returned.connect(_home)
+	$Meeting.replay_requested.connect(_meet)
 	$Chat.switched.connect(_switch.bind(true))
 	$Meeting.earned.connect(_earn)
 	%NewGame.pressed.connect(_new_game)
@@ -717,6 +718,10 @@ func _reset() -> void:
 func _earn(id: String) -> void:
 	if profile.data.is_empty():
 		return
+	for candidate in story.get("event_gifts", []):
+		if candidate not in $Wardrobe.gifts:
+			id = candidate
+			break
 	if id in $Wardrobe.gifts:
 		$Meeting.show_gifts_exhausted()
 		return
@@ -726,7 +731,9 @@ func _earn(id: String) -> void:
 	if not $Error.visible:
 		$Wardrobe.gifts = next.gifts
 		$Wardrobe.show_tab($Wardrobe.tab)
-		$Meeting._label("В гардеробе — " + Catalog.ITEMS[id].title, 24)
+		var item: Dictionary = Catalog.ITEMS[id]
+		var kind: String = {3: "Клатч", 4: "Кулон", 5: "Ботильоны"}.get(item.tab, "Подарок")
+		$Meeting._label(kind + " «" + item.title + "»", 24)
 
 
 func _finish() -> void:

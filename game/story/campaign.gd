@@ -46,21 +46,37 @@ static func story(n: int) -> Dictionary:
 	var primary := [row.styles[0]]
 	if n == 9:
 		primary.append("slavic")
+	var facts := {"style": row.hint, "social": preload("social.gd").PUBLIC[n][1]}
+	if n == 2:
+		facts["bag_scarf"] = "Любит сумочки с шёлковым платком на ручках."
 	var questions := []
 	if episode:
 		questions.append(episode.questions[0])
-	var value := 40 if episode else 50
-	var answers := [[row.good[0], value, row.good[1], ""], [row.bad[0], -value, row.bad[1], ""]]
+	var value := 25 if n == 2 else (40 if episode else 50)
+	var answers := [[row.good[0], value, row.good[1], ""], [row.bad[0], 0 if n == 2 else -value, row.bad[1], ""]]
 	if n % 2 == 0:
 		answers.reverse()
 	questions.append({"text": row.question, "answers": answers})
-	return {
+	var data := {
 		"id": key(n), "person": "person_%02d" % n, "name": row.name,
 		"next": key(n + 1) if n < LAST else "", "threshold": row.threshold,
 		"background": episode.background if episode else load("res://story/%d.png" % n),
 		"portrait": portrait(n),
-		"gift": "", "event_gift": "bag" if n == 2 else "",
+		"gift": "",
 		"criteria": [{"weight": 3, "styles": primary}, {"weight": 2, "styles": [row.styles[1]]}],
-		"hint": row.hint, "facts": {"style": row.hint, "social": preload("social.gd").PUBLIC[n][1]}, "welcome": ScriptData.WELCOME,
-		"questions": questions, "success": ScriptData.SUCCESS, "failure": ScriptData.FAILURE
+		"hint": row.hint, "facts": facts, "welcome": ScriptData.WELCOME,
+		"questions": questions, "success": ScriptData.SUCCESS.get(n, ""), "failure": ScriptData.FAILURE
 	}
+	if n == 2:
+		data["event_gift"] = "bag09"
+		data["event_gifts"] = ["bag09", "countess-horse", "countess-boots"]
+		data["criteria"] = [{"weight": 1, "styles": ["scarf_bag"]},
+			{"weight": 1, "styles": row.styles}]
+		questions[0] = questions[0].duplicate(true)
+		questions[0].win.points = 25
+		questions[0].loss.points = 0
+		data["results"] = {
+			25: ["Не сложилось", "Давай, пока. Я перезвоню, наверное."],
+			50: ["Свидание прошло нормально", "Спасибо за встречу! Напиши, когда доберёшься."]
+		}
+	return data

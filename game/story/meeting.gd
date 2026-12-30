@@ -1,6 +1,7 @@
 extends Control
 
 signal returned
+signal replay_requested
 signal learned(fact: String)
 signal finished
 signal earned(id: String)
@@ -150,7 +151,10 @@ func _question() -> void:
 		_button("Начать", _play.bind(question.challenge, attempt.index))
 		return
 	for i in question.answers.size():
-		_button(question.answers[i][0], _answer.bind(i))
+		var caption: String = question.answers[i][0]
+		if question.has("dishes") and attempt.menu_choice >= 0:
+			caption = caption.replace("{dish}", question.dishes[attempt.menu_choice])
+		_button(caption, _answer.bind(i))
 
 
 func _play(kind: String, step: int) -> void:
@@ -235,15 +239,27 @@ func result(gift: String, points: int) -> void:
 		_single_line(_label("Подарок — " + gift, 24))
 	elif attempt.gifts_exhausted:
 		show_gifts_exhausted()
-	_button("Домой", returned.emit)
-	var home := body.get_child(-1) as Button
-	home.disabled = true
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 16)
+	body.add_child(actions)
+	_button("Повторить", replay_requested.emit, actions)
+	_button("Домой", returned.emit, actions)
+	for button in actions.get_children():
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.disabled = true
+		button.pressed.connect(func():
+			for action in actions.get_children():
+				action.disabled = true
+		)
 	reveal = create_tween()
 	reveal.tween_method(func(value: float): score.text = str(roundi(value)), 0.0, float(attempt.score), 1.05).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	for node in body.get_children().slice(2):
 		node.modulate.a = 0.0
 		reveal.tween_property(node, "modulate:a", 1.0, 0.21)
-	reveal.tween_callback(func(): home.disabled = false)
+	reveal.tween_callback(func():
+		for button in actions.get_children():
+			button.disabled = false
+	)
 	if not animated:
 		reveal.custom_step(5.0)
 
@@ -317,7 +333,7 @@ func _label(text: String, points: int, parent: VBoxContainer = null) -> Label:
 	return label
 
 
-func _button(title: String, callback: Callable, parent: VBoxContainer = null) -> void:
+func _button(title: String, callback: Callable, parent: BoxContainer = null) -> void:
 	if parent == null:
 		parent = body
 	var button := Button.new()

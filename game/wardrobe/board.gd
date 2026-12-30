@@ -451,7 +451,7 @@ func _item_group(id: String, item: Dictionary) -> String:
 			return item.slots[0]
 		5:
 			if id in ["shoes16", "shoes19", "shoes20", "milan-western-boots", "resort-boots",
-					"painted-chestnut-boots", "look-boots"]:
+					"painted-chestnut-boots", "look-boots", "countess-boots"]:
 				return "boots"
 			if id in ["shoes17", "shoes18", "milan-green-sneakers", "milan-sun-sneakers"]:
 				return "sport"

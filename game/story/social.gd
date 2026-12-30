@@ -24,7 +24,10 @@ static func posts(number: int, style: String) -> Array:
 		result.append(["style", "Каблуки — это очень сексуально.", preload("sergey-heels.png")])
 		result.append(["sunset", "Сфоткал закат. На фото опять палец. В этот раз на фоне заката.", preload("sergey-sunset-post.png")])
 	else:
-		result.append(["style", style])
-		result.append(["social", PUBLIC[number][0]])
+		if number == 2:
+			result.append(["bag_scarf", "Обожаю, когда ручки сумочки обмотаны шёлковым платком. Особенно если сама сумочка стоит как квартира.", preload("../wardrobe/icons/look-orange-scarf-bag.png")])
+		else:
+			result.append(["style", style])
+			result.append(["social", PUBLIC[number][0]])
 	result.shuffle()
 	return result

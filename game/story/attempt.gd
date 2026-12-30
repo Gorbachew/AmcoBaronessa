@@ -4,6 +4,7 @@ const Catalog := preload("../wardrobe/catalog.gd")
 var story: Dictionary
 var score: int
 var index := 0
+var menu_choice := -1
 var outcomes := {}
 var awarded_gift := ""
 var gifts_exhausted := false
@@ -38,6 +39,8 @@ func _init(data: Dictionary, outfit: Array) -> void:
 
 func answer(choice: int) -> Array:
 	var reply: Array = story.questions[index].answers[choice]
+	if story.questions[index].has("menu"):
+		menu_choice = choice
 	score += reply[1]
 	index += 1
 	return reply

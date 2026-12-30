@@ -71,7 +71,7 @@ const JEWELRY_TITLES := [
 const BAG_TITLES := [
 	"Розовое сердце", "Чёрная с платком", "Карамельная замша", "Слоновая кость",
 	"Плетёная с медальоном", "Фуксия", "Лазурь", "Тауп",
-	"Чёрная с замочком", "Белая мини", "Алый клатч", "Сиреневая",
+	"Достояние графини Эрмесовки", "Белая мини", "Алый клатч", "Сиреневая",
 	"Фисташка", "Апельсин", "Изумруд", "Черника со сливками", "Клатч с самоцветами",
 	"Лавандовый мех", "Курочка", "Жемчужная", "Шоппер с Кридом",
 	"Апельсиновый лёд", "Серебряный атлас", "Золотая сетка",
@@ -80,6 +80,7 @@ const BAG_TITLES := [
 ]
 # First row below the ankle or calf overlap on each painted layer.
 const SHOE_HEIGHTS := {
+	"countess-boots": 1420,
 	"painted-champagne-ribbons": 1205,
 	"shoes16": 1344, "shoes19": 1074, "shoes20": 1074,
 	"milan-western-boots": 1294, "resort-boots": 1344,
@@ -90,6 +91,7 @@ const HIGH_HEELS := [
 	"shoes22", "shoes25", "shoes26", "shoes27", "painted-champagne-ribbons",
 ]
 const SHOES := {
+	"countess-boots": "Достояние графини Эрмесовки",
 	"shoes01": "Алые лодочки", "shoes02": "Бежевые с ремешком",
 	"shoes03": "Белая платформа", "shoes04": "Бежевые лодочки",
 	"shoes05": "Синие с лентами", "shoes06": "Апельсиновые босоножки",
@@ -544,9 +546,12 @@ static func _bag_item(id: String, title: String) -> Dictionary:
 	elif id in ["bag21", "bag30", "look-raffia", "backstage-duffel"]:
 		width = 250
 	var scale_factor := minf(float(width) / bounds.size.x, 290.0 / bounds.size.y)
+	var scarf := id in ["bag02", "look-cognac-scarf-bag", "look-orange-scarf-bag"]
+	if scarf:
+		scale_factor *= 1.35
 	var target := (Vector2(bounds.size) * scale_factor).round()
 	layer.resize(int(target.x), int(target.y), Image.INTERPOLATE_LANCZOS)
-	return {"title": title, "tab": 3, "slots": ["bag"], "tags": ["bag"],
+	return {"title": title, "tab": 3, "slots": ["bag"], "tags": ["bag", "scarf_bag"] if scarf else ["bag"],
 		"icon": icon, "layer": ImageTexture.create_from_image(layer)}
 
 
@@ -657,7 +662,7 @@ static func _build_items() -> Dictionary:
 		var shoe := {"title": SHOES[id], "tab": 5,
 			"icon": load("res://wardrobe/icons/%s.png" % id)}
 		shoe.slots = ["feet"]
-		if id == "shoes13":
+		if id in ["shoes13", "countess-boots"]:
 			shoe.gift = true
 		shoe.tags = ["classic"] if id == "shoes07" else []
 		if id in HIGH_HEELS:
@@ -671,6 +676,9 @@ static func _build_items() -> Dictionary:
 	for i in BAG_TITLES.size():
 		var id := "bag%02d" % (i + 1)
 		items[id] = _bag_item(id, BAG_TITLES[i])
+	items["bag09"].gift = true
+	items["countess-horse"] = _accessory_item("countess-horse", "Достояние графини Эрмесовки")
+	items["countess-horse"].gift = true
 	for number in range(1, 21):
 		var id := "hair%02d" % number
 		items[id] = {"title": HAIR_TITLES[number - 1], "tab": 1, "slots": ["hair"], "tags": [],

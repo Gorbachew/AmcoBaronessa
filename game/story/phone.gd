@@ -588,13 +588,16 @@ func _show_feed(story: Dictionary, known: Array, learn: Callable) -> void:
 		var post: Array = posts[i]
 		var card := feed.publication(post[1], i, post[2] if post.size() > 2 else null)
 		facts.add_child(card)
+		if post[0] == "sunset" and feed.cover_button:
+			card.set_meta("cover_button", feed.cover_button)
+			feed.cover_button.pressed.connect(_read_post.bind(card, post, story.facts, known, seen, learn, true))
 		if post[0] in known or post[1] in seen:
 			Feed.mark(card, story.facts.get(post[0], ""), false)
 		else:
 			card.pressed.connect(_read_post.bind(card, post, story.facts, known, seen, learn))
 
 
-func _read_post(card: Button, post: Array, descriptions: Dictionary, known: Array, seen: Array, learn: Callable) -> void:
+func _read_post(card: Button, post: Array, descriptions: Dictionary, known: Array, seen: Array, learn: Callable, from_cover := false) -> void:
 	if dragging_contacts or card.disabled:
 		return
 	var key: String = post[0]
@@ -605,7 +608,7 @@ func _read_post(card: Button, post: Array, descriptions: Dictionary, known: Arra
 	else:
 		seen.append(post[1])
 	Feed.mark(card, descriptions.get(key, ""), true)
-	if not key:
+	if not key or from_cover:
 		return
 	var initial_scroll := page_scroll.scroll_vertical
 	await get_tree().create_timer(0.38).timeout
