@@ -169,6 +169,7 @@ func _ready() -> void:
 		debug_toggle.toggled.connect(_debug_characters)
 	$Wardrobe.chosen.connect(_equip)
 	$Wardrobe.reset_requested.connect(_reset_category)
+	$Wardrobe.reset_all_requested.connect(func(): _apply_outfit(Catalog.HOME.duplicate()))
 	portrait_material.shader = preload("wardrobe/portrait.gdshader")
 	$Wardrobe.makeup_focus.connect(_focus_makeup)
 	_setup_controls()

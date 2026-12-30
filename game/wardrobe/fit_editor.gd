@@ -188,11 +188,12 @@ func load_item(id: String):
 		icon.texture=crop
 	var tex: Texture2D=load(item.layer_path) if item.has("layer_path") else item.layer
 	defaults=Data.blank(id,tex)
-	tab_buttons[1].disabled=item.tab!=0
-	if tab==1 and item.tab!=0:
+	var garment: bool = item.tab == 0 and id not in Catalog.OTHER_CLOTHING
+	tab_buttons[1].disabled=not garment
+	if tab==1 and not garment:
 		tab=0
 	pivot_pick=false
-	if item.tab!=0:
+	if not garment:
 		var bounds := Rect2(tex.get_image().get_used_rect())
 		if not bounds.has_area():
 			bounds=Rect2(Vector2.ZERO,tex.get_size())
