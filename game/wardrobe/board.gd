@@ -2,6 +2,7 @@ extends Panel
 
 signal chosen(id: String)
 signal reset_requested(category: int)
+signal reset_all_requested
 signal makeup_focus(active: bool)
 const Catalog := preload("catalog.gd")
 const TAB_ICONS := [
@@ -12,6 +13,7 @@ var gifts: Array = []
 var tab := 0
 var outfit := Catalog.HOME.duplicate()
 var cards := GridContainer.new()
+var catalog_order: Array[Button] = []
 var tabs := HBoxContainer.new()
 var heading := Label.new()
 var empty := Label.new()
@@ -32,8 +34,8 @@ var outgoing: Control
 var last_motion_ms := 0
 var drag_speed := 0.0
 const CLOTHING_GROUPS := {
-	"all": "Всё", "top": "Верх", "tops": "Топы", "bottom": "Низ",
-	"dresses": "Платья", "outerwear": "Поверх", "other": "Прочее",
+	"all": "Всё", "top": "Верх", "bottom": "Низ",
+	"sets": "Сеты", "outerwear": "Накидки", "other": "Прочее",
 }
 const TOPS := [
 	"top", "black-satin-top", "white-tank", "orange-knit-top", "terracotta-lace",
@@ -49,16 +51,16 @@ const GROUPS := [
 	Catalog.BEAUTY,
 	{"all": "Всё", "classic": "Классика", "clutch": "Клатчи", "large": "Большие",
 		"evening": "Вечерние", "fun": "Необычные"},
-	{"all": "Всё", "headwear": "Шапочки", "clips": "Заколки", "earrings": "Серьги",
+	{"all": "Всё", "clips": "Заколки", "earrings": "Серьги",
 		"jewelry": "На шею", "eyewear": "Очки", "hands": "На руки", "belt": "Пояса"},
 	{"all": "Всё", "pumps": "Туфли", "open": "Открытые", "flat": "Без каблука",
 		"sport": "Спорт", "boots": "Сапоги"},
 ]
 var selected_groups := ["all", "all", "tone", "all", "all", "all"]
 var groups := HBoxContainer.new()
-var reset_button := _button("", 18)
-const RESET_LABELS := ["Без одежды", "Без причёски"]
-const CLEAR_MAKEUP := "clear_makeup"
+var reset_all := _button("", 18)
+const RESET_LABELS := ["Снять одежду", "Снять причёску", "Снять макияж", "Снять сумочку", "Снять украшения", "Снять обувь"]
+const CLEAR_CATEGORY := "clear_category"
 var preview := PanelContainer.new()
 var picture := TextureRect.new()
 var caption := Label.new()
@@ -192,10 +194,11 @@ func _ready() -> void:
 		group.size_flags_horizontal = SIZE_EXPAND_FILL
 		group.pressed.connect(_group.bind(index))
 		groups.add_child(group)
-	reset_button.toggle_mode = false
-	reset_button.custom_minimum_size.x = 180
-	reset_button.pressed.connect(func(): reset_requested.emit(tab))
-	add_child(reset_button)
+	reset_all.toggle_mode = false
+	reset_all.icon = preload("trash.svg")
+	reset_all.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	reset_all.pressed.connect(reset_all_requested.emit)
+	add_child(reset_all)
 	add_child(preview)
 	preview.hide()
 	preview.add_theme_stylebox_override("panel", _style("fff5e7", "bd8864", 24))
@@ -214,7 +217,7 @@ func _ready() -> void:
 	close.pressed.connect(preview.hide)
 	box.add_child(close)
 	visibility_changed.connect(_stop_scroll)
-	visibility_changed.connect(_reveal_clothing)
+	visibility_changed.connect(_scroll_to_top)
 	resized.connect(_layout)
 	_layout()
 	show_tab(0)
@@ -369,7 +372,9 @@ func _card_width() -> float:
 
 func _layout() -> void:
 	heading.size = Vector2(310, 60)
-	heading.position = Vector2((size.x - 310) / 2, 4)
+	reset_all.size = Vector2(48, 48)
+	reset_all.position = Vector2(size.x - reset_all.size.x - 32, 10)
+	heading.position = Vector2(minf((size.x - 310) / 2, reset_all.position.x - 322), 4)
 	var row_width := minf(size.x, 640.0)
 	tabs.position = Vector2((size.x - row_width) * 0.5, size.y - 16)
 	tabs.size = Vector2(row_width, 70)
@@ -377,8 +382,7 @@ func _layout() -> void:
 	groups.size = Vector2(size.x - 84, 44)
 	var top := 128
 	scroll.position = Vector2(36, top)
-	reset_button.position = Vector2((size.x - 180) / 2, size.y - 76)
-	scroll.size = Vector2(size.x - 72, size.y - top - (82 if tab < RESET_LABELS.size() else 40))
+	scroll.size = Vector2(size.x - 72, size.y - top - 40)
 	for card in cards.get_children():
 		card.custom_minimum_size.x = _card_width()
 	preview.position = Vector2(36, 68)
@@ -404,14 +408,11 @@ func _group(index: int) -> void:
 
 func _clothing_group(id: String, slots: Array) -> String:
 	if id in TOPS:
-		return "tops"
-	if id in ["teal-kaftan", "sand-beach", "peach-robe", "outerwear-spa-robe",
-			"resort-swim", "medical-coat", "evening-cape", "look-beach"]:
+		return "top"
+	if id in Catalog.OTHER_CLOTHING:
 		return "other"
 	if "top" in slots and "bottom" in slots:
-		return "dresses"
-	if "gloves" in slots:
-		return "other"
+		return "sets"
 	return slots[0]
 
 
@@ -444,9 +445,7 @@ func _item_group(id: String, item: Dictionary) -> String:
 				return "fun"
 			return "classic"
 		4:
-			if id in Catalog.HEAD_WRAPS:
-				return "headwear"
-			if item.slots[0] in ["bracelet", "ring", "gloves"]:
+			if item.slots[0] in ["bracelet", "ring"]:
 				return "hands"
 			return item.slots[0]
 		5:
@@ -535,8 +534,7 @@ func show_tab(index: int, animate := false) -> void:
 	tab = index
 	_layout()
 	_refresh()
-	if not animate:
-		_reveal_clothing()
+	_scroll_to_top()
 	transition = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	for row in [tabs, groups]:
 		for button in row.get_children():
@@ -569,12 +567,11 @@ func _refresh() -> void:
 	heading.text = Catalog.TABS[tab]
 	for button in tabs.get_children():
 		button.set_pressed_no_signal(button.get_index() == tab)
+	catalog_order.clear()
 	for child in cards.get_children():
 		cards.remove_child(child)
 		child.queue_free()
 	var matches := []
-	if tab == 2:
-		matches.append(CLEAR_MAKEUP)
 	for id in Catalog.ITEMS:
 		var item: Dictionary = Catalog.ITEMS[id]
 		if item.tab != tab or not Catalog.available(id, gifts):
@@ -582,18 +579,17 @@ func _refresh() -> void:
 		if selected_groups[tab] != "all" and _item_group(id, item) != selected_groups[tab]:
 			continue
 		matches.append(id)
-	reset_button.visible = tab < RESET_LABELS.size()
-	if reset_button.visible:
-		reset_button.text = RESET_LABELS[tab]
+	if not matches.is_empty():
+		matches.push_front(CLEAR_CATEGORY)
 	for id in matches:
-		var item: Dictionary = {"title": "Без макияжа"} if id == CLEAR_MAKEUP else Catalog.ITEMS[id]
+		var item: Dictionary = {"title": RESET_LABELS[tab]} if id == CLEAR_CATEGORY else Catalog.ITEMS[id]
 		var card := _button("", 16)
 		card.custom_minimum_size = Vector2(_card_width(), 192)
 		var icon := TextureRect.new()
 		icon.mouse_filter = MOUSE_FILTER_IGNORE
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture = preload("clear-makeup.svg") if id == CLEAR_MAKEUP else _thumbnail(id, item)
+		icon.texture = preload("clear-makeup.svg") if id == CLEAR_CATEGORY else _thumbnail(id, item)
 		card.add_child(icon)
 		icon.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 14)
 		icon.offset_bottom = -48
@@ -613,15 +609,16 @@ func _refresh() -> void:
 		title.offset_right = -6
 		title.offset_top = -47
 		title.offset_bottom = -5
-		if id == CLEAR_MAKEUP:
+		if id == CLEAR_CATEGORY:
 			card.toggle_mode = false
-			card.pressed.connect(reset_requested.emit.bind(2))
+			card.pressed.connect(reset_requested.emit.bind(tab))
 		elif item.get("preview", false):
 			card.toggle_mode = false
 			card.pressed.connect(_inspect.bind(id))
 		else:
 			card.pressed.connect(chosen.emit.bind(id))
 		cards.add_child(card)
+		catalog_order.append(card)
 		var pin := Panel.new()
 		pin.mouse_filter = MOUSE_FILTER_IGNORE
 		pin.add_theme_stylebox_override("panel", _style("fff2db", "d59879", 10))
@@ -637,27 +634,28 @@ func _refresh() -> void:
 	mark(outfit)
 
 
-func _reveal_clothing() -> void:
-	if tab != 0 or not is_visible_in_tree():
-		return
-	await RenderingServer.frame_post_draw
-	if tab != 0 or not is_visible_in_tree():
-		return
-	for id in outfit:
-		for card in cards.get_children():
-			if card.get_meta("id") == id:
-				scroll.ensure_control_visible(card)
-				return
+func _scroll_to_top() -> void:
+	scroll.scroll_vertical = 0
 
 
 func mark(ids: Array) -> void:
 	outfit = ids
-	for card in cards.get_children():
+	var first := []
+	var rest := []
+	for card in catalog_order:
 		var id: String = card.get_meta("id")
-		if id == CLEAR_MAKEUP:
-			card.tooltip_text = "Снять весь макияж"
-			continue
-		card.set_pressed_no_signal(id in ids)
+		if id == CLEAR_CATEGORY or id in ids:
+			first.append(card)
+		else:
+			rest.append(card)
 		var title := card.get_node("Title") as Label
 		title.add_theme_color_override("font_color", Color.WHITE if id in ids else Color("722f48"))
+		if id == CLEAR_CATEGORY:
+			card.tooltip_text = RESET_LABELS[tab]
+			continue
+		card.set_pressed_no_signal(id in ids)
 		card.tooltip_text = "Снять повторным нажатием" if id in ids else Catalog.ITEMS[id].title
+	var ordered := first + rest
+	for index in ordered.size():
+		if ordered[index].get_index() != index:
+			cards.move_child(ordered[index], index)

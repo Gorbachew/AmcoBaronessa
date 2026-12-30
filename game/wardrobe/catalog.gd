@@ -417,6 +417,7 @@ const HAIR_TITLES := [
 	"Пшеничное омбре",
 ]
 
+const OTHER_CLOTHING := ACCESSORY_SLOTS.headwear + ACCESSORY_SLOTS.gloves + HEAD_WRAPS
 const EXTRA_HAIR := {
 	"painted-blue-ombre": "Синее омбре",
 	"painted-caramel": "Карамельный каскад",
@@ -525,7 +526,7 @@ static func _accessory_item(id: String, title: String) -> Dictionary:
 			slot = kind
 			break
 	var folder := "clothing" if slot == "gloves" else "jewelry"
-	return {"title": title, "tab": 4, "slots": [slot], "tags": [],
+	return {"title": title, "tab": 0 if id in OTHER_CLOTHING else 4, "slots": [slot], "tags": [],
 		"layer_path": "res://wardrobe/%s/%s.png" % [folder, id],
 		"icon": load("res://wardrobe/icons/%s.png" % id)}
 
@@ -691,9 +692,8 @@ static func _build_items() -> Dictionary:
 		if id in HEAD_WRAPS:
 			hair = _wrap_icon(hair, id == "resort-towel")
 		var layer_path := "res://wardrobe/hair/%s.png" % id
-		items[id] = {"title": EXTRA_HAIR[id], "tab": 4 if id in HEAD_WRAPS else 1, "slots": ["hair"], "tags": [],
-			"icon": hair,
-			"layer": load(layer_path) if ResourceLoader.exists(layer_path) else hair}
+		items[id] = {"title": EXTRA_HAIR[id], "tab": 0 if id in HEAD_WRAPS else 1, "slots": ["hair"], "tags": [],
+			"icon": hair, "layer": load(layer_path) if ResourceLoader.exists(layer_path) else hair}
 	for slot in SHADES:
 		for i in SHADES[slot].size():
 			# Сохраняем номера остальных предметов в сохранениях.
