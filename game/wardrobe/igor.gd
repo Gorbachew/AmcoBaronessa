@@ -65,7 +65,7 @@ func _ready() -> void:
 	floor_shadow.fill_to = Vector2(1.0, 0.5)
 
 
-const DIRECT_LAYERS := ["velvet-slit", "check-tweed", "olive-sundress",
+const DIRECT_LAYERS := ["moon-glow-top", "velvet-slit", "check-tweed", "olive-sundress",
 		"uniform-suit", "uniform-skirt", "lolita-heart", "striped-denim", "champagne-shirt", "leopard-tee",
 		"fuchsia-gown", "sand-beach", "peach-robe",
 		"beige-knot", "denim-pleats", "sand-bows", "denim-cami", "cross-sleeves", "pink-cami",

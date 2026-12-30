@@ -206,6 +206,10 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func show_gifts_exhausted() -> void:
+	_label("Мне больше нечего тебе подарить.", 24)
+
+
 func result(gift: String, points: int) -> void:
 	var story: Dictionary = attempt.story
 	var won: bool = attempt.score >= story.threshold
@@ -229,6 +233,8 @@ func result(gift: String, points: int) -> void:
 	body.move_child(heading, 2)
 	if gift:
 		_single_line(_label("Подарок — " + gift, 24))
+	elif attempt.gifts_exhausted:
+		show_gifts_exhausted()
 	_button("Домой", returned.emit)
 	var home := body.get_child(-1) as Button
 	home.disabled = true

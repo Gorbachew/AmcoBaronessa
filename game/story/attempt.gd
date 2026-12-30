@@ -5,6 +5,8 @@ var story: Dictionary
 var score: int
 var index := 0
 var outcomes := {}
+var awarded_gift := ""
+var gifts_exhausted := false
 
 
 func resolve(step: int, won: bool) -> Dictionary:
@@ -42,13 +44,21 @@ func answer(choice: int) -> Array:
 
 
 func finish(profile: Dictionary) -> Dictionary:
+	awarded_gift = ""
+	gifts_exhausted = false
 	score = clampi(score, 0, 100)
 	var result := profile.duplicate(true)
 	var best: Dictionary = result.get_or_add("best", {})
 	best[story.id] = maxi(score, int(best.get(story.id, 0)))
 	if score >= story.threshold:
-		var gift: String = story.gift if score >= story.get("gift_score", story.threshold) else ""
-		for pair in [["completed", story.id], ["unlocked", story.next], ["gifts", gift]]:
+		if score >= story.get("gift_score", story.threshold):
+			var pool: Array = story.get("gift_pool", [story.get("gift", "")])
+			pool = pool.filter(func(id): return id != "")
+			var remaining := pool.filter(func(id): return id not in result.get("gifts", []))
+			gifts_exhausted = not pool.is_empty() and remaining.is_empty()
+			if not remaining.is_empty():
+				awarded_gift = remaining.pick_random()
+		for pair in [["completed", story.id], ["unlocked", story.next], ["gifts", awarded_gift]]:
 			var ids: Array = result.get_or_add(pair[0], [])
 			if pair[1] and pair[1] not in ids:
 				ids.append(pair[1])

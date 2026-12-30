@@ -95,7 +95,7 @@ const SHOES := {
 	"shoes05": "Синие с лентами", "shoes06": "Апельсиновые босоножки",
 	"shoes07": "Коричневые туфли", "shoes08": "Балетки «Зебра»",
 	"shoes10": "Крокодилы", "shoes11": "Чёрные шпильки",
-	"shoes12": "Золотые босоножки", "shoes13": "Серебряные туфли",
+	"shoes12": "Золотые босоножки", "shoes13": "Лунное свечение",
 	"cinderella": "Туфли Золушки",
 	"shoes16": "Чёрные берцы", "shoes17": "Белые кроссовки",
 	"shoes18": "Кроссовки в полоску", "shoes19": "Шоколадные ботфорты",
@@ -115,6 +115,7 @@ const SHOES := {
 	"painted-champagne-ribbons": "Атласные ленты",
 }
 const CLOTHING := {
+	"moon-glow-top": "Лунное свечение",
 	"pink-dress": "Розовое платье",
 	"black-satin-top": "Атласный топ · чёрный",
 	"black-satin-skirt": "Атласная юбка",
@@ -254,6 +255,7 @@ const FITTED_SLOTS := {
 	"coral-tulle-skirt": ["bottom"],
 	"white-tank": ["top"],
 	"orange-knit-top": ["top"],
+	"moon-glow-top": ["top"],
 	"terracotta-lace": ["top"],
 	"lolita-heart": ["top", "bottom"],
 	"striped-denim": ["top"],
@@ -373,6 +375,7 @@ const FITTED_SLOTS := {
 	"look-shearling": ["outerwear"],
 }
 const LAYER_CROPS := {
+	"moon-glow-top": Rect2(255, 282, 421, 308),
 	"uniform-suit": Rect2(65, 231, 739, 589),
 	"uniform-skirt": Rect2(164, 558, 568, 663),
 	"lolita-heart": Rect2(12, 263, 873, 889),
@@ -699,6 +702,9 @@ static func _build_items() -> Dictionary:
 				"face_paint": slot == "lashes" or id in ["special04", "special14", "special15", "lips12", "lips17", "lips20"],
 				"icon": icon,
 				"layer": load(path + ".png")}
+	items["moon-glow-top"].gift = true
+	items["noble-silver-bag"] = _bag_item("noble-silver-bag", "Лунное свечение")
+	items["noble-silver-bag"].gift = true
 	for id in ["eyeliner06", "eyeliner07"]:
 		var color := Color("cb921b") if id == "eyeliner06" else Color("a3afbf")
 		_matte_liner(items[id], items.eyeliner08, items.eyeliner09, color)
@@ -738,7 +744,7 @@ static func _matte_liner(item: Dictionary, dark: Dictionary, white: Dictionary, 
 
 
 static func available(id: String, gifts: Array) -> bool:
-	return not ITEMS[id].get("gift", false) or id in gifts
+	return OS.has_feature("editor") or not ITEMS[id].get("gift", false) or id in gifts
 
 
 static func _occupied_slots(id: String) -> Array:

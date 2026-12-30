@@ -5,7 +5,8 @@ const Draft := preload("draft.gd")
 const DATA := {
 	"id": Draft.MEETING, "person": Draft.PERSON, "next": "date_02",
 	"name": "Сергей", "background": preload("patisserie.png"),
-	"portrait": preload("sergey.png"), "threshold": 50, "gift": "shoes13", "gift_score": 100,
+	"portrait": preload("sergey.png"), "threshold": 50, "gift_score": 100,
+	"gift_pool": ["shoes13", "noble-silver-bag", "moon-glow-top"],
 	"hint": "А я-то думал, мы сегодня будем одного роста.",
 	"outfit_points": 25,
 	"results": {
@@ -18,7 +19,7 @@ const DATA := {
 	],
 	"facts": {
 		"lemon_tart": "Любит тарталетки с черникой.",
-		"style": "Любит обувь на высоких каблуках, в том числе открытую.",
+		"style": "Любит обувь на высоких каблуках.",
 		"share": "Любит делиться десертом.",
 		"sunset": "Любит закаты.",
 		"tact": "Не любит бестактность."

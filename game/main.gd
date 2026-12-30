@@ -715,7 +715,10 @@ func _reset() -> void:
 
 
 func _earn(id: String) -> void:
-	if profile.data.is_empty() or id in $Wardrobe.gifts:
+	if profile.data.is_empty():
+		return
+	if id in $Wardrobe.gifts:
+		$Meeting.show_gifts_exhausted()
 		return
 	var next := profile.data.duplicate(true)
 	next.get_or_add("gifts", []).append(id)
@@ -731,8 +734,12 @@ func _finish() -> void:
 	var saved := not profile.data.is_empty() and profile.save(next)
 	$Error.visible = not saved
 	var gift := ""
-	if saved and story.gift in next.get("gifts", []) and story.gift not in $Wardrobe.gifts:
-		gift = Catalog.ITEMS[story.gift].title
+	var awarded: String = $Meeting.attempt.awarded_gift
+	if saved and not awarded.is_empty():
+		gift = Catalog.ITEMS[awarded].title
+		if story.has("gift_pool"):
+			var kind := {0: "топ", 3: "сумочка", 5: "туфли"}
+			gift = kind[Catalog.ITEMS[awarded].tab] + " «" + gift + "»"
 		$Wardrobe.gifts = next.gifts
 		$Wardrobe.show_tab($Wardrobe.tab)
 	$Meeting.result(gift, Campaign.total(next))
