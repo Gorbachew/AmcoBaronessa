@@ -625,44 +625,91 @@ func _brow_patch(source: Texture2D) -> Texture2D:
 	brow_masks[source] = ImageTexture.create_from_image(pixels)
 	return brow_masks[source]
 
-var _shadow_mesh: ArrayMesh
 const EyeLooks := preload("eye_looks.gd")
 var _eye_looks := {}
 
 
-func _build_shadow_mesh() -> ArrayMesh:
-	# Columns in the 4× portrait crop: x, lower lid, lift toward the waterline.
-	var guides := [
-		[0, 254, 0], [218, 254, 0], [230, 261, 3], [250, 270, 5],
-		[275, 275, 6], [300, 275, 6], [325, 269, 4], [342, 262, 0],
-		[468, 254, 0], [485, 260, 4], [505, 264, 6], [530, 262, 6],
-		[555, 254, 5], [580, 240, 3], [591, 232, 0], [800, 232, 0],
-	]
-	var vertices := PackedVector2Array()
-	var uvs := PackedVector2Array()
+var _lip_meshes := {}
+
+func _lip_mesh(id: String) -> ArrayMesh:
+	if _lip_meshes.has(id):
+		return _lip_meshes[id]
+	# Source landmarks in makeup coordinates. Ignore glitter and ornaments outside the lip.
+	var rim := [207,201,196,194,196,194,195,198,203,205]
+	var seam := [209,208.5,207,206.5,206.8,206,205.8,206.5,207,207]
+	var lower := [211,216,220,221,222,221,220,217,212,209]
+	match id:
+		"lips02": rim = [207,200,196,194,196,194,194,197,202,205]
+		"lips03","lips04","lips09","lips10":
+			rim = [207,201,196,194,195.5,194,194.5,197.5,202.5,205]
+			seam = [209,208.5,207,206,206.5,205.8,205.7,206.3,207,207]
+			lower = [210,215,218.5,220,220.5,220.5,219,216,211,208]
+		"lips05","lips06":
+			rim = [205,200,197,195,196,195,195.5,197.5,201,203]
+			seam = [208,207.5,206.3,205.8,206,205.5,205.2,205.8,206,205.5]
+			lower = [210,216,219,220,221,221,220,217,212,208]
+		"lips07","lips08":
+			rim = [206,199.5,195,193,194.5,193,194,197,202,205]
+			seam = [209,208.5,206.5,206,206,205,205,206,207,207]
+		"lips11","lips12","lips13":
+			rim = [206,199,195,193.5,195,193.5,194,196,201,204]
+			seam = [210,209,207.5,206.5,207,206.5,205.8,206.5,207.5,208]
+		"lips14","lips15","lips16","lips18","lips19","lips22":
+			rim = [205,199,195,194,196,194,194,197,202,204]
+			seam = [209,209,207.8,207,207.5,207,206.5,207,207.5,207.5]
+		"lips20":
+			rim = [204,198,192,190.5,192,190.5,192,196,200,202]
+			seam = [206,205,204,203.5,204,203.5,203.5,204,204,204]
+			lower = [209,215,218,219,220,219,218,215,210,207]
+		"lips21":
+			rim = [206,201,196,195,197,195,194,197,202,203]
+			seam = [209,208.5,207.5,206.5,206.5,206.5,205.8,206.5,206.5,206]
+			lower = [210,215,218.5,219.5,220.5,220.5,219,216,211,208]
+	# Columns on Igor's portrait, from the left corner through Cupid's bow.
+	var xs := [130,136,142,147,153,159,165,171,177,180]
+	# Follow the raised lip border above the pigment, tapering to the fixed corners.
+	var upper := [205.3,199.1,194.1,192.0,193.1,191.3,192.7,195.5,200.0,202.5]
+	var crease := [206.4,206.5,205.5,205.1,204.9,204.6,204.5,204.7,204,203.3]
+	var bottom := [207.6,214,217.2,218.5,219,218.6,217.2,214.2,208,204.6]
+	var crop := Rect2(65,55,180,210) if id == "lips20" else Rect2(0,0,320,360)
+	var points := PackedVector2Array()
+	var uv := PackedVector2Array()
 	var indices := PackedInt32Array()
-	for guide in guides:
-		var lid: float = guide[1]
-		var lift: float = guide[2]
-		var start := vertices.size()
-		# Keep the upper lid fixed and soften the shift below the lash line.
-		for y in [0.0, lid - 10.0, lid, lid + 4.0, lid + 32.0, 480.0]:
-			var source := Vector2(guide[0], y)
-			var shift := lift if y == lid or y == lid + 4.0 else 0.0
-			vertices.append((source - Vector2(0, shift)) / 4.0)
-			uvs.append(source / Vector2(800, 480))
+	for k in range(-2, xs.size() + 2):
+		var j := clampi(k, 0, xs.size() - 1)
+		var x: float = xs[j]
+		var start := points.size()
+		var source := [crop.position.y, rim[j], seam[j], lower[j], crop.end.y]
+		var dest := [crop.position.y, upper[j], crease[j], bottom[j], crop.end.y]
+		# Translate decorations beyond the corners without flattening their height.
+		if k < 0 or k >= xs.size():
+			x = 126 if k < 0 else 184
+			if k == -2 or k == xs.size() + 1:
+				x = crop.position.x if k < 0 else crop.end.x
+			var dy: float = crease[j] - seam[j]
+			dest[1] = rim[j] + dy
+			dest[3] = lower[j] + dy
+		var dst_x := x
+		if id not in ["lips15","lips16","lips18","lips20"]:
+			if k == -1 or k == xs.size():
+				dst_x = 129 if k == -1 else 181
+				dest[1] = upper[j]
+				dest[3] = bottom[j]
+		for row in source.size():
+			points.append(Vector2(dst_x, dest[row]))
+			uv.append((Vector2(x, source[row]) - crop.position) / crop.size)
 		if start > 0:
-			for i in range(start, start + 5):
-				indices.append_array(PackedInt32Array([i - 6, i, i + 1, i - 6, i + 1, i - 5]))
+			for i in range(start, start + 4):
+				indices.append_array(PackedInt32Array([i-5,i,i+1,i-5,i+1,i-4]))
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_TEX_UV] = uv
 	arrays[Mesh.ARRAY_INDEX] = indices
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	_lip_meshes[id] = mesh
 	return mesh
-
 
 func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dictionary) -> void:
 	var tint := Color(1, 1, 1, opacity)
@@ -682,27 +729,23 @@ func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dict
 		return
 	if item.get("garment_id", "") == "backstage-bikini-bottom":
 		_draw_bronze_hips(offset, tint)
+	# All shades share the portrait contour, including the 4x ink overlay.
+	var lip_id: String = item.get("fit_id", "")
+	if lip_id.begins_with("lips") and lip_id not in ["lips12", "lips17"] and draft.get("id") != lip_id:
+		draw_mesh(_lip_mesh(lip_id), texture, Transform2D(0.0, offset), tint)
+		return
 	if item.get("face_paint", false):
 		draw_texture_rect(texture, Rect2(365, 55, 180, 210), false, tint)
 		return
 	if item.get("category") == "eyes" and texture.resource_path.get_file().begins_with("eyes"):
-		if _shadow_mesh == null:
-			_shadow_mesh = _build_shadow_mesh()
 		var look := texture.resource_path.get_file().get_basename()
 		if not _eye_looks.has(look):
 			if look in EyeLooks.COLORS:
 				_eye_looks[look] = EyeLooks.create(look)
-			elif look == "eyes13":
-				# Use the existing decorated artwork in the portrait coordinate system.
-				var image := texture.get_image()
-				if image.is_compressed():
-					image.decompress()
-				var crop := image.get_region(Rect2i(50, 80, 200, 120))
-				_eye_looks[look] = ImageTexture.create_from_image(crop)
 			else:
 				var portrait: Texture2D = load("res://wardrobe/beauty/portrait/" + look + ".png")
-				_eye_looks[look] = portrait
-		draw_mesh(_shadow_mesh, _eye_looks[look], Transform2D(0.0, offset + Vector2(50, 80)), tint)
+				_eye_looks[look] = ImageTexture.create_from_image(EyeLooks.EyeFit.fit(portrait.get_image(), look))
+		draw_texture_rect(_eye_looks[look], Rect2(offset + Vector2(50, 80), Vector2(200, 120)), false, tint)
 		return
 	if item.has("uniform_cuffs") or item.has("blazer_cuffs"):
 		# Follow the cuff at the waist, then draw the free hand over the skirt.

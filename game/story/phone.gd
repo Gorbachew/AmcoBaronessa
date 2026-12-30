@@ -583,7 +583,7 @@ func _show_feed(story: Dictionary, known: Array, learn: Callable) -> void:
 	var feed := Feed.new(author, story.portrait, contact_number, revealed)
 	feed.header(facts, page_inset.get_theme_constant("margin_left"))
 	var seen: Array = checked_posts.get_or_add(contact_number, [])
-	var posts := preload("social.gd").posts(contact_number, story.hint)
+	var posts := preload("social.gd").posts(contact_number, story.get("hint", ""))
 	for i in posts.size():
 		var post: Array = posts[i]
 		var card := feed.publication(post[1], i, post[2] if post.size() > 2 else null)

@@ -103,10 +103,10 @@ func start(data: Dictionary, outfit: Array) -> void:
 	partner_target = Rect2()
 	show()
 	_appear(self)
-	if not data.has("welcome"):
+	var perfect: bool = attempt.score == data.get("outfit_points", 50)
+	if not data.has("welcome" if perfect else "hint"):
 		_question()
 		return
-	var perfect: bool = attempt.score == data.get("outfit_points", 50)
 	_page(data.name, data.welcome if perfect else data.hint)
 	_button("Дальше", _question)
 	if perfect and data.has("welcome_fact"):
@@ -131,6 +131,9 @@ func _question() -> void:
 		list.add_child(row)
 		row.add_theme_constant_override("separation", 14)
 		for i in question.menu.size():
+			var column := VBoxContainer.new()
+			column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(column)
 			var dish := TextureButton.new()
 			dish.texture_normal = question.menu[i]
 			dish.ignore_texture_size = true
@@ -139,7 +142,9 @@ func _question() -> void:
 			dish.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			dish.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 			dish.pressed.connect(_answer.bind(i))
-			row.add_child(dish)
+			column.add_child(dish)
+			var caption := _label(question.answers[i][0], 24, column)
+			caption.add_theme_font_override("font", serif)
 		return
 	if question.has("challenge"):
 		_button("Начать", _play.bind(question.challenge, attempt.index))
@@ -171,6 +176,10 @@ func _react(won: bool, step: int) -> void:
 
 func _answer(choice: int) -> void:
 	var reply: Array = attempt.answer(choice)
+	if reply[2] == "":
+		learned.emit(reply[3])
+		_question()
+		return
 	_page(attempt.story.name, reply[2])
 	_button("Дальше", _question)
 	learned.emit(reply[3])
@@ -201,7 +210,11 @@ func result(gift: String, points: int) -> void:
 	var story: Dictionary = attempt.story
 	var won: bool = attempt.score >= story.threshold
 	var verdict := "Свидание удалось!" if won else "Не сложилось"
-	var comment: String = story.success if won else story.failure
+	var comment: String = story.get("success" if won else "failure", "")
+	if story.get("results", {}).has(attempt.score):
+		var outcome_text: Array = story.results[attempt.score]
+		verdict = outcome_text[0]
+		comment = outcome_text[1]
 	if story.next.is_empty():
 		var campaign := preload("campaign.gd")
 		var outcome := campaign.ending(attempt.score, story.threshold, points)
@@ -250,15 +263,17 @@ func _page(title: String, text: String, layout := "talk") -> void:
 	else:
 		panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if talk else paper)
 	var heading := _label(title.to_upper() if talk else title, 23 if talk else 43)
+	heading.visible = not title.is_empty()
 	if talk:
 		heading.add_theme_color_override("font_color", Color("ffd2a2"))
 	var line := _label(text, 38 if talk else 29)
-	if layout == "result" and not attempt.story.next.is_empty():
+	line.visible = not text.is_empty()
+	if layout == "result" and not attempt.story.next.is_empty() and not attempt.story.has("results"):
 		_single_line(line)
 	_appear(panel)
 	if card.visible:
 		_appear(card)
-	if animated and layout in ["talk", "dessert", "result"]:
+	if animated and not text.is_empty() and layout in ["talk", "dessert", "result"]:
 		typing = preload("narrative.gd").type_line(line)
 	_resize()
 	_resize.call_deferred()

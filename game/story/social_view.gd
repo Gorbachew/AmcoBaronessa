@@ -84,14 +84,8 @@ func avatar(side: int) -> Panel:
 	return disc
 
 
-func _cover(canvas: Control) -> void:
+static func _cover(canvas: Control) -> void:
 	var w := canvas.size.x
-	if cover_texture:
-		var size := cover_texture.get_size()
-		var area := Vector2(w, 80)
-		var crop := area / maxf(w / size.x, 80.0 / size.y)
-		canvas.draw_texture_rect_region(cover_texture, Rect2(Vector2.ZERO, area), Rect2((size - crop) * 0.5, crop))
-		return
 	for y in 80:
 		var color := Color("172944").lerp(Color("ac7391"), y / 80.0)
 		canvas.draw_line(Vector2(0, y), Vector2(w, y), color)
@@ -125,9 +119,14 @@ func header(parent: VBoxContainer, edge: int) -> void:
 	background.set_border_width_all(0)
 	profile.add_theme_stylebox_override("panel", background)
 	full_width.add_child(profile)
-	var cover := Control.new()
+	var cover := TextureRect.new()
 	cover.custom_minimum_size.y = 80
-	cover.draw.connect(_cover.bind(cover))
+	cover.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	cover.texture = cover_texture
+	if not cover_texture:
+		cover.draw.connect(_cover.bind(cover))
 	profile.add_child(cover)
 	var padding := MarginContainer.new()
 	for side in ["left", "right", "bottom", "top"]:
@@ -190,6 +189,9 @@ func publication(body: String, index: int, illustration: Texture2D = null) -> Bu
 		card.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", Color("222e3c"))
 	var row := HBoxContainer.new()
 	card.add_child(row)
+	if body == "♥ ♥ ♥":
+		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			card.add_theme_color_override(state, Color("d63c65"))
 	row.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	row.offset_left = 12
 	row.offset_right = -12
@@ -258,7 +260,7 @@ static func mark(card: Button, hint: String, fresh: bool) -> void:
 	status.modulate.a = 0.0
 	var skin := card.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
 	card.add_theme_stylebox_override("disabled", skin)
-	card.add_theme_color_override("font_disabled_color", Color("222e3c"))
+	card.add_theme_color_override("font_disabled_color", card.get_theme_color("font_color"))
 	var reveal := card.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	reveal.tween_property(status, "modulate:a", 1.0, 0.32)
 	if not fresh or hint.is_empty():

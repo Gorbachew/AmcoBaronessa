@@ -20,7 +20,7 @@ const PUBLIC := {
 static func posts(number: int, style: String) -> Array:
 	var result := []
 	if number == 1:
-		result.append(["lemon_tart", "Ел любимый десерт сегодня.", preload("sergey-tart.png")])
+		result.append(["lemon_tart", "♥ ♥ ♥", preload("sergey-tart.png")])
 		result.append(["style", "Каблуки — это очень сексуально.", preload("sergey-heels.png")])
 		result.append(["sunset", "Сфоткал закат. На фото опять палец. В этот раз на фоне заката.", preload("sergey-sunset-post.png")])
 	else:

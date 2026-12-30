@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+"delta": {},
+"id": "lips10",
+"pins": [],
+"pivot": Vector2(455.5, 207),
+"pos": Vector2(0, -1),
+"rect": Rect2(414, 178, 83, 58),
+"scale": Vector2(1.0499996, 1.0499996),
+"source": "07e9aa996845ff8cc510ee4c6ac156a24a501cb4320e46960b0b7a025e2cc37c",
+"version": 1
+}

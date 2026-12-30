@@ -5,15 +5,12 @@ const COLORS := {
 	"eyes08": ["fff0bb", "efa335", "49200e", "100b10", "fff5c3"],
 	"eyes10": ["ffdfc2", "ff6693", "98204c", "601530", "fff1cf"],
 	"eyes11": ["ff91ac", "d40844", "610028", "35001b", "ffced9"],
+	"eyes13": ["fff0fa", "ffacdb", "a62258", "160d1b", "fffaff"],
 }
 
 # Portrait coordinates from inner to outer corner, before the lower-lid lift.
-const LIDS := [
-	[[342,262,262],[335,256,265],[320,246,271],[305,238,275],[290,233,276],
-	[275,232,275],[260,233,273],[245,237,268],[230,244,261],[218,254,254]],
-	[[468,254,254],[480,241,259],[495,230,263],[510,221,264],[525,216,263],
-	[540,214,259],[555,216,254],[570,221,247],[585,229,237],[591,232,232]],
-]
+const EyeFit := preload("eye_fit.gd")
+const LIDS := EyeFit.LIDS
 
 
 static func create(look: String) -> Texture2D:
@@ -24,6 +21,7 @@ static func create(look: String) -> Texture2D:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 713
 	var panther := look == "eyes08"
+	var chrome := look == "eyes13"
 	var eclipse := look == "eyes11"
 	for lid in LIDS:
 		var side := signi(lid[-1][0] - lid[0][0])
@@ -45,6 +43,8 @@ static func create(look: String) -> Texture2D:
 			base = base.lerp(palette[2], smoothstep(0.48, 1.04, t))
 			var width := lerpf(1, 13 if panther else 7, smoothstep(0, 1, t))
 			width *= 1.0 - smoothstep(0, 74 if panther else 46, wing)
+			if chrome:
+				width = lerpf(1.6, 15, smoothstep(0.1, 1, t)) * (1.0 - smoothstep(0, 65, wing))
 			var height := (34 + 35 * smoothstep(0, 0.65, t)) * (1 - 0.72 * wing / 82)
 			for y in range(int(top) - 72, int(bottom) + 32):
 				if y > top and y < bottom:
@@ -63,13 +63,20 @@ static func create(look: String) -> Texture2D:
 					var grain := rng.randf()
 					color = color.lerp(palette[4], pow(grain, 12) * 0.82)
 					color = color.lerp(palette[3], 1 - smoothstep(width - 1, width + 1, d))
+					if chrome and wing > 0:
+						alpha = maxf(alpha, (1.0 - smoothstep(width - 1, width + 1, d)) * (1.0 - smoothstep(56, 65, wing)))
 				else:
 					color = color.lerp(palette[3], smoothstep(0.4, 1, t) * 0.62)
 					alpha *= 0.72
+					if chrome:
+						var liner := smoothstep(0.15, 0.9, t) * (1.0 - smoothstep(3, 6, d))
+						color = color.lerp(palette[3], liner)
+						alpha = maxf(alpha, liner * fade)
 				color.a = alpha
 				image.set_pixel(x, y, color)
 		if eclipse:
 			_orbit(image, lid[-1][0], lid[-1][1], side)
+	image = EyeFit.fit(image, look)
 	return ImageTexture.create_from_image(image)
 
 

@@ -6,10 +6,10 @@ const BEAUTY := {"tone": "Тон", "brows": "Брови", "eyes": "Тени", "e
 const SHADES := {
 	"tone": ["Фарфоровая полумаска", "Тающий тон", "Театральное сердце", "Активный контуринг", "Матовая вуаль", "Веснушки", "Поцелуй солнца", "С мороза", "Лунное свечение", ""],
 	"brows": ["Натуральные", "Соболиные", "Ниточки", "Ламинирование", "Стерва", "Кукольные", "Обесцвеченные", "Графичные", "Брежневские", "Без бровей"],
-	"eyes": ["Манго и лайм", "Северное сияние", "Закат на Бали", "Радужная призма", "Дымчатый бархат", "Розовая искра", "Чёрное золото", "Взгляд пантеры", "Ледяная лагуна", "Розовое шампанское", "Затмение", "Карамель", "Шипы", "Гранат", "Мандарин", "Клякса", "Солнечные крылья", "Изумрудный смоки"],
+	"eyes": ["Манго и лайм", "Северное сияние", "Закат на Бали", "Радужная призма", "Дымчатый бархат", "Розовая искра", "Чёрное золото", "Взгляд пантеры", "Ледяная лагуна", "Розовое шампанское", "Затмение", "Карамель", "", "Гранат", "Мандарин", "Клякса", "Солнечные крылья", "Изумрудный смоки"],
 	"eyeliner": ["Кобальт", "Красная дорожка", "Изумруд", "Аметист", "Барби", "Жидкое золото", "Лунное серебро", "Классика", "Первый снег"],
 	"lips": ["Малиновый шёлк", "Чёрный лак", "Терракота", "Коралловый поцелуй", "Пыльная роза", "Абрикосовый мусс", "Вишнёвое вино", "Розовая глазурь", "Алый бархат", "Сливовый блеск", "Красная дорожка", "Звёздная пыль", "Какао с молоком", "Зацелованные губы", "Затмение", "Карамель", "Шипы", "Гранат", "Мандарин", "Клякса", "Сердечко", "Электрик"],
-	"special": ["Сусальное золото", "Лунное серебро", "Самоцветы", "Звёздная пыль", "Гербарий", "Жемчужная россыпь", "Хрустальные стрелки", "Он не перезвонил", "После свидания", "Баронесса де Синяк", "Валентинка", "", "Ледяное кружево", "Рубины"],
+	"special": ["Сусальное золото", "Лунное серебро", "Самоцветы", "Звёздная пыль", "Гербарий", "Жемчужная россыпь", "Хрустальные стрелки", "Он не перезвонил", "После свидания", "Баронесса де Синяк", "Валентинка", "", "Ледяное кружево", "Рубины", "Шипы"],
 	"lashes": ["Лисий эффект", "Лучики", "Натуральные", "Кукольные", "Белоснежные", "Лаймовые"],
 }
 const ACCESSORY_SLOTS := {
@@ -79,16 +79,16 @@ const BAG_TITLES := [
 	"Белые перья", "Вязаная слива", "Ромашковый луг",
 ]
 # First row below the ankle or calf overlap on each painted layer.
-const HIGH_HEELS := [
-	"shoes01", "shoes02", "shoes03", "shoes04", "shoes05", "shoes06",
-	"shoes11", "shoes12", "shoes13", "cinderella", "shoes19", "shoes20",
-	"shoes22", "shoes25", "shoes26", "shoes27", "painted-champagne-ribbons",
-]
 const SHOE_HEIGHTS := {
 	"painted-champagne-ribbons": 1205,
 	"shoes16": 1344, "shoes19": 1074, "shoes20": 1074,
 	"milan-western-boots": 1294, "resort-boots": 1344,
 }
+const HIGH_HEELS := [
+	"shoes01", "shoes02", "shoes03", "shoes04", "shoes05", "shoes06",
+	"shoes11", "shoes12", "shoes13", "cinderella", "shoes19", "shoes20",
+	"shoes22", "shoes25", "shoes26", "shoes27", "painted-champagne-ribbons",
+]
 const SHOES := {
 	"shoes01": "Алые лодочки", "shoes02": "Бежевые с ремешком",
 	"shoes03": "Белая платформа", "shoes04": "Бежевые лодочки",
@@ -404,6 +404,14 @@ const BASIC := {
 }
 const HOME := ["top", "shorts", "slippers"]
 const HEAD_WRAPS := ["resort-silk", "resort-towel"]
+const HAIR_TITLES := [
+	"Золотые спирали", "Ретро-боб", "Андеркат", "Пляжные волны", "Чёрный шёлк",
+	"Блонд с заколками", "Шоколадные волны", "Прямое омбре", "Вишнёвые локоны", "Рваное каре",
+	"Короткие кудри", "Косички с бантами", "Холодная волна", "Золотая волна", "Мальвинка",
+	"Иссиня-чёрное каре", "Облако кудрей", "Мокрые пряди", "Медный каскад", "Жемчужные волны",
+	"Пшеничное омбре",
+]
+
 const EXTRA_HAIR := {
 	"painted-blue-ombre": "Синее омбре",
 	"painted-caramel": "Карамельный каскад",
@@ -539,6 +547,67 @@ static func _bag_item(id: String, title: String) -> Dictionary:
 		"icon": icon, "layer": ImageTexture.create_from_image(layer)}
 
 
+const SILK_CURLS := preload("icons/hair13.png")
+
+static func _towel_with_wisps(fabric: Image) -> Texture2D:
+	var towel := Image.create_empty(fabric.get_width(), fabric.get_height(), false, Image.FORMAT_RGBA8)
+	# Cubic curves start under the inner fold and taper toward the face.
+	var strands: Array[PackedVector2Array] = [
+		PackedVector2Array([Vector2(154,203), Vector2(170,222), Vector2(155,234), Vector2(156,249)]),
+		PackedVector2Array([Vector2(104,232), Vector2(99,242), Vector2(98,251), Vector2(102,262)]),
+		PackedVector2Array([Vector2(66,278), Vector2(56,295), Vector2(73,309), Vector2(73,323)]),
+		PackedVector2Array([Vector2(237,259), Vector2(251,285), Vector2(230,299), Vector2(232,319)])
+	]
+	for strand in strands:
+		var length := int(strand[3].y - strand[0].y)
+		for row in range(length):
+			var t := float(row) / length
+			var center := strand[0].bezier_interpolate(strand[1], strand[2], strand[3], t).x
+			var radius := 3.2 * (1.0 - t * t) + 0.12
+			for x in range(int(center) - 4, int(center) + 6):
+				var dx := x - center
+				var alpha := 1.0 - smoothstep(radius - 0.75, radius + 0.75, absf(dx))
+				var shade := Color("38201b").lerp(Color("764431"), 1.0 - smoothstep(0.0, 0.8, absf(dx / radius + 0.35)))
+				shade.a = alpha
+				towel.set_pixel(x, int(strand[0].y) + row, shade)
+	towel.blend_rect(fabric, Rect2i(Vector2i.ZERO, fabric.get_size()), Vector2i.ZERO)
+	return ImageTexture.create_from_image(towel)
+
+static func _wrap_icon(wrap: Texture2D, towel: bool) -> Texture2D:
+	var fabric := wrap.get_image()
+	if fabric.is_compressed():
+		fabric.decompress()
+	fabric.convert(Image.FORMAT_RGBA8)
+	if not towel:
+		var curls := SILK_CURLS.get_image()
+		if curls.is_compressed():
+			curls.decompress()
+		curls.convert(Image.FORMAT_RGBA8)
+		# Keep the original scarf canvas so the fringe follows its fitted mesh.
+		curls.resize(352, 369, Image.INTERPOLATE_LANCZOS)
+		var silk := Image.create_empty(258, 450, false, Image.FORMAT_RGBA8)
+		var fringe := PackedVector2Array([
+			Vector2(40, 116), Vector2(58, 60), Vector2(111, 21), Vector2(148, 21),
+			Vector2(202, 62), Vector2(215, 117), Vector2(205, 112), Vector2(177, 108),
+			Vector2(83, 93), Vector2(50, 111)])
+		for y in range(21, 125):
+			for x in range(33, 224):
+				if Geometry2D.is_point_in_polygon(Vector2(x, y), fringe):
+					silk.set_pixel(x, y, curls.get_pixel(x + 47, y + 29))
+		# Taper the two temple wisps to a fine tip inside the scarf.
+		for side in [-1, 1]:
+			for row in range(69):
+				var t := row / 68.0
+				var center := 127.0 + float(side) * (76.0 + 5.0 * sin(t * TAU) + 2.0 * t)
+				var radius := 3.6 * (1.0 - t) + 0.2
+				for x in range(int(center) - 5, int(center) + 6):
+					var alpha := 1.0 - smoothstep(radius - 0.7, radius + 0.7, absf(x - center))
+					var point := Vector2i(x, 105 + row)
+					silk.set_pixelv(point, silk.get_pixelv(point).blend(Color(0.25, 0.13, 0.09, alpha)))
+		silk.blend_rect(fabric, Rect2i(Vector2i.ZERO, fabric.get_size()), Vector2i.ZERO)
+		return ImageTexture.create_from_image(silk)
+	return _towel_with_wisps(fabric)
+
 static func _hair21_icon() -> Texture2D:
 	# The crown and back hair are part of the body sprite.
 	var base := preload("01-base-no-lashes.png").get_image()
@@ -585,6 +654,8 @@ static func _build_items() -> Dictionary:
 		var shoe := {"title": SHOES[id], "tab": 5,
 			"icon": load("res://wardrobe/icons/%s.png" % id)}
 		shoe.slots = ["feet"]
+		if id == "shoes13":
+			shoe.gift = true
 		shoe.tags = ["classic"] if id == "shoes07" else []
 		if id in HIGH_HEELS:
 			shoe.tags.append("high_heels")
@@ -599,16 +670,19 @@ static func _build_items() -> Dictionary:
 		items[id] = _bag_item(id, BAG_TITLES[i])
 	for number in range(1, 21):
 		var id := "hair%02d" % number
-		items[id] = {"title": "Причёска №%02d" % number, "tab": 1, "slots": ["hair"], "tags": [],
+		items[id] = {"title": HAIR_TITLES[number - 1], "tab": 1, "slots": ["hair"], "tags": [],
 			"layer_path": "res://wardrobe/hair/%02d.png" % number,
 			"icon": load("res://wardrobe/icons/%s.png" % id)}
-	items["hair21"] = {"title": "Причёска №21", "tab": 1, "slots": ["hair"], "tags": [],
+	items["hair21"] = {"title": HAIR_TITLES[20], "tab": 1, "slots": ["hair"], "tags": [],
 		"layer": preload("06-locks.png"), "icon": _hair21_icon()}
 	for id in EXTRA_HAIR:
 		var hair: Texture2D = load("res://wardrobe/icons/%s.png" % id)
+		if id in HEAD_WRAPS:
+			hair = _wrap_icon(hair, id == "resort-towel")
 		var layer_path := "res://wardrobe/hair/%s.png" % id
 		items[id] = {"title": EXTRA_HAIR[id], "tab": 4 if id in HEAD_WRAPS else 1, "slots": ["hair"], "tags": [],
-			"icon": hair, "layer": load(layer_path) if ResourceLoader.exists(layer_path) else hair}
+			"icon": hair,
+			"layer": load(layer_path) if ResourceLoader.exists(layer_path) else hair}
 	for slot in SHADES:
 		for i in SHADES[slot].size():
 			# Сохраняем номера остальных предметов в сохранениях.
@@ -617,12 +691,12 @@ static func _build_items() -> Dictionary:
 			var id := "%s%02d" % [slot, i + 1]
 			var path := "res://wardrobe/beauty/" + id
 			# The original tone05 assets still serve as the base for freckles and frost.
-			if id == "tone05":
+			if id in ["tone05", "lips17", "lips20"]:
 				path = "res://wardrobe/beauty/portrait/" + id
 			var icon: Texture2D = load("res://wardrobe/beauty/" + id + "-card.png")
 			items[id] = {"title": SHADES[slot][i], "tab": 2, "slots": [slot], "tags": [],
 				"category": slot,
-				"face_paint": slot == "lashes" or id == "special14",
+				"face_paint": slot == "lashes" or id in ["special04", "special14", "special15", "lips12", "lips17", "lips20"],
 				"icon": icon,
 				"layer": load(path + ".png")}
 	for id in ["eyeliner06", "eyeliner07"]:

@@ -47,7 +47,8 @@ func finish(profile: Dictionary) -> Dictionary:
 	var best: Dictionary = result.get_or_add("best", {})
 	best[story.id] = maxi(score, int(best.get(story.id, 0)))
 	if score >= story.threshold:
-		for pair in [["completed", story.id], ["unlocked", story.next], ["gifts", story.gift]]:
+		var gift: String = story.gift if score >= story.get("gift_score", story.threshold) else ""
+		for pair in [["completed", story.id], ["unlocked", story.next], ["gifts", gift]]:
 			var ids: Array = result.get_or_add(pair[0], [])
 			if pair[1] and pair[1] not in ids:
 				ids.append(pair[1])
