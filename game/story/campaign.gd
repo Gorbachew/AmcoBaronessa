@@ -43,7 +43,7 @@ static func story(n: int) -> Dictionary:
 		return preload("sergey.gd").DATA
 	var row: Dictionary = ScriptData.DATES[n]
 	var episode: Dictionary = Episodes.bag if n == 2 else Episodes.mic if n == 9 else {}
-	var primary := [row.styles[0]]
+	var primary: Array = row.styles.slice(0, 1)
 	if n == 9:
 		primary.append("slavic")
 	var facts := {"style": row.hint, "social": preload("social.gd").PUBLIC[n][1]}
@@ -52,13 +52,27 @@ static func story(n: int) -> Dictionary:
 		facts["no_bag"] = "Не любит женщин без сумочек."
 		facts["black"] = "Любит чёрный цвет."
 		facts["bag_scarf"] = "Любит сумочки с шёлковым платком на ручках."
+	elif n == 3:
+		facts["difficulty"] = "Любит играть на высокой сложности."
 	var questions := []
 	if episode:
 		questions.append(episode.questions[0])
-	var answers := [[row.good[0], 1, row.good[1], ""], [row.bad[0], 0, row.bad[1], ""]]
+	if n == 3:
+		questions.append(row.difficulty)
+	var answers := []
+	if n != 5:
+		answers = [[row.good[0], 1, row.good[1], ""], [row.bad[0], 0, row.bad[1], ""]]
 	if n != 2 and n % 2 == 0:
 		answers.reverse()
-	questions.append({"text": row.question, "answers": answers})
+	if n == 5:
+		questions.assign(preload("yura.gd").QUESTIONS)
+		facts["book"] = "Проклинать всех."
+	else:
+		questions.append({"text": row.question, "answers": answers})
+	if n == 3:
+		answers.insert(1, [row.other[0], 0, row.other[1], ""])
+		answers.reverse()
+		questions.back()["thought"] = row.thought
 	var data := {
 		"id": key(n), "person": "person_%02d" % n, "name": row.name,
 		"next": key(n + 1) if n < LAST else "", "threshold": 50, "gift_score": 100,
@@ -69,8 +83,28 @@ static func story(n: int) -> Dictionary:
 		"hint": row.hint, "facts": facts, "welcome": ScriptData.WELCOME,
 		"questions": questions, "success": ScriptData.SUCCESS.get(n, ""), "failure": ScriptData.FAILURE
 	}
-	if row.styles.size() > 1:
+	if n == 3:
+		data["gift_pool"] = ["gamer-shirt", "gamer-stockings"]
+	elif n == 4:
+		data["gift_pool"] = ["chocolate-top", "chocolate-skirt", "chocolate-pumps"]
+	if row.styles.is_empty():
+		data.criteria = []
+		data.erase("welcome")
+		data.erase("hint")
+		facts.erase("style")
+	elif row.styles.size() > 1:
 		data.criteria.append({"weight": 2, "styles": [row.styles[1]]})
+		if n == 4:
+			data.criteria[1].styles.append("brown_bag")
+			data.erase("hint")
+			facts["supper"] = "К перевороту готовится с фасолью и кефиром."
+			data.welcome = "Родной, в таком виде хоть сейчас на престол Коричневой страны!"
+			questions.append_array(preload("vih.gd").conversations())
+			questions.append(preload("vih.gd").CHALLENGE)
+	if n == 5:
+		data["gift_pool"] = ["orange-season-top", "orange-season-pants", "eyes15"]
+		data.welcome = "Привет, Синяк! Ух ты, жемчуг! Красотка! Я бы за таким и на дно нырнул."
+		data.hint = "Привет, Синяк! Что-то мне твой прикид не очень…"
 	if n == 2:
 		data.erase("hint")
 		data.erase("welcome")

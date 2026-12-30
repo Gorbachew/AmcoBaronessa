@@ -3,9 +3,9 @@ extends RefCounted
 # Public posts visible even when the rest of the profile is private.
 const PUBLIC := {
 	2: ["Показал приятелю один трюк. Теперь всем говорит, что учился у меня. Приятно, чёрт возьми.", "Любит, когда его называют своим учителем."],
-	3: ["Полвечера не мог пройти первый уровень. Завтра опять выберу максимальную сложность. Вот это кайф!", "Любит играть на высокой сложности."],
-	4: ["Увидел фото двух Саш с подписью «Саша²». Почему мы с тёзкой до этого не додумались?", "Любит шутки про имена в квадрате."],
-	5: ["Из отпуска привёз одну ракушку. Внутри жемчужина! Для меня это целый клад.", "Считает ракушку с жемчужиной сокровищем."],
+	3: ["Ну и х***я. Каждый раз зарекаюсь жрать этот ваш фастфуд и каждый раз убеждаюсь, что был прав.", "Не любит фастфуд."],
+	4: [preload("vih.gd").POSTS[1][1], "Считает имя Игорь атмосферным."],
+	5: [preload("yura.gd").POSTS[1][1], "Сочувствие к рыбам."],
 	6: ["Домой в четыре утра. Глаза закрываются, а я всё равно иду смывать макияж. Святое.", "Считает, что после вечеринки первым делом нужно смыть макияж."],
 	7: ["Самые смешные танцы выходят, когда друг на ходу придумывает движения, а я пытаюсь повторить.", "Любит повторять новые движения за партнёром."],
 	8: ["Обожаю, когда кто-то бросает первую строчку и делает паузу. В голове уже три варианта ответа.", "Любит подхватывать чужую строчку."],
@@ -18,7 +18,15 @@ const PUBLIC := {
 	15: ["Весь день раздавал автографы. А запомнил только тихое «я в тебя влюблён».", "Ценит искренние признания в любви."],
 }
 static func posts(number: int, style: String) -> Array:
+	if number == 5:
+		return preload("yura.gd").POSTS.duplicate(true)
 	var result := []
+	if number == 4:
+		var source := preload("vih.gd")
+		for i in source.POSTS.size():
+			var entry: Array = source.POSTS[i]
+			result.append([entry[0], entry[1], source.picture(source.PANELS[i])])
+		return result
 	if number == 1:
 		result.append(["lemon_tart", "♥ ♥ ♥", preload("sergey-tart.png")])
 		result.append(["style", "Каблуки — это очень сексуально.", preload("sergey-heels.png")])
@@ -28,7 +36,12 @@ static func posts(number: int, style: String) -> Array:
 			result.append(["black", "Наверное, самый элегантный цвет.", preload("stranger-black.png")])
 			result.append(["bag_scarf", "Обожаю, когда ручки сумочки обмотаны шёлковым платком. Особенно если сама сумочка стоит как квартира.", preload("sergey-bag-post.png")])
 		else:
-			result.append(["style", style])
-			result.append(["social", PUBLIC[number][0]])
+			if not style.is_empty():
+				result.append(["style", style])
+			var post := ["social", PUBLIC[number][0]]
+			if number == 3:
+				post.append(preload("maddison-burger-post.png"))
+				result.append(["difficulty", "Полвечера не мог пройти первый уровень. Завтра опять выберу максимальную сложность. Вот это кайф!", preload("maddison-cover.png")])
+			result.append(post)
 	result.shuffle()
 	return result

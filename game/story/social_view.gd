@@ -28,8 +28,22 @@ func _init(title: String, texture: Texture2D, number: int, revealed: bool) -> vo
 		boutique.atlas = preload("2.png")
 		boutique.region = Rect2(0, 0, boutique.atlas.get_width(), 353)
 		cover_texture = boutique
-	photo = portrait(texture, number)
-	visible_face = revealed
+	elif number == 3:
+		var bridge := AtlasTexture.new()
+		bridge.atlas = preload("maddison-san-francisco.png")
+		bridge.region = Rect2(0, 175, 2172, 457)
+		cover_texture = bridge
+	elif number == 4:
+		var castle := AtlasTexture.new()
+		castle.atlas = preload("vih-castle.png")
+		castle.region = Rect2(0, 0, 2172, 535)
+		cover_texture = castle
+	if number == 4 and not revealed:
+		photo = preload("vih.gd").picture(1)
+		visible_face = true
+	else:
+		photo = portrait(texture, number)
+		visible_face = revealed
 	var initials := ""
 	for word in preload("draft.gd").CHATS[number].contact.split(" ", false):
 		initials += word.left(1).to_upper()
@@ -130,6 +144,8 @@ func header(parent: VBoxContainer, edge: int) -> void:
 	cover.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if cover_texture is AtlasTexture and cover_texture.atlas == preload("vih-castle.png"):
+		cover.stretch_mode = TextureRect.STRETCH_SCALE
 	cover.texture = cover_texture
 	if not cover_texture:
 		cover.draw.connect(_cover.bind(cover))

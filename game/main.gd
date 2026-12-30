@@ -70,6 +70,7 @@ func _open_games() -> void:
 	var choices := {
 		"Выбери десерт": preload("story/sergey.gd").DATA,
 		"Стащи сумочку": Campaign.Episodes.bag,
+		"24 атмосферы": preload("story/vih.gd").practice(),
 		"Вытяни микрофон": Campaign.Episodes.mic,
 		"В гардероб": null,
 	}
@@ -744,9 +745,15 @@ func _finish() -> void:
 	if saved and not awarded.is_empty():
 		gift = Catalog.ITEMS[awarded].title
 		if story.has("gift_pool"):
-			var kind := {0: "топ", 3: "сумочка", 4: "кулон", 5: "туфли"}
+			var kind := {0: "топ", 2: "тени", 3: "сумочка", 4: "кулон", 5: "туфли"}
 			if awarded == "countess-boots":
 				kind[5] = "ботильоны"
+			elif awarded == "orange-season-top":
+				kind[0] = "кофта"
+			elif awarded == "orange-season-pants":
+				kind[0] = "брюки"
+			elif awarded == "chocolate-skirt":
+				kind[0] = "юбка"
 			gift = kind[Catalog.ITEMS[awarded].tab] + " «" + gift + "»"
 		$Wardrobe.gifts = next.gifts
 		$Wardrobe.show_tab($Wardrobe.tab)

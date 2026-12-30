@@ -10,7 +10,7 @@ metadata/fit = {
 "id": "gold",
 "pins": [],
 "pivot": Vector2(456.5, 322),
-"pos": Vector2(20, 41),
+"pos": Vector2(-5, 29),
 "rect": Rect2(321, 225, 271, 194),
 "scale": Vector2(1, 1),
 "source": "bd52f76391ed0d5d62cdb9fe84fd10c62e6ac99773c1fd6bf30d10bc5fdb218b",

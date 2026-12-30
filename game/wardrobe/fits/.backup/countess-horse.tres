@@ -1,0 +1,19 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/fit = {
+"angle": 0.0,
+"arms": [{}, {}],
+"canvas": Vector2(939, 1675),
+"cols": 8,
+&"cuts": [PackedVector2Array(350.46423, 202.38866, 393.05872, 202.38866, 398.73798, 247.11287, 358.98312, 277.63892), PackedVector2Array(519.7773, 206.96373, 562.37177, 206.96373, 545.334, 272.9852, 522.61694, 242.45914)],
+"delta": {},
+"id": "countess-horse",
+"pins": [],
+"pivot": Vector2(460.5, 346.5),
+"pos": Vector2(-1, 8),
+"rect": Rect2(369, 235, 183, 223),
+"scale": Vector2(1, 1),
+"source": "30d2e0cc46a5b80c7d26447978ee424004f9cdafd4018a1a302cb85b7429581e",
+"version": 1
+}

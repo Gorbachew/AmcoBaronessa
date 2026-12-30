@@ -9,7 +9,10 @@ var correct := 0
 var score: int:
 	get:
 		var points := outfit_fraction * (30 if challenge_count else 45)
-		points += float(correct) / maxi(dialogue_count, 1) * (40 if challenge_count else 55)
+		var dialogue_weight := 40 if challenge_count else 55
+		if story.criteria.is_empty():
+			dialogue_weight = 70 if challenge_count else 100
+		points += float(correct) / maxi(dialogue_count, 1) * dialogue_weight
 		if challenge_count:
 			points += 30.0 * outcomes.values().count(true) / challenge_count
 		return roundi(points)
@@ -49,7 +52,7 @@ func _init(data: Dictionary, outfit: Array) -> void:
 			if style in tags:
 				matched += criterion.weight
 				break
-	outfit_fraction = float(matched) / total
+	outfit_fraction = float(matched) / total if total else 0.0
 	if robber:
 		var greeting := "Какая ты сегодня обворожительная…"
 		if "black" not in tags or ("bag" in tags and "scarf_bag" not in tags):

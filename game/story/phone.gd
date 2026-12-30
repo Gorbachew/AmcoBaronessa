@@ -6,6 +6,23 @@ signal fitting
 signal switched(number: int)
 
 const Feed := preload("social_view.gd")
+const PROFILE_NAMES := {
+	1: "Сергей Апполонов",
+	2: "Грабитель сумочки",
+	3: "Илья Меддисон",
+	4: "Игорь Вихорьков",
+	5: "Юра Хованский",
+	6: "Косметолог",
+	7: "Иван Золо",
+	8: "Слава КПСС",
+	9: "Шаман",
+	10: "Стас Барецкий",
+	11: "Гарик Харламов и Тимур Батрутдинов",
+	12: "Глад Валакас",
+	13: "Алексей Жидковский",
+	14: "Пророк Санбой",
+	15: "Егор Крид",
+}
 const Draft := preload("draft.gd")
 var panel := PanelContainer.new()
 var column := VBoxContainer.new()
@@ -311,7 +328,7 @@ func _show_contacts() -> void:
 		row.add_child(content)
 		content.set_anchors_and_offsets_preset(PRESET_FULL_RECT, PRESET_MODE_MINSIZE, 12)
 		content.add_theme_constant_override("separation", 10)
-		var person := Feed.new(contact, campaign.portrait(n), n, best >= 0 or debug_contacts)
+		var person := Feed.new(contact, campaign.portrait(n), n, best >= 0 or (debug_contacts and n != 4))
 		content.add_child(person.avatar(56))
 		var name_label := Label.new()
 		name_label.text = contact
@@ -528,19 +545,14 @@ func _show_notes(descriptions: Dictionary, known: Array) -> void:
 		var hint: String = descriptions[key]
 		var lower := hint.to_lower()
 		var negative := lower.contains("не люб") or lower.contains("не нрав")
-		var category := "На свидании"
 		var accent := Color("a13d60")
 		var fill := "ffe6ed"
 		if key in ["style", "white"]:
-			category = "Образ"
 			accent = Color("645097")
 			fill = "eee8ff"
 		elif key in ["lemon_tart", "share"]:
-			category = "Десерт"
 			accent = Color("895615")
 			fill = "ffedbf"
-		if negative:
-			category = "Не нравится"
 		var card := PanelContainer.new()
 		var skin := _box(fill, 13)
 		skin.set_corner_radius_all(10)
@@ -549,25 +561,19 @@ func _show_notes(descriptions: Dictionary, known: Array) -> void:
 		skin.shadow_size = 2
 		card.add_theme_stylebox_override("panel", skin)
 		facts.add_child(card)
-		var stack := VBoxContainer.new()
-		card.add_child(stack)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 7)
-		stack.add_child(row)
+		card.add_child(row)
 		var heart := _icon(preload("icons/heartbreak-fill.svg") if negative else preload("icons/heart-fill.svg"), 16)
 		heart.modulate = accent
 		row.add_child(heart)
-		var tag := Label.new()
-		tag.text = category
-		tag.add_theme_font_size_override("font_size", 15)
-		tag.add_theme_color_override("font_color", accent)
-		row.add_child(tag)
 		var text := Label.new()
 		text.text = hint
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		text.add_theme_font_size_override("font_size", 19)
 		text.add_theme_color_override("font_color", Color("342a38"))
-		stack.add_child(text)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(text)
 	if not facts.get_child_count():
 		_message("Здесь появятся подсказки для свидания. Загляни в соцсеть и нажми на пост о вкусах собеседника.")
 
@@ -585,11 +591,9 @@ func _message(content: String) -> void:
 func _show_feed(story: Dictionary, known: Array, learn: Callable) -> void:
 	_page("ВПодгляде")
 	var revealed: bool = story.id in progress_data.get("best", {})
-	var author: String = story.name if revealed else Draft.CHATS[contact_number].contact
-	if revealed and contact_number == 1:
-		author = "Сергей Апполонов"
-	elif revealed and contact_number == 2:
-		author = "Грабитель сумочки"
+	var author: String = Draft.CHATS[contact_number].contact
+	if revealed:
+		author = PROFILE_NAMES.get(contact_number, story.name)
 	var feed := Feed.new(author, story.portrait, contact_number, revealed)
 	feed.header(facts, page_inset.get_theme_constant("margin_left"))
 	var seen: Array = checked_posts.get_or_add(contact_number, [])

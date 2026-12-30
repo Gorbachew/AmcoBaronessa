@@ -94,6 +94,9 @@ func _resize() -> void:
 	shade.size = Vector2(size.x, size.y - shade.position.y)
 	card.size = Vector2(area.size.x * 0.46, 0)
 	card.position = Vector2(center.x, area.position.y + h * 0.19)
+	if mode == "pressure" and is_instance_valid(trial):
+		trial.size = Vector2(minf(area.size.x * 0.9, 1020), area.size.y * 0.92)
+		trial.position = center - trial.size / 2
 	if mode == "bag" and is_instance_valid(trial):
 		target.size = Vector2(h, h * 1.2)
 		target.position.x = area.position.x + area.size.x * 0.38 - h / 2
@@ -144,7 +147,15 @@ func _question() -> void:
 		return
 	var question: Dictionary = attempt.story.questions[attempt.index]
 	var dessert := question.has("menu")
-	_page(question.get("speaker", attempt.story.name), question.text, "dessert" if dessert else "talk")
+	var illustrated := question.has("picture")
+	_page(question.get("speaker", attempt.story.name), question.text, "dessert" if dessert or illustrated else "talk")
+	if illustrated:
+		var photo := TextureRect.new()
+		photo.texture = question.picture
+		photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		photo.custom_minimum_size.y = minf(240, area.size.y * 0.22)
+		list.add_child(photo)
 	if dessert:
 		var heading := _label("Десерты", 48, list)
 		heading.add_theme_color_override("font_color", Color("662e4a"))
@@ -181,6 +192,15 @@ func _question() -> void:
 
 func _play(kind: String, step: int) -> void:
 	_remember_choice()
+	if kind in ["pressure", "oxygen"]:
+		_page("", "", "pressure")
+		panel.hide()
+		%Partner.hide()
+		trial = preload("oxygen.gd").new() if kind == "oxygen" else preload("pressure.gd").new()
+		add_child(trial)
+		trial.completed.connect(_react.bind(step), CONNECT_ONE_SHOT)
+		_resize()
+		return
 	var microphone := kind == "mic"
 	_page("Вытяни микрофон" if microphone else "Стащи сумочку", attempt.story.questions[step].instructions, "bag")
 	%Partner.hide()
@@ -232,8 +252,17 @@ func _answer(choice: int) -> void:
 		_question()
 		return
 	_page(attempt.story.name, reply[2])
-	_button("Дальше", _question)
+	var question: Dictionary = attempt.story.questions[attempt.index - 1]
+	if reply[1] > 0 and question.has("thought"):
+		_button("Дальше", _thought.bind(question.thought))
+	else:
+		_button("Дальше", _question)
 	learned.emit(reply[3])
+
+
+func _thought(line: String) -> void:
+	_page("Игорь (про себя)", line)
+	_button("Дальше", _question)
 
 
 func _appear(node: Control, delay := 0.0) -> void:
@@ -266,10 +295,24 @@ func show_gifts_exhausted() -> void:
 
 func show_gift(id: String) -> void:
 	var picture := TextureRect.new()
-	picture.texture = preload("../wardrobe/catalog.gd").ITEMS[id].icon
+	var item: Dictionary = preload("../wardrobe/catalog.gd").ITEMS[id]
+	var source: Texture2D = item.icon
+	var region := Rect2i(item.get("region", Rect2(Vector2.ZERO, source.get_size())))
+	var pixels := source.get_image()
+	if pixels != null and (not pixels.is_compressed() or pixels.decompress() == OK):
+		var bounds := pixels.get_used_rect().intersection(region)
+		if bounds.has_area():
+			region = bounds
+	var crop := AtlasTexture.new()
+	crop.atlas = source
+	crop.region = Rect2(region)
+	crop.filter_clip = true
+	picture.texture = crop
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	picture.custom_minimum_size = Vector2(0, 112)
+	picture.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	picture.custom_minimum_size = Vector2(minf(144.0 * region.size.x / region.size.y, 440.0), 144)
+	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	body.add_child(picture)
 	_resize.call_deferred()
 
@@ -336,6 +379,7 @@ func _page(title: String, text: String, layout := "talk") -> void:
 		remove_child(trial)
 		trial.queue_free()
 	trial = null
+	panel.show()
 	%Partner.show()
 	for container in [body, list]:
 		for child in container.get_children():
@@ -357,7 +401,9 @@ func _page(title: String, text: String, layout := "talk") -> void:
 		heading.add_theme_color_override("font_color", Color("ffd2a2"))
 	var line := _label(text, 38 if talk else 29)
 	line.visible = not text.is_empty()
-	if layout == "result" and not attempt.story.next.is_empty() and not attempt.story.has("results"):
+	if layout == "result" and attempt.story.get("person") == "person_04":
+		line.add_theme_font_size_override("font_size", 24)
+	elif layout == "result" and not attempt.story.next.is_empty() and not attempt.story.has("results"):
 		_single_line(line)
 	_appear(panel)
 	if card.visible:

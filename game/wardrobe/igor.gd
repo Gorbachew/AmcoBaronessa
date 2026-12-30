@@ -65,7 +65,9 @@ func _ready() -> void:
 	floor_shadow.fill_to = Vector2(1.0, 0.5)
 
 
-const DIRECT_LAYERS := ["moon-glow-top", "velvet-slit", "check-tweed", "olive-sundress",
+const DIRECT_LAYERS := ["orange-season-top", "orange-season-pants",
+		"chocolate-top", "chocolate-skirt",
+		"gamer-shirt", "moon-glow-top", "velvet-slit", "check-tweed", "olive-sundress",
 		"uniform-suit", "uniform-skirt", "lolita-heart", "striped-denim", "champagne-shirt", "leopard-tee",
 		"fuchsia-gown", "sand-beach", "peach-robe",
 		"beige-knot", "denim-pleats", "sand-bows", "denim-cami", "cross-sleeves", "pink-cami",
@@ -713,6 +715,8 @@ func _lip_mesh(id: String) -> ArrayMesh:
 
 func _draw_layer(texture: Texture2D, offset: Vector2, opacity: float, item: Dictionary) -> void:
 	var tint := Color(1, 1, 1, opacity)
+	if item.get("garment_id", "") == "orange-season-pants":
+		tint = Color(1, 0.88, 0.68, opacity)
 	if item.get("robe_cuffs", false):
 		# Follow the inner edges of the rolled sleeves.
 		_draw_arm_cut(texture, PackedVector2Array([
@@ -955,7 +959,9 @@ func _parts(ids: Array) -> Dictionary:
 				parts.wrist = {"layer": BASE, "wrist_start": 510}
 			if id in ["evening-cape", "stage-net"]:
 				parts.forearm = {"layer": FOREARM}
-			if id in ["pink-dress", "velvet-slit", "olive-sundress", "riviera-blue-rose"]:
+			if id == "orange-season-top":
+				parts.wrist = {"layer": BASE, "wrist_start": 535}
+			elif id in ["pink-dress", "velvet-slit", "olive-sundress", "riviera-blue-rose"]:
 				parts.wrist = {"layer": BASE, "wrist_start": 580}
 			elif id == "tangerine-dress":
 				parts.wrist = {"layer": BASE, "wrist_start": 630}
