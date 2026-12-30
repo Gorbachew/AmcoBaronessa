@@ -22,9 +22,10 @@ static func posts(number: int, style: String) -> Array:
 	if number == 1:
 		result.append(["lemon_tart", "♥ ♥ ♥", preload("sergey-tart.png")])
 		result.append(["style", "Каблуки — это очень сексуально.", preload("sergey-heels.png")])
-		result.append(["sunset", "Сфоткал закат. На фото опять палец. В этот раз на фоне заката.", preload("sergey-sunset-post.png")])
+		result.append(["sunset", "Сфоткал палец на фоне заката", preload("sergey-sunset-post.png")])
 	else:
 		if number == 2:
+			result.append(["black", "Наверное, самый элегантный цвет.", preload("stranger-black.png")])
 			result.append(["bag_scarf", "Обожаю, когда ручки сумочки обмотаны шёлковым платком. Особенно если сама сумочка стоит как квартира.", preload("sergey-bag-post.png")])
 		else:
 			result.append(["style", style])

@@ -150,10 +150,6 @@ func header(parent: VBoxContainer, edge: int) -> void:
 		cover_button.flat = true
 		cover_button.custom_minimum_size.y = 80
 		cover_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		cover_button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		cover_button.add_theme_color_override("font_disabled_color", Color.WHITE)
-		cover_button.add_theme_color_override("font_outline_color", Color("172536"))
-		cover_button.add_theme_constant_override("outline_size", 5)
 		profile.add_child(cover_button)
 	var privacy := PanelContainer.new()
 	privacy.add_theme_stylebox_override("panel", _skin("ffffff"))
@@ -269,39 +265,16 @@ static func _reaction(canvas: Control, kind: int) -> void:
 			Vector2(9, 2), Vector2(17, 9), Vector2(9, 15), Vector2(9, 11), Vector2(5, 11), Vector2(1, 15)]), ink, 1.5, true)
 
 
-static func mark(card: Button, hint: String, fresh: bool) -> void:
+static func mark(card: Button) -> void:
 	card.disabled = true
 	if card.has_meta("cover_button"):
 		var cover := card.get_meta("cover_button") as Button
 		cover.disabled = true
-		cover.text = hint
 	var status := card.get_meta("status") as Label
-	status.text = "Уже в заметках" if hint else "Прочитано"
+	status.text = "Прочитано"
 	status.modulate.a = 0.0
 	var skin := card.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
 	card.add_theme_stylebox_override("disabled", skin)
 	card.add_theme_color_override("font_disabled_color", card.get_theme_color("font_color"))
 	var reveal := card.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	reveal.tween_property(status, "modulate:a", 1.0, 0.32)
-	if not fresh or hint.is_empty():
-		return
-
-	# Grow the space above the reactions while keeping the original post in place.
-	var area := Control.new()
-	area.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	area.clip_contents = true
-	card.add_child(area)
-	area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	area.offset_left = 12
-	area.offset_right = -12
-	area.offset_top = card.size.y - skin.content_margin_bottom
-	area.offset_bottom = -skin.content_margin_bottom
-	var detail := _label(hint, 16, BLUE)
-	detail.add_theme_stylebox_override("normal", _skin("f2f6fb", 9))
-	area.add_child(detail)
-	detail.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	detail.offset_top = 10
-	detail.modulate.a = 0.0
-	var height := detail.get_combined_minimum_size().y + 10
-	reveal.tween_property(skin, "content_margin_bottom", skin.content_margin_bottom + height, 0.36)
-	reveal.tween_property(detail, "modulate:a", 1.0, 0.28).set_delay(0.08)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3fsyp0lvecnm"
-path="res://.godot/imported/bag.svg-51f890fb2f6a612712db99dfe0e513f5.ctex"
+uid="uid://btxb60ijnkkib"
+path="res://.godot/imported/lost-pink.png-142dd119663d5cbe1f6942a3317d889c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://wardrobe/bag.svg"
-dest_files=["res://.godot/imported/bag.svg-51f890fb2f6a612712db99dfe0e513f5.ctex"]
+source_file="res://wardrobe/icons/lost-pink.png"
+dest_files=["res://.godot/imported/lost-pink.png-142dd119663d5cbe1f6942a3317d889c.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

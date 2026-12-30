@@ -10,7 +10,7 @@ metadata/fit = {
 "id": "bag09",
 "pins": [],
 "pivot": Vector2(734, 983.5),
-"pos": Vector2(-17, -15),
+"pos": Vector2(-6, 5),
 "rect": Rect2(615, 896, 238, 175),
 "scale": Vector2(1, 1),
 "source": "",

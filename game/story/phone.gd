@@ -259,7 +259,7 @@ func _back() -> void:
 	tapping = false
 	if notes.visible:
 		_close_page()
-		heading.text = Draft.CHATS[contact_number].contact
+		heading.text = _contact_name(contact_number)
 		back.text = "Чаты"
 		tracking_contacts = false
 		dragging_contacts = false
@@ -280,6 +280,12 @@ func _clear_rows() -> void:
 			child.queue_free()
 
 
+func _contact_name(number: int) -> String:
+	if number == 2 and preload("campaign.gd").key(number) in progress_data.get("best", {}):
+		return "Грабитель"
+	return Draft.CHATS[number].contact
+
+
 func _show_contacts() -> void:
 	contacts = true
 	tracking_contacts = false
@@ -291,7 +297,7 @@ func _show_contacts() -> void:
 	var campaign := preload("campaign.gd")
 	var last := campaign.LAST if debug_contacts else campaign.current(progress_data)
 	for n in range(1, last + 1):
-		var contact: String = Draft.CHATS[n].contact
+		var contact := _contact_name(n)
 		var best: int = progress_data.get("best", {}).get(campaign.key(n), -1)
 		var row := Button.new()
 		row.pressed.connect(_open_contact.bind(n))
@@ -363,7 +369,7 @@ func display(chat: RefCounted, story: Dictionary, learn: Callable, replay: bool,
 	navigation.get_child(0).visible = not intro
 	navigation.get_child(2).visible = not intro
 	clock.text = "" if intro else Time.get_time_string_from_system().left(5)
-	heading.text = Time.get_time_string_from_system().left(5) if intro else chat.contact
+	heading.text = Time.get_time_string_from_system().left(5) if intro else _contact_name(contact_number)
 	heading.add_theme_color_override("font_color", Color.WHITE if intro else Color("1d1921"))
 	heading.add_theme_font_size_override("font_size", 76 if intro else 23)
 	if list_only:
@@ -374,7 +380,7 @@ func display(chat: RefCounted, story: Dictionary, learn: Callable, replay: bool,
 		var note := Button.new()
 		note.text = chat.dialogue.get("notice", chat.lines[Draft.FIRST].text)
 		var sender := Label.new()
-		sender.text = chat.contact
+		sender.text = _contact_name(contact_number)
 		sender.add_theme_font_size_override("font_size", 21)
 		sender.add_theme_color_override("font_color", Color("211922"))
 		sender.add_theme_constant_override("outline_size", 2)
@@ -515,7 +521,7 @@ func _paper_lines() -> void:
 
 
 func _show_notes(descriptions: Dictionary, known: Array) -> void:
-	_page("Заметки", Draft.CHATS[contact_number].contact)
+	_page("Заметки", _contact_name(contact_number))
 	for key in known:
 		if not descriptions.has(key):
 			continue
@@ -580,6 +586,10 @@ func _show_feed(story: Dictionary, known: Array, learn: Callable) -> void:
 	_page("ВПодгляде")
 	var revealed: bool = story.id in progress_data.get("best", {})
 	var author: String = story.name if revealed else Draft.CHATS[contact_number].contact
+	if revealed and contact_number == 1:
+		author = "Сергей Апполонов"
+	elif revealed and contact_number == 2:
+		author = "Грабитель сумочки"
 	var feed := Feed.new(author, story.portrait, contact_number, revealed)
 	feed.header(facts, page_inset.get_theme_constant("margin_left"))
 	var seen: Array = checked_posts.get_or_add(contact_number, [])
@@ -590,14 +600,14 @@ func _show_feed(story: Dictionary, known: Array, learn: Callable) -> void:
 		facts.add_child(card)
 		if post[0] == "sunset" and feed.cover_button:
 			card.set_meta("cover_button", feed.cover_button)
-			feed.cover_button.pressed.connect(_read_post.bind(card, post, story.facts, known, seen, learn, true))
+			feed.cover_button.pressed.connect(_read_post.bind(card, post, known, seen, learn))
 		if post[0] in known or post[1] in seen:
-			Feed.mark(card, story.facts.get(post[0], ""), false)
+			Feed.mark(card)
 		else:
-			card.pressed.connect(_read_post.bind(card, post, story.facts, known, seen, learn))
+			card.pressed.connect(_read_post.bind(card, post, known, seen, learn))
 
 
-func _read_post(card: Button, post: Array, descriptions: Dictionary, known: Array, seen: Array, learn: Callable, from_cover := false) -> void:
+func _read_post(card: Button, post: Array, known: Array, seen: Array, learn: Callable) -> void:
 	if dragging_contacts or card.disabled:
 		return
 	var key: String = post[0]
@@ -607,19 +617,7 @@ func _read_post(card: Button, post: Array, descriptions: Dictionary, known: Arra
 		known.append(key)
 	else:
 		seen.append(post[1])
-	Feed.mark(card, descriptions.get(key, ""), true)
-	if not key or from_cover:
-		return
-	var initial_scroll := page_scroll.scroll_vertical
-	await get_tree().create_timer(0.38).timeout
-	if initial_scroll != page_scroll.scroll_vertical or tracking_contacts:
-		return
-	if is_instance_valid(card) and card.get_parent() == facts and notes.visible:
-		var overflow := card.get_global_rect().end.y - page_scroll.get_global_rect().end.y
-		if overflow > 0:
-			_stop_inertia()
-			inertia = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			inertia.tween_property(page_scroll, "scroll_vertical", initial_scroll + ceili(overflow), 0.24)
+	Feed.mark(card)
 
 
 func _bubble(content: String, mine: bool, animate: bool, timestamp: String) -> void:

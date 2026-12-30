@@ -2,12 +2,23 @@ extends RefCounted
 
 const Catalog := preload("../wardrobe/catalog.gd")
 var story: Dictionary
-var score: int
+var outfit_fraction: float
+var dialogue_count := 0
+var challenge_count := 0
+var correct := 0
+var score: int:
+	get:
+		var points := outfit_fraction * (30 if challenge_count else 45)
+		points += float(correct) / maxi(dialogue_count, 1) * (40 if challenge_count else 55)
+		if challenge_count:
+			points += 30.0 * outcomes.values().count(true) / challenge_count
+		return roundi(points)
 var index := 0
 var menu_choice := -1
 var outcomes := {}
 var awarded_gift := ""
 var gifts_exhausted := false
+var missing_bag := false
 
 
 func resolve(step: int, won: bool) -> Dictionary:
@@ -16,16 +27,20 @@ func resolve(step: int, won: bool) -> Dictionary:
 	var question: Dictionary = story.questions[step]
 	var reaction: Dictionary = question.win if won else question.loss
 	outcomes[step] = won
-	score += reaction.points
 	index += 1
 	return reaction
 
 
 func _init(data: Dictionary, outfit: Array) -> void:
-	story = data
+	var robber: bool = data.get("person", "") == "person_02" and data.questions.size() > 1
+	story = data.duplicate(true) if robber else data
 	var tags := []
 	for id in outfit:
-		tags.append_array(Catalog.ITEMS[id].tags)
+		var item: Dictionary = Catalog.ITEMS[id]
+		for tag in item.tags:
+			if robber and tag == "black" and item.tab != 0:
+				continue
+			tags.append(tag)
 	var total := 0
 	var matched := 0
 	for criterion in story.criteria:
@@ -34,14 +49,30 @@ func _init(data: Dictionary, outfit: Array) -> void:
 			if style in tags:
 				matched += criterion.weight
 				break
-	score = roundi(float(story.get("outfit_points", 50)) * matched / total)
+	outfit_fraction = float(matched) / total
+	if robber:
+		var greeting := "Какая ты сегодня обворожительная…"
+		if "black" not in tags or ("bag" in tags and "scarf_bag" not in tags):
+			greeting = "На фотографиях ты выглядишь лучше."
+		missing_bag = "bag" not in tags
+		if missing_bag:
+			outfit_fraction -= 0.5
+			greeting = ("На фотографиях ты выглядишь лучше. " if "black" not in tags else "") + "Как дама может выйти на улицу без сумочки?"
+			story.questions[1].text = "Сколько стоит твоя сумочка с фотографии?"
+		story.questions[0].text = greeting + "\n" + story.questions[0].text
+	for question in story.questions:
+		if question.has("challenge"):
+			challenge_count += 1
+		else:
+			dialogue_count += 1
 
 
 func answer(choice: int) -> Array:
 	var reply: Array = story.questions[index].answers[choice]
 	if story.questions[index].has("menu"):
 		menu_choice = choice
-	score += reply[1]
+	if reply[1] > 0:
+		correct += 1
 	index += 1
 	return reply
 
@@ -49,7 +80,6 @@ func answer(choice: int) -> Array:
 func finish(profile: Dictionary) -> Dictionary:
 	awarded_gift = ""
 	gifts_exhausted = false
-	score = clampi(score, 0, 100)
 	var result := profile.duplicate(true)
 	var best: Dictionary = result.get_or_add("best", {})
 	best[story.id] = maxi(score, int(best.get(story.id, 0)))

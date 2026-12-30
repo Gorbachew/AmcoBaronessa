@@ -389,10 +389,8 @@ const LAYER_CROPS := {
 const BASIC := {
 	"clutch": {"title": "Пудровый клатч", "tab": 3, "slots": ["bag"], "tags": ["bag"],
 		"icon": preload("powder-clutch.png"), "layer": preload("powder-clutch.png")},
-	"onyx": {"title": "Колье с ониксом", "tab": 4, "slots": ["jewelry"], "tags": [],
+	"onyx": {"title": "Колье с ониксом", "tab": 4, "slots": ["jewelry"], "tags": ["black"],
 		"icon": preload("onyx.png"), "region": Rect2(330, 230, 255, 145), "layer": preload("onyx.png")},
-	"bag": {"title": "Сумка", "tab": 3, "slots": ["bag"], "tags": ["bag"], "gift": true,
-		"icon": preload("bag.svg"), "layer": preload("bag.svg")},
 	"gold": {"title": "Золотое украшение", "tab": 4, "slots": ["jewelry"], "tags": ["elegant"], "gift": true,
 		"icon": preload("gold.png"), "region": Rect2(330, 230, 255, 185), "layer": preload("gold.png")},
 	"top": {"title": "Атласный топ", "tab": 0, "slots": ["top"], "tags": ["home", "satin"],
@@ -411,7 +409,7 @@ const HOME := ["top", "shorts", "slippers"]
 const HEAD_WRAPS := ["resort-silk", "resort-towel"]
 const HAIR_TITLES := [
 	"Золотые спирали", "Ретро-боб", "Андеркат", "Пляжные волны", "Чёрный шёлк",
-	"Блонд с заколками", "Шоколадные волны", "Прямое омбре", "Вишнёвые локоны", "Рваное каре",
+	"Медовый блонд", "Шоколадные волны", "Прямое омбре", "Вишнёвые локоны", "Рваное каре",
 	"Короткие кудри", "Косички с бантами", "Холодная волна", "Золотая волна", "Мальвинка",
 	"Иссиня-чёрное каре", "Облако кудрей", "Мокрые пряди", "Медный каскад", "Жемчужные волны",
 	"Пшеничное омбре",
@@ -678,6 +676,8 @@ static func _build_items() -> Dictionary:
 		var id := "bag%02d" % (i + 1)
 		items[id] = _bag_item(id, BAG_TITLES[i])
 	items["bag09"].gift = true
+	items["lost-pink"] = _bag_item("lost-pink", "Потеряшка!")
+	items["lost-pink"].gift = true
 	items["countess-horse"] = _accessory_item("countess-horse", "Достояние графини Эрмесовки")
 	items["countess-horse"].gift = true
 	for number in range(1, 21):
@@ -726,6 +726,16 @@ static func _build_items() -> Dictionary:
 				continue
 			items[id] = {"title": LOOK_ACCESSORIES[tab][id], "tab": tab, "preview": true,
 				"icon": load("res://wardrobe/icons/%s.png" % id)}
+	for id in [
+		"black-satin-top", "black-satin-skirt", "pearl-suit-trousers", "black-blazer-white-top",
+		"black-mini", "black-velvet", "striped-denim", "plaid-shirt", "backstage-black-shirt",
+		"collection-shorts", "collection-train", "outerwear-black-hoodie", "outerwear-blazer",
+		"resort-swim", "evening-cape", "evening-skirt", "painted-leather-skinny",
+		"painted-noir-pleats", "look-black-top", "look-leather", "shoes11", "shoes16",
+		"shoes21", "countess-boots", "bag02", "bag09", "evening-clutch", "backstage-clip",
+		"jewel20", "jewel42", "look-onyx", "look-shield-shades",
+	]:
+		items[id].tags.append("black")
 	return items
 
 

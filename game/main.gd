@@ -671,7 +671,11 @@ func _meet() -> void:
 	$Modal.hide()
 	for node in [$Settings, $Toggle, $Phone]:
 		node.hide()
-	$Meeting.start(story, outfit)
+	var date := story.duplicate(true)
+	if date.get("event_gift") == "lost-pink" and "lost-pink" in $Wardrobe.gifts:
+		date.questions.back().text = "Игорь, спокойно. Твоя сумочка уже дома. А у него откуда ещё одна такая же?!"
+		date.erase("event_gift")
+	$Meeting.start(date, outfit)
 
 
 func _learn(fact: String) -> bool:
@@ -718,14 +722,7 @@ func _reset() -> void:
 
 
 func _earn(id: String) -> void:
-	if profile.data.is_empty():
-		return
-	for candidate in story.get("event_gifts", []):
-		if candidate not in $Wardrobe.gifts:
-			id = candidate
-			break
-	if id in $Wardrobe.gifts:
-		$Meeting.show_gifts_exhausted()
+	if profile.data.is_empty() or id in $Wardrobe.gifts:
 		return
 	var next := profile.data.duplicate(true)
 	next.get_or_add("gifts", []).append(id)
@@ -734,8 +731,8 @@ func _earn(id: String) -> void:
 		$Wardrobe.gifts = next.gifts
 		$Wardrobe.show_tab($Wardrobe.tab)
 		var item: Dictionary = Catalog.ITEMS[id]
-		var kind: String = {3: "Клатч", 4: "Кулон", 5: "Ботильоны"}.get(item.tab, "Подарок")
-		$Meeting._label(kind + " «" + item.title + "»", 24)
+		$Meeting.show_gift(id)
+		$Meeting._label("В гардеробе — сумочка «" + item.title + "»", 24)
 
 
 func _finish() -> void:
@@ -747,7 +744,9 @@ func _finish() -> void:
 	if saved and not awarded.is_empty():
 		gift = Catalog.ITEMS[awarded].title
 		if story.has("gift_pool"):
-			var kind := {0: "топ", 3: "сумочка", 5: "туфли"}
+			var kind := {0: "топ", 3: "сумочка", 4: "кулон", 5: "туфли"}
+			if awarded == "countess-boots":
+				kind[5] = "ботильоны"
 			gift = kind[Catalog.ITEMS[awarded].tab] + " «" + gift + "»"
 		$Wardrobe.gifts = next.gifts
 		$Wardrobe.show_tab($Wardrobe.tab)

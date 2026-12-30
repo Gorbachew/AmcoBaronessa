@@ -61,8 +61,7 @@ func _ready() -> void:
 		undo_choice.add_theme_font_size_override("font_size", 26)
 		undo_choice.custom_minimum_size = Vector2(226, 64)
 		undo_choice.size = undo_choice.custom_minimum_size
-		undo_choice.add_theme_color_override("font_disabled_color", Color("eeeeee"))
-		undo_choice.disabled = true
+		undo_choice.hide()
 		undo_choice.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 		undo_choice.focus_mode = FOCUS_NONE
 		undo_choice.pressed.connect(_undo_choice)
@@ -79,8 +78,7 @@ func arrange(bounds: Rect2) -> void:
 func _resize() -> void:
 	if is_instance_valid(undo_choice):
 		undo_choice.position = Vector2(area.get_center().x - undo_choice.size.x / 2, area.position.y)
-		undo_choice.visible = mode in ["talk", "dessert"]
-		undo_choice.disabled = choice_history.is_empty()
+		undo_choice.visible = mode in ["talk", "dessert"] and not choice_history.is_empty()
 	var talk := mode in ["talk", "dessert"]
 	var middle := mode == "talk"
 	var h := area.size.y
@@ -123,7 +121,9 @@ func start(data: Dictionary, outfit: Array) -> void:
 	partner_target = Rect2()
 	show()
 	_appear(self)
-	var perfect: bool = attempt.score == data.get("outfit_points", 50)
+	var perfect: bool = attempt.outfit_fraction == 1.0
+	if attempt.missing_bag:
+		learned.emit("no_bag")
 	if not data.has("welcome" if perfect else "hint"):
 		_question()
 		return
@@ -195,7 +195,7 @@ func _react(won: bool, step: int) -> void:
 	var reaction: Dictionary = attempt.resolve(step, won)
 	if reaction.is_empty():
 		return
-	_page(attempt.story.name, reaction.text)
+	_page(attempt.story.questions[step].get("reaction_speaker", attempt.story.name), reaction.text)
 	if won and attempt.story.get("event_gift", ""):
 		earned.emit(attempt.story.event_gift)
 	_button("Дальше", _question)
@@ -204,7 +204,7 @@ func _react(won: bool, step: int) -> void:
 func _remember_choice() -> void:
 	if is_instance_valid(undo_choice):
 		choice_history.append({
-			"index": attempt.index, "score": attempt.score,
+			"index": attempt.index, "correct": attempt.correct,
 			"menu_choice": attempt.menu_choice, "outcomes": attempt.outcomes.duplicate()
 		})
 
@@ -214,7 +214,7 @@ func _undo_choice() -> void:
 		return
 	var previous: Dictionary = choice_history.pop_back()
 	attempt.index = previous.index
-	attempt.score = previous.score
+	attempt.correct = previous.correct
 	attempt.menu_choice = previous.menu_choice
 	attempt.outcomes = previous.outcomes
 	_question()
@@ -264,15 +264,31 @@ func show_gifts_exhausted() -> void:
 	_label("Мне больше нечего тебе подарить.", 24)
 
 
+func show_gift(id: String) -> void:
+	var picture := TextureRect.new()
+	picture.texture = preload("../wardrobe/catalog.gd").ITEMS[id].icon
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.custom_minimum_size = Vector2(0, 112)
+	body.add_child(picture)
+	_resize.call_deferred()
+
+
 func result(gift: String, points: int) -> void:
 	var story: Dictionary = attempt.story
-	var won: bool = attempt.score >= story.threshold
-	var verdict := "Свидание удалось!" if won else "Не сложилось"
-	var comment: String = story.get("success" if won else "failure", "")
-	if story.get("results", {}).has(attempt.score):
-		var outcome_text: Array = story.results[attempt.score]
-		verdict = outcome_text[0]
-		comment = outcome_text[1]
+	var verdict := "Не сложилось"
+	var comment: String = "Кажется, мы друг друга не поняли."
+	if attempt.score == 100:
+		verdict = "Идеальное свидание!"
+		comment = story.get("success", "")
+	elif attempt.score >= 75:
+		verdict = "Свидание удалось!"
+		comment = "Спасибо за встречу! Напиши, когда доберёшься."
+	elif attempt.score >= 50:
+		verdict = "Свидание прошло нормально"
+		comment = "Приятно было познакомиться. Может, ещё пересечёмся."
+	elif attempt.score >= 25:
+		comment = "Давай, пока. Я перезвоню, наверное."
 	if story.next.is_empty():
 		var campaign := preload("campaign.gd")
 		var outcome := campaign.ending(attempt.score, story.threshold, points)
@@ -286,6 +302,7 @@ func result(gift: String, points: int) -> void:
 	score.autowrap_mode = TextServer.AUTOWRAP_OFF
 	body.move_child(heading, 2)
 	if gift:
+		show_gift(attempt.awarded_gift)
 		_single_line(_label("Подарок — " + gift, 24))
 	elif attempt.gifts_exhausted:
 		show_gifts_exhausted()

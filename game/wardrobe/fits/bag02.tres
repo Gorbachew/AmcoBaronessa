@@ -11,7 +11,7 @@ metadata/fit = {
 "pins": [],
 "pivot": Vector2(734, 1008.5),
 "pos": Vector2(-6, -17),
-"rect": Rect2(615, 896, 238, 225),
+"rect": Rect2(578, 896, 312, 300),
 "scale": Vector2(1, 1),
 "source": "",
 "version": 1
