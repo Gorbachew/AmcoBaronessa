@@ -672,6 +672,7 @@ static func _build_items() -> Dictionary:
 	for i in JEWELRY_TITLES.size():
 		var id := "jewel%02d" % (i + 1)
 		items[id] = _accessory_item(id, JEWELRY_TITLES[i])
+	items["scarlet-beads"] = _accessory_item("scarlet-beads", "Алые бусы")
 	for i in BAG_TITLES.size():
 		var id := "bag%02d" % (i + 1)
 		items[id] = _bag_item(id, BAG_TITLES[i])
