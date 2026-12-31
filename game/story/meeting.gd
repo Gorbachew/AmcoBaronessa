@@ -86,7 +86,7 @@ func _resize() -> void:
 	var x := center.x if middle else area.position.x + area.size.x * 0.265
 	var dimensions := Vector2(h * 1.15, h * (1.86 if talk else 1.48))
 	var target := Rect2(Vector2(x - dimensions.x / 2, area.position.y), dimensions)
-	var panel_width := 550.0 if mode == "bag" else 630.0
+	var panel_width := 630.0
 	panel.size = Vector2(area.size.x * 0.86 if talk else panel_width, 0)
 	panel.position = Vector2(center.x - panel.size.x / 2, area.end.y - panel.size.y - 36) if talk else Vector2(area.position.x + area.size.x * 0.735, center.y) - panel.size / 2
 	shade.visible = talk
@@ -94,13 +94,7 @@ func _resize() -> void:
 	shade.size = Vector2(size.x, size.y - shade.position.y)
 	card.size = Vector2(area.size.x * 0.46, 0)
 	card.position = Vector2(center.x, area.position.y + h * 0.19)
-	if mode == "pressure" and is_instance_valid(trial):
-		trial.size = Vector2(minf(area.size.x * 0.9, 1020), area.size.y * 0.92)
-		trial.position = center - trial.size / 2
-	if mode == "bag" and is_instance_valid(trial):
-		target.size = Vector2(h, h * 1.2)
-		target.position.x = area.position.x + area.size.x * 0.38 - h / 2
-		panel.position = Vector2(area.end.x - panel.size.x, area.position.y)
+	if mode == "trial" and is_instance_valid(trial):
 		trial.position = area.position
 		trial.size = area.size
 	if target != partner_target:
@@ -192,20 +186,17 @@ func _question() -> void:
 
 func _play(kind: String, step: int) -> void:
 	_remember_choice()
-	if kind in ["pressure", "oxygen"]:
-		_page("", "", "pressure")
-		panel.hide()
-		%Partner.hide()
-		trial = preload("oxygen.gd").new() if kind == "oxygen" else preload("pressure.gd").new()
-		add_child(trial)
-		trial.completed.connect(_react.bind(step), CONNECT_ONE_SHOT)
-		_resize()
-		return
-	var microphone := kind == "mic"
-	_page("Вытяни микрофон" if microphone else "Стащи сумочку", attempt.story.questions[step].instructions, "bag")
+	_page("", "", "trial")
+	panel.hide()
 	%Partner.hide()
-	trial = preload("bag.gd").new()
-	trial.microphone = microphone
+	match kind:
+		"pressure":
+			trial = preload("pressure.gd").new()
+		"oxygen":
+			trial = preload("oxygen.gd").new()
+		_:
+			trial = preload("bag.gd").new()
+			trial.microphone = kind == "mic"
 	add_child(trial)
 	_resize()
 	trial.completed.connect(_react.bind(step), CONNECT_ONE_SHOT)
@@ -388,13 +379,7 @@ func _page(title: String, text: String, layout := "talk") -> void:
 	mode = layout
 	card.visible = mode == "dessert"
 	var talk := mode in ["talk", "dessert"]
-	if layout == "bag":
-		var instructions := paper.duplicate() as StyleBoxFlat
-		instructions.content_margin_top = 16
-		instructions.content_margin_bottom = 36
-		panel.add_theme_stylebox_override("panel", instructions)
-	else:
-		panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if talk else paper)
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new() if talk else paper)
 	var heading := _label(title.to_upper() if talk else title, 23 if talk else 43)
 	heading.visible = not title.is_empty()
 	if talk:

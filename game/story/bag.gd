@@ -11,6 +11,7 @@ const JERK_TOLERANCE := 0.16
 const WATCH_TIME := RELEASE_TIME + 0.15
 const TRAVEL := 390.0
 const CENTER := Vector2(660, 756)
+var hud := preload("trial_hud.gd").new()
 var microphone := false
 var origin := CENTER
 var direction := Vector2.RIGHT
@@ -43,6 +44,8 @@ func _ready() -> void:
 	else:
 		paint.shader = preload("robber.gdshader")
 		actor.texture = preload("robber.png")
+	hud.goal = "Плавно тяни микрофон вверх" if microphone else "Плавно тяни сумочку вправо"
+	add_child(hud)
 	actor.material = paint
 	actor.mouse_filter = MOUSE_FILTER_IGNORE
 	actor.show_behind_parent = true
@@ -85,6 +88,7 @@ func _layout() -> void:
 
 
 func _update_item() -> void:
+	hud.update_info(progress, 1, "Отпусти, когда он посмотрит вниз")
 	paint.set_shader_parameter("pull", progress * distance)
 	if not microphone:
 		paint.set_shader_parameter("reach", progress)

@@ -10,10 +10,17 @@ var delay := 0.0
 var bubbles: Array[Dictionary] = []
 
 
+var hud := preload("trial_hud.gd").new()
+
+func _ready() -> void:
+	hud.goal = "Дай Юре подышать!"
+	add_child(hud)
+
 func _process(delta: float) -> void:
 	if not is_visible_in_tree() or size.y < 160:
 		return
 	remaining -= delta
+	hud.update_info(air, GOAL, "%d / %d     •     %d с" % [air, GOAL, ceili(remaining)])
 	if remaining <= 0:
 		_finish(false)
 		return
@@ -54,9 +61,6 @@ func _finish(won: bool) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("102b42"))
 	var font := ThemeDB.fallback_font
-	draw_string(font, Vector2(0, 37), "Дай Юре подышать!     %d / %d     %d с" % [air, GOAL, ceili(remaining)], HORIZONTAL_ALIGNMENT_CENTER, size.x, 26)
-	draw_rect(Rect2(24, 53, size.x - 48, 10), Color("395670"))
-	draw_rect(Rect2(24, 53, (size.x - 48) * air / GOAL, 10), Color("67eced"))
 	for bubble in bubbles:
 		var p: Vector2 = bubble.pos
 		var value: int = bubble.value
