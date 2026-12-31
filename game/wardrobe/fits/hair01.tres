@@ -9,10 +9,10 @@ metadata/fit = {
 "delta": {},
 "id": "hair01",
 "pins": [],
-"pivot": Vector2(445.5, 299.5),
-"pos": Vector2(-6, -87),
-"rect": Rect2(99, 0, 693, 599),
-"scale": Vector2(0.71068114, 0.71068114),
-"source": "b4d689fa632a40f5e6aa4b60709ea6638ee5809288b6ec3b3118df2223a83137",
+"pivot": Vector2(466, 249.5),
+"pos": Vector2(0, 0),
+"rect": Rect2(211, 0, 510, 499),
+"scale": Vector2(1, 1),
+"source": "afd558650dea5499d163d6985c92601070813509b64cf95415cc7e5189ecddab",
 "version": 1
 }
