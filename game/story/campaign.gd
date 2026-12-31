@@ -73,6 +73,7 @@ static func story(n: int) -> Dictionary:
 		answers.insert(1, [row.other[0], 0, row.other[1], ""])
 		answers.reverse()
 		questions.back()["thought"] = row.thought
+		questions.append(Episodes.stream.questions[0])
 	var data := {
 		"id": key(n), "person": "person_%02d" % n, "name": row.name,
 		"next": key(n + 1) if n < LAST else "", "threshold": 50, "gift_score": 100,
@@ -105,6 +106,24 @@ static func story(n: int) -> Dictionary:
 		data["gift_pool"] = ["orange-season-top", "orange-season-pants", "eyes15"]
 		data.welcome = "Привет, Синяк! Ух ты, жемчуг! Красотка! Я бы за таким и на дно нырнул."
 		data.hint = "Привет, Синяк! Что-то мне твой прикид не очень…"
+	if n == 6:
+		questions.append(preload("chin.gd").CHALLENGE)
+	if n == 7:
+		questions.append(preload("rhyme.gd").CHALLENGE)
+	if n == 8:
+		questions.append(preload("defend.gd").CHALLENGE)
+	if n == 10:
+		questions.append(preload("can.gd").CHALLENGE)
+	if n == 11:
+		questions.append(preload("hearts.gd").CHALLENGE)
+	if n == 12:
+		questions.append(preload("pizza.gd").CHALLENGE)
+	if n == 13:
+		questions.append(preload("fashion.gd").CHALLENGE)
+	if n == 14:
+		questions.append(preload("resonance.gd").CHALLENGE)
+	if n == 15:
+		questions.append(preload("pulse.gd").CHALLENGE)
 	if n == 2:
 		data.erase("hint")
 		data.erase("welcome")

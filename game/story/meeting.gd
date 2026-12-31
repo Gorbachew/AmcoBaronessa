@@ -12,6 +12,7 @@ var typing: Tween
 var movement: Tween
 var partner_target := Rect2()
 var attempt: RefCounted
+var trial_outfit: Array
 var body := VBoxContainer.new()
 var panel := PanelContainer.new()
 
@@ -111,6 +112,7 @@ func _resize() -> void:
 
 
 func start(data: Dictionary, outfit: Array) -> void:
+	trial_outfit = outfit.duplicate()
 	choice_history.clear()
 	attempt = preload("attempt.gd").new(data, outfit)
 	$Background.texture = data.background
@@ -142,7 +144,7 @@ func _question() -> void:
 	var question: Dictionary = attempt.story.questions[attempt.index]
 	var dessert := question.has("menu")
 	var illustrated := question.has("picture")
-	_page(question.get("speaker", attempt.story.name), question.text, "dessert" if dessert or illustrated else "talk")
+	_page(question.get("speaker", attempt.story.name), question.text, "dessert" if illustrated else "talk")
 	if illustrated:
 		var photo := TextureRect.new()
 		photo.texture = question.picture
@@ -151,28 +153,7 @@ func _question() -> void:
 		photo.custom_minimum_size.y = minf(240, area.size.y * 0.22)
 		list.add_child(photo)
 	if dessert:
-		var heading := _label("Десерты", 48, list)
-		heading.add_theme_color_override("font_color", Color("662e4a"))
-		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		list.add_child(HSeparator.new())
-		var row := HBoxContainer.new()
-		list.add_child(row)
-		row.add_theme_constant_override("separation", 14)
-		for i in question.menu.size():
-			var column := VBoxContainer.new()
-			column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(column)
-			var dish := TextureButton.new()
-			dish.texture_normal = question.menu[i]
-			dish.ignore_texture_size = true
-			dish.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-			dish.custom_minimum_size.y = 210
-			dish.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			dish.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			dish.pressed.connect(_answer.bind(i))
-			column.add_child(dish)
-			var caption := _label(question.answers[i][0], 24, column)
-			caption.add_theme_font_override("font", serif)
+		_button("Выбрать десерт", _serve_dessert.bind(question))
 		return
 	if question.has("challenge"):
 		_button("Начать", _play.bind(question.challenge, attempt.index))
@@ -184,16 +165,49 @@ func _question() -> void:
 		_button(caption, _answer.bind(i))
 
 
+func _serve_dessert(question: Dictionary) -> void:
+	_page("", "", "trial")
+	panel.hide()
+	%Partner.hide()
+	var serving := preload("dessert.gd").new()
+	serving.question = question
+	trial = serving
+	add_child(trial)
+	_resize()
+	serving.completed.connect(func(_won: bool): _answer(serving.selection), CONNECT_ONE_SHOT)
+
+
 func _play(kind: String, step: int) -> void:
 	_remember_choice()
 	_page("", "", "trial")
 	panel.hide()
 	%Partner.hide()
 	match kind:
+		"stream":
+			trial = preload("stream.gd").new()
 		"pressure":
 			trial = preload("pressure.gd").new()
 		"oxygen":
 			trial = preload("oxygen.gd").new()
+		"chin":
+			trial = preload("chin.gd").new()
+		"rhyme":
+			trial = preload("rhyme.gd").new()
+		"defend":
+			trial = preload("defend.gd").new()
+		"can":
+			trial = preload("can.gd").new()
+		"hearts":
+			trial = preload("hearts.gd").new()
+		"pizza":
+			trial = preload("pizza.gd").new()
+		"fashion":
+			trial = preload("fashion.gd").new()
+		"resonance":
+			trial = preload("resonance.gd").new()
+		"pulse":
+			trial = preload("pulse.gd").new()
+			trial.outfit = trial_outfit
 		_:
 			trial = preload("bag.gd").new()
 			trial.microphone = kind == "mic"

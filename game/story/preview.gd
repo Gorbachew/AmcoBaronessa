@@ -1,6 +1,6 @@
 extends Control
 
-@export_enum("bag", "mic") var episode := "bag"
+@export_enum("bag", "mic", "stream") var episode := "bag"
 @onready var meeting := $Meeting
 
 

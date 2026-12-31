@@ -58,20 +58,35 @@ func _open_games() -> void:
 	var panel := PanelContainer.new()
 	panel.add_theme_stylebox_override("panel", $Modal/Options.get_theme_stylebox("panel"))
 	games_menu.add_child(panel)
-	var list := VBoxContainer.new()
-	list.add_theme_constant_override("separation", 14)
-	panel.add_child(list)
+	var stack := VBoxContainer.new()
+	panel.add_child(stack)
+	var list := GridContainer.new()
+	list.columns = 2
+	list.add_theme_constant_override("h_separation", 14)
+	list.add_theme_constant_override("v_separation", 8)
 	var heading := Label.new()
 	heading.text = "Мини-игры"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 42)
 	heading.add_theme_color_override("font_color", Color("66213c"))
-	list.add_child(heading)
+	stack.add_child(heading)
+	stack.add_child(list)
 	var choices := {
 		"Выбери десерт": preload("story/sergey.gd").DATA,
 		"Стащи сумочку": Campaign.Episodes.bag,
+		"Стрим Меддисона": Campaign.Episodes.stream,
 		"24 атмосферы": preload("story/vih.gd").practice(),
+		"Дай Юре подышать": preload("story/yura.gd").practice(),
+		"Мне буквально полкубика": preload("story/chin.gd").practice(),
+		"Собери песню": preload("story/rhyme.gd").practice(),
+		"Защити любимого": preload("story/defend.gd").practice(),
 		"Вытяни микрофон": Campaign.Episodes.mic,
+		"Слабо?": _trial_practice(10),
+		"Усиди на двух стульях": _trial_practice(11),
+		"Еноты в пицце": _trial_practice(12),
+		"Модный приговор": _trial_practice(13),
+		"Поймай частоту": _trial_practice(14),
+		"Не упади в обморок": _trial_practice(15),
 		"В гардероб": null,
 	}
 	for item in choices:
@@ -81,7 +96,13 @@ func _open_games() -> void:
 		list.add_child(button)
 		button.show()
 		button.pressed.connect(_practice.bind(choices[item]) if choices[item] != null else _games_back)
-	list.get_child(1).grab_focus()
+	list.get_child(0).grab_focus()
+
+
+func _trial_practice(number: int) -> Dictionary:
+	var episode := Campaign.story(number)
+	return {"name": episode.name, "background": episode.background, "portrait": episode.portrait,
+		"criteria": [], "questions": [episode.questions.back()]}
 
 
 func _practice(episode: Dictionary) -> void:
